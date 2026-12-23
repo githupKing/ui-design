@@ -1,0 +1,1714 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "page",
+      "name": "外观与组件验收",
+      "children": [
+        "appearance_board",
+        "prototype_board",
+        "button_main",
+        "card_main",
+        "section_main",
+        "frame_9b8df4d3c3b9442dbafb6d81b081dca3"
+      ]
+    }
+  ],
+  "nodes": {
+    "appearance_board": {
+      "id": "appearance_board",
+      "type": "frame",
+      "name": "appearance_board",
+      "parentId": "page",
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 440,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "background",
+        "stripe0",
+        "stripe1",
+        "stripe2",
+        "rounded_star",
+        "polygon",
+        "region_mask",
+        "overflow_effect"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "background": {
+      "id": "background",
+      "type": "rect",
+      "name": "background",
+      "parentId": "appearance_board",
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 440,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#F3F4F8FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe0": {
+      "id": "stripe0",
+      "type": "rect",
+      "name": "stripe0",
+      "parentId": "appearance_board",
+      "x": 0,
+      "y": 0,
+      "width": 210,
+      "height": 260,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#F5CC8AFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe1": {
+      "id": "stripe1",
+      "type": "rect",
+      "name": "stripe1",
+      "parentId": "appearance_board",
+      "x": 210,
+      "y": 0,
+      "width": 210,
+      "height": 260,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#C8E8E6FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe2": {
+      "id": "stripe2",
+      "type": "rect",
+      "name": "stripe2",
+      "parentId": "appearance_board",
+      "x": 420,
+      "y": 0,
+      "width": 210,
+      "height": 260,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#D6D4EEFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "rounded_star": {
+      "id": "rounded_star",
+      "type": "path",
+      "name": "rounded_star",
+      "parentId": "appearance_board",
+      "x": 35,
+      "y": 30,
+      "width": 150,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FF567AFF",
+        "radius": 0,
+        "stroke": "#414855FF",
+        "strokeWidth": 2,
+        "fills": [
+          {
+            "type": "angular",
+            "angle": 25,
+            "center": [
+              0.5,
+              0.5
+            ],
+            "radius": 0.5,
+            "visible": true,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#FF3255FF"
+              },
+              {
+                "offset": 0.5,
+                "color": "#4C55FF50"
+              },
+              {
+                "offset": 1,
+                "color": "#21CBB5FF"
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "color": "#1C2464FF",
+            "width": 3,
+            "align": "center",
+            "join": "round",
+            "visible": true
+          }
+        ]
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 71.20989419683924,
+                "y": 9.253923384210994,
+                "inX": 0,
+                "inY": 0,
+                "outX": 2.52673720210718,
+                "outY": -6.169282256140662
+              },
+              {
+                "x": 78.79010580316078,
+                "y": 9.253923384210996,
+                "inX": -2.52673720210718,
+                "inY": -6.169282256140664,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 92.5320668087106,
+                "y": 42.806299201298216,
+                "inX": 0,
+                "inY": 0,
+                "outX": 2.52673720210718,
+                "outY": 6.169282256140666
+              },
+              {
+                "x": 106.27495804404124,
+                "y": 53.030821442497555,
+                "inX": -6.63519028811325,
+                "inY": -0.6470659046588926,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 140.0472145678301,
+                "y": 56.32430283052744,
+                "inX": 0,
+                "inY": 0,
+                "outX": 6.63519028811326,
+                "outY": 0.6470659046588926
+              },
+              {
+                "x": 142.6542305191431,
+                "y": 64.08015560569096,
+                "inX": 4.897179653904591,
+                "inY": -4.523502612116791,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 116.84576948085686,
+                "y": 87.91931389107677,
+                "inX": 0,
+                "inY": 0,
+                "outX": -4.897179653904582,
+                "outY": 4.523502612116791
+              },
+              {
+                "x": 111.5958873464994,
+                "y": 104.48246411831474,
+                "inX": -1.3972582309996067,
+                "inY": -6.518597539375189,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 119.2566618097427,
+                "y": 140.22210369093722,
+                "inX": 0,
+                "inY": 0,
+                "outX": 1.3972582309996067,
+                "outY": 6.518597539375189
+              },
+              {
+                "x": 112.87005312434651,
+                "y": 144.70403350946447,
+                "inX": 5.654997354597062,
+                "inY": 3.530644327023689,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 83.4824960318956,
+                "y": 126.35618907604476,
+                "inX": 0,
+                "inY": 0,
+                "outX": -5.654997354597062,
+                "outY": -3.530644327023699
+              },
+              {
+                "x": 66.5175039681044,
+                "y": 126.35618907604476,
+                "inX": 5.654997354597062,
+                "inY": -3.530644327023699,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 37.129946875653495,
+                "y": 144.70403350946447,
+                "inX": 0,
+                "inY": 0,
+                "outX": -5.654997354597064,
+                "outY": 3.530644327023689
+              },
+              {
+                "x": 30.743338190257308,
+                "y": 140.22210369093722,
+                "inX": -1.3972582309996067,
+                "inY": 6.518597539375189,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 38.40411265350059,
+                "y": 104.48246411831475,
+                "inX": 0,
+                "inY": 0,
+                "outX": 1.3972582309996067,
+                "outY": -6.518597539375189
+              },
+              {
+                "x": 33.15423051914313,
+                "y": 87.91931389107678,
+                "inX": 4.897179653904582,
+                "inY": 4.523502612116791,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 7.345769480856874,
+                "y": 64.08015560569098,
+                "inX": 0,
+                "inY": 0,
+                "outX": -4.897179653904582,
+                "outY": -4.523502612116791
+              },
+              {
+                "x": 9.952785432169877,
+                "y": 56.32430283052745,
+                "inX": -6.635190288113251,
+                "inY": 0.6470659046588926,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 43.72504195595875,
+                "y": 53.03082144249756,
+                "inX": 0,
+                "inY": 0,
+                "outX": 6.63519028811325,
+                "outY": -0.6470659046588926
+              },
+              {
+                "x": 57.4679331912894,
+                "y": 42.80629920129823,
+                "inX": -2.52673720210718,
+                "inY": 6.1692822561406615,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      },
+      "shape": {
+        "kind": "star",
+        "count": 5,
+        "innerRatio": 0.46,
+        "cornerRadius": 10
+      },
+      "blendMode": "multiply"
+    },
+    "polygon": {
+      "id": "polygon",
+      "type": "path",
+      "name": "polygon",
+      "parentId": "appearance_board",
+      "x": 240,
+      "y": 30,
+      "width": 150,
+      "height": 145,
+      "rotation": 0,
+      "opacity": 0.75,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#4158F0FF",
+        "radius": 0,
+        "stroke": "#00000000",
+        "strokeWidth": 0,
+        "fills": [
+          {
+            "type": "angular",
+            "angle": 25,
+            "center": [
+              0.5,
+              0.5
+            ],
+            "radius": 0.5,
+            "visible": true,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#FF3255FF"
+              },
+              {
+                "offset": 0.5,
+                "color": "#4C55FF50"
+              },
+              {
+                "offset": 1,
+                "color": "#21CBB5FF"
+              }
+            ]
+          }
+        ]
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 67.79720837726447,
+                "y": 3.481349284322181,
+                "inX": 0,
+                "inY": 0,
+                "outX": 4.801861081823698,
+                "outY": -2.320899522881454
+              },
+              {
+                "x": 82.20279162273556,
+                "y": 3.481349284322184,
+                "inX": -4.801861081823698,
+                "inY": -2.3208995228814557,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 142.79720837726444,
+                "y": 32.768650715677815,
+                "inX": 0,
+                "inY": 0,
+                "outX": 4.801861081823707,
+                "outY": 2.3208995228814566
+              },
+              {
+                "x": 150,
+                "y": 44.25,
+                "inX": 0,
+                "inY": -5.333333333333333,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 150,
+                "y": 100.74999999999999,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 5.333333333333333
+              },
+              {
+                "x": 142.79720837726444,
+                "y": 112.23134928432216,
+                "inX": 4.801861081823707,
+                "inY": -2.320899522881452,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 82.20279162273556,
+                "y": 141.5186507156778,
+                "inX": 0,
+                "inY": 0,
+                "outX": -4.801861081823698,
+                "outY": 2.3208995228814615
+              },
+              {
+                "x": 67.79720837726447,
+                "y": 141.5186507156778,
+                "inX": 4.801861081823698,
+                "inY": 2.3208995228814615,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 7.202791622735561,
+                "y": 112.2313492843222,
+                "inX": 0,
+                "inY": 0,
+                "outX": -4.801861081823701,
+                "outY": -2.320899522881452
+              },
+              {
+                "x": 8.553868501499302e-15,
+                "y": 100.75000000000003,
+                "inX": 7.072966202790123e-16,
+                "inY": 5.333333333333333,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 1.0609449304185177e-15,
+                "y": 44.24999999999999,
+                "inX": 0,
+                "inY": 0,
+                "outX": -7.072966202790118e-16,
+                "outY": -5.333333333333333
+              },
+              {
+                "x": 7.202791622735551,
+                "y": 32.768650715677815,
+                "inX": -4.8018610818237,
+                "inY": 2.320899522881452,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      },
+      "shape": {
+        "kind": "polygon",
+        "count": 6,
+        "innerRatio": 0.5,
+        "cornerRadius": 8
+      }
+    },
+    "region_mask": {
+      "id": "region_mask",
+      "type": "group",
+      "name": "region_mask",
+      "parentId": "appearance_board",
+      "x": 430,
+      "y": 25,
+      "width": 150,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "region_fill",
+        "region_source"
+      ],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "mask": {
+        "type": "vector",
+        "sourceId": "region_source"
+      }
+    },
+    "region_fill": {
+      "id": "region_fill",
+      "type": "rect",
+      "name": "region_fill",
+      "parentId": "region_mask",
+      "x": 0,
+      "y": 0,
+      "width": 150,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#3754E8FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "region_source": {
+      "id": "region_source",
+      "type": "path",
+      "name": "region_source",
+      "parentId": "region_mask",
+      "x": 0,
+      "y": 0,
+      "width": 150,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 2,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v1",
+                "edgeId": "e1"
+              },
+              {
+                "x": 150,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v2",
+                "edgeId": "e2"
+              },
+              {
+                "x": 150,
+                "y": 150,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v3",
+                "edgeId": "e3"
+              },
+              {
+                "x": 0,
+                "y": 150,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v4",
+                "edgeId": "e4"
+              }
+            ]
+          },
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 40,
+                "y": 40,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v5",
+                "edgeId": "e5"
+              },
+              {
+                "x": 110,
+                "y": 40,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v6",
+                "edgeId": "e6"
+              },
+              {
+                "x": 110,
+                "y": 110,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v7",
+                "edgeId": "e7"
+              },
+              {
+                "x": 40,
+                "y": 110,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v8",
+                "edgeId": "e8"
+              }
+            ]
+          }
+        ],
+        "regions": [
+          {
+            "id": "region_1l3r2az_169ipqp",
+            "loops": [
+              [
+                {
+                  "edgeId": "e1",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e2",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e3",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e4",
+                  "reversed": false
+                }
+              ],
+              [
+                {
+                  "edgeId": "e8",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e7",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e6",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e5",
+                  "reversed": true
+                }
+              ]
+            ],
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#FFFFFFFF",
+                "visible": true
+              }
+            ]
+          },
+          {
+            "id": "region_1yra2j0_1dbwlly",
+            "loops": [
+              [
+                {
+                  "edgeId": "e5",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e6",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e7",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e8",
+                  "reversed": false
+                }
+              ]
+            ],
+            "fills": []
+          }
+        ]
+      }
+    },
+    "overflow_effect": {
+      "id": "overflow_effect",
+      "type": "group",
+      "name": "overflow_effect",
+      "parentId": "appearance_board",
+      "x": 80,
+      "y": 275,
+      "width": 220,
+      "height": 80,
+      "rotation": 0,
+      "opacity": 0.7,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "overflowing_shape"
+      ],
+      "paint": {
+        "fill": "#00000000",
+        "radius": 0,
+        "stroke": "#00000000",
+        "strokeWidth": 0,
+        "effects": [
+          {
+            "type": "shadow",
+            "x": 4,
+            "y": 5,
+            "blur": 4,
+            "spread": 3,
+            "color": "#00000060",
+            "visible": true
+          }
+        ]
+      },
+      "blendMode": "screen"
+    },
+    "overflowing_shape": {
+      "id": "overflowing_shape",
+      "type": "rect",
+      "name": "overflowing_shape",
+      "parentId": "overflow_effect",
+      "x": 0,
+      "y": 0,
+      "width": 220,
+      "height": 80,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7C64E8FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "prototype_board": {
+      "id": "prototype_board",
+      "type": "frame",
+      "name": "原型遮挡与滚动验收",
+      "parentId": "page",
+      "x": 740,
+      "y": 0,
+      "width": 600,
+      "height": 400,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "input",
+        "cover",
+        "masked_widgets",
+        "scroll_frame"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "input": {
+      "id": "input",
+      "type": "frame",
+      "name": "input",
+      "parentId": "prototype_board",
+      "x": 40,
+      "y": 40,
+      "width": 230,
+      "height": 48,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "input",
+        "label": "被部分遮挡的输入框",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "placeholder": "在右侧输入"
+      }
+    },
+    "cover": {
+      "id": "cover",
+      "type": "rect",
+      "name": "cover",
+      "parentId": "prototype_board",
+      "x": 40,
+      "y": 40,
+      "width": 90,
+      "height": 48,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00AD93FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "masked_widgets": {
+      "id": "masked_widgets",
+      "type": "group",
+      "name": "masked_widgets",
+      "parentId": "prototype_board",
+      "x": 40,
+      "y": 140,
+      "width": 230,
+      "height": 65,
+      "rotation": 8,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "masked_input",
+        "alpha_source"
+      ],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "mask": {
+        "type": "alpha",
+        "sourceId": "alpha_source"
+      }
+    },
+    "masked_input": {
+      "id": "masked_input",
+      "type": "frame",
+      "name": "masked_input",
+      "parentId": "masked_widgets",
+      "x": 0,
+      "y": 0,
+      "width": 230,
+      "height": 65,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "input",
+        "label": "蒙版内输入框",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "alpha_source": {
+      "id": "alpha_source",
+      "type": "ellipse",
+      "name": "alpha_source",
+      "parentId": "masked_widgets",
+      "x": 0,
+      "y": 0,
+      "width": 230,
+      "height": 65,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#000000CC",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "scroll_frame": {
+      "id": "scroll_frame",
+      "type": "frame",
+      "name": "scroll_frame",
+      "parentId": "prototype_board",
+      "x": 340,
+      "y": 40,
+      "width": 200,
+      "height": 210,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "scroll_input",
+        "scroll_content",
+        "bottom_input"
+      ],
+      "paint": {
+        "fill": "#EAEEF8FF",
+        "stroke": "#7788AABB",
+        "strokeWidth": 1,
+        "radius": 20
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeScroll": "vertical"
+    },
+    "scroll_input": {
+      "id": "scroll_input",
+      "type": "frame",
+      "name": "scroll_input",
+      "parentId": "scroll_frame",
+      "x": 10,
+      "y": 20,
+      "width": 175,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "input",
+        "label": "滚动输入框",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "scroll_content": {
+      "id": "scroll_content",
+      "type": "rect",
+      "name": "scroll_content",
+      "parentId": "scroll_frame",
+      "x": 20,
+      "y": 100,
+      "width": 150,
+      "height": 320,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#899AEFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "bottom_input": {
+      "id": "bottom_input",
+      "type": "frame",
+      "name": "bottom_input",
+      "parentId": "scroll_frame",
+      "x": 10,
+      "y": 440,
+      "width": 175,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "input",
+        "label": "底部输入框",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "button_main": {
+      "id": "button_main",
+      "type": "frame",
+      "name": "button_main",
+      "parentId": "page",
+      "x": 0,
+      "y": 600,
+      "width": 180,
+      "height": 50,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "button_label"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "component": true,
+      "componentProperties": [
+        {
+          "id": "label",
+          "name": "按钮文字",
+          "type": "text",
+          "targetId": "button_label"
+        },
+        {
+          "id": "visible",
+          "name": "显示文字",
+          "type": "boolean",
+          "targetId": "button_label"
+        }
+      ]
+    },
+    "button_label": {
+      "id": "button_label",
+      "type": "text",
+      "name": "button_label",
+      "parentId": "button_main",
+      "x": 12,
+      "y": 8,
+      "width": 150,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "输入文本",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "fontWeight": 400,
+        "lineHeight": 34,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "card_main": {
+      "id": "card_main",
+      "type": "frame",
+      "name": "card_main",
+      "parentId": "page",
+      "x": 240,
+      "y": 600,
+      "width": 230,
+      "height": 100,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_780046ced9ca4a4395972274645ed51e"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "component": true,
+      "exposedInstances": [
+        "frame_780046ced9ca4a4395972274645ed51e"
+      ]
+    },
+    "frame_780046ced9ca4a4395972274645ed51e": {
+      "id": "frame_780046ced9ca4a4395972274645ed51e",
+      "type": "frame",
+      "name": "button_main 实例",
+      "parentId": "card_main",
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 50,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_0ecbf4d3f2484737b490d4c7ad34e9d5"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "instance": {
+        "componentId": "button_main",
+        "mapping": {
+          "button_main": "frame_780046ced9ca4a4395972274645ed51e",
+          "button_label": "text_0ecbf4d3f2484737b490d4c7ad34e9d5"
+        },
+        "overrides": {}
+      }
+    },
+    "text_0ecbf4d3f2484737b490d4c7ad34e9d5": {
+      "id": "text_0ecbf4d3f2484737b490d4c7ad34e9d5",
+      "type": "text",
+      "name": "button_label",
+      "parentId": "frame_780046ced9ca4a4395972274645ed51e",
+      "x": 12,
+      "y": 8,
+      "width": 150,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "输入文本",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "fontWeight": 400,
+        "lineHeight": 34,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "section_main": {
+      "id": "section_main",
+      "type": "frame",
+      "name": "section_main",
+      "parentId": "page",
+      "x": 550,
+      "y": 600,
+      "width": 270,
+      "height": 130,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_1f9d0a3dc17c477088d4c05f6b31409f"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "component": true,
+      "exposedInstances": [
+        "frame_1f9d0a3dc17c477088d4c05f6b31409f"
+      ]
+    },
+    "frame_1f9d0a3dc17c477088d4c05f6b31409f": {
+      "id": "frame_1f9d0a3dc17c477088d4c05f6b31409f",
+      "type": "frame",
+      "name": "card_main 实例",
+      "parentId": "section_main",
+      "x": 0,
+      "y": 0,
+      "width": 230,
+      "height": 100,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_568997df201341439bb0a2d5b3465f33"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "instance": {
+        "componentId": "card_main",
+        "mapping": {
+          "card_main": "frame_1f9d0a3dc17c477088d4c05f6b31409f",
+          "frame_780046ced9ca4a4395972274645ed51e": "frame_568997df201341439bb0a2d5b3465f33",
+          "text_0ecbf4d3f2484737b490d4c7ad34e9d5": "text_d4d50b43e56d474984a02bda8b97076e"
+        },
+        "overrides": {}
+      }
+    },
+    "frame_568997df201341439bb0a2d5b3465f33": {
+      "id": "frame_568997df201341439bb0a2d5b3465f33",
+      "type": "frame",
+      "name": "button_main 实例",
+      "parentId": "frame_1f9d0a3dc17c477088d4c05f6b31409f",
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 50,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_d4d50b43e56d474984a02bda8b97076e"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "text_d4d50b43e56d474984a02bda8b97076e": {
+      "id": "text_d4d50b43e56d474984a02bda8b97076e",
+      "type": "text",
+      "name": "button_label",
+      "parentId": "frame_568997df201341439bb0a2d5b3465f33",
+      "x": 12,
+      "y": 8,
+      "width": 150,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "输入文本",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "fontWeight": 400,
+        "lineHeight": 34,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "frame_9b8df4d3c3b9442dbafb6d81b081dca3": {
+      "id": "frame_9b8df4d3c3b9442dbafb6d81b081dca3",
+      "type": "frame",
+      "name": "两层暴露属性实例",
+      "parentId": "page",
+      "x": 900,
+      "y": 600,
+      "width": 270,
+      "height": 130,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_7a41bda034ee4756809abc35484cc9f9"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "instance": {
+        "componentId": "section_main",
+        "mapping": {
+          "section_main": "frame_9b8df4d3c3b9442dbafb6d81b081dca3",
+          "frame_1f9d0a3dc17c477088d4c05f6b31409f": "frame_7a41bda034ee4756809abc35484cc9f9"
+        },
+        "overrides": {},
+        "swaps": {
+          "frame_1f9d0a3dc17c477088d4c05f6b31409f": {
+            "componentId": "card_main",
+            "mapping": {
+              "card_main": "frame_7a41bda034ee4756809abc35484cc9f9",
+              "frame_780046ced9ca4a4395972274645ed51e": "frame_ba5ddd05d070459fabd15289f93c9a87"
+            },
+            "overrides": {},
+            "swaps": {
+              "frame_780046ced9ca4a4395972274645ed51e": {
+                "componentId": "button_main",
+                "mapping": {
+                  "button_main": "frame_ba5ddd05d070459fabd15289f93c9a87",
+                  "button_label": "text_1e26cd78a1174cccb6f5e64f5b014b4e"
+                },
+                "overrides": {
+                  "button_label": [
+                    "text",
+                    "textStyleId",
+                    "variableBindings"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "frame_7a41bda034ee4756809abc35484cc9f9": {
+      "id": "frame_7a41bda034ee4756809abc35484cc9f9",
+      "type": "frame",
+      "name": "card_main 实例",
+      "parentId": "frame_9b8df4d3c3b9442dbafb6d81b081dca3",
+      "x": 0,
+      "y": 0,
+      "width": 230,
+      "height": 100,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_ba5ddd05d070459fabd15289f93c9a87"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "frame_ba5ddd05d070459fabd15289f93c9a87": {
+      "id": "frame_ba5ddd05d070459fabd15289f93c9a87",
+      "type": "frame",
+      "name": "button_main 实例",
+      "parentId": "frame_7a41bda034ee4756809abc35484cc9f9",
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 50,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_1e26cd78a1174cccb6f5e64f5b014b4e"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "text_1e26cd78a1174cccb6f5e64f5b014b4e": {
+      "id": "text_1e26cd78a1174cccb6f5e64f5b014b4e",
+      "type": "text",
+      "name": "button_label",
+      "parentId": "frame_ba5ddd05d070459fabd15289f93c9a87",
+      "x": 12,
+      "y": 8,
+      "width": 150,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "嵌套属性持久化",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "fontWeight": 400,
+        "lineHeight": 34,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    }
+  },
+  "styles": {}
+}

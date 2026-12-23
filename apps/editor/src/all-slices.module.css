@@ -1,0 +1,18 @@
+@value toolFontSize from "../../../packages/shared-ui/src/tool-typography.module.css";
+.batch{display:flex;flex-direction:column;gap:12px;max-height:calc(82vh - 44px);color:#343842;font-size:toolFontSize}
+.batch header,.filter,.selection,.selection label,.actions,.pages{display:flex;align-items:center;gap:8px}
+.batch header h2{margin:0 auto 0 0;font-size:16px}
+.batch input[type=checkbox]{padding:0;width:14px;height:14px;flex:none;margin:0;accent-color:#336bff}
+.batch select,.batch input[type=search]{min-width:0;border:1px solid #e0e4eb;border-radius:6px;padding:7px 10px;font-size:toolFontSize;background:#fafbfc}
+.batch select{width:32%}.batch input[type=search]{flex:1}
+.selection{justify-content:space-between;color:#5c6575}
+.list{min-height:85px;overflow:auto;overscroll-behavior:contain;border-block:1px solid #edf0f5}
+.list .row{display:grid;grid-template-columns:16px 46px minmax(0,1fr);gap:12px;align-items:center;padding:10px 6px;cursor:pointer;margin:0}
+.row+.row{border-top:1px solid #f1f3f6}.row[aria-disabled=true]{opacity:.55;cursor:default}.row:hover{background:#f7f9fd}
+.row strong,.row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:#7a8491;font-size:11px}.row small:last-child{color:#395c96;white-space:normal;overflow-wrap:anywhere}
+.pages{justify-content:center}.actions{flex-wrap:wrap}.actions span{margin-right:auto}
+.batch button{border:1px solid #e0e4eb;background:white;border-radius:6px;font-size:toolFontSize;color:#333d4b;padding:6px 10px;cursor:pointer}
+.batch .save{background:#3267ed;border-color:#3267ed;color:white}
+.batch button:disabled{cursor:default;opacity:.5}
+.batch textarea{resize:vertical;min-height:60px}.batch a{color:#3267ed}

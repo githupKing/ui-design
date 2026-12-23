@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createSampleDocument} from '@design/document';
+import {makeNode} from '@design/editor-core';
+import {toCSS} from '../src';
+test('adaptive CSS respects independent hug axes and automatic text height, positioned export stays exact',()=>{
+ const doc=createSampleDocument(),n=makeNode('frame',doc.pages[0].id,{width:128,height:37}),t=makeNode('text',n.id);
+ n.layout={mode:'horizontal',widthMode:'hug',heightMode:'hug',align:'start',padding:[10,10,10,10],gap:0};
+ t.textAutoWidth=true;n.children=[t.id];doc.nodes[n.id]=n;doc.nodes[t.id]=t;
+ for(const id of [n.id,t.id])assert.match(toCSS(doc,id),/width: max-content;\nheight: auto;/);
+ assert.match(toCSS(doc,n.id,'positioned'),/width: 128px;\nheight: 37px;/);
+ n.layout.widthMode='fixed';n.layout.wrap=true;
+ assert.match(toCSS(doc,n.id),/width: 128px;\nheight: auto;/);
+ assert.match(toCSS(doc,n.id),/flex-wrap: wrap;/);
+ t.textAutoWidth=false;t.textAutoHeight=true;t.width=108;
+ assert.match(toCSS(doc,t.id),/width: 108px;\nheight: auto;/);
+ t.textAutoHeight=false;t.layoutItem={widthMode:'fill',heightMode:'fill',minWidth:12,maxWidth:240,minHeight:0,maxHeight:100,grow:2};
+ n.layout.heightMode='fixed';
+ const css=toCSS(doc,t.id);
+ assert.match(css,/flex: 2 1 0;/);assert.match(css,/align-self: stretch;/);assert.match(css,/max-width: 240px;/);
+ t.layoutItem.position='absolute';assert.doesNotMatch(toCSS(doc,t.id),/align-self: stretch|flex: 2/);
+});

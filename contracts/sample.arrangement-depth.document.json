@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "scatter_page",
+      "name": "散点整理",
+      "children": [
+        "scatter_0",
+        "scatter_1",
+        "scatter_2",
+        "scatter_3",
+        "scatter_4",
+        "scatter_5"
+      ]
+    },
+    {
+      "id": "grid_page",
+      "name": "不同尺寸换位",
+      "children": [
+        "grid_0",
+        "grid_1",
+        "grid_2",
+        "grid_3",
+        "grid_4",
+        "grid_5",
+        "grid_6",
+        "grid_7"
+      ]
+    }
+  ],
+  "nodes": {
+    "scatter_0": {
+      "id": "scatter_0",
+      "type": "rect",
+      "name": "散点 A",
+      "parentId": "scatter_page",
+      "x": 60,
+      "y": 50,
+      "width": 100,
+      "height": 80,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7966E8FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "scatter_1": {
+      "id": "scatter_1",
+      "type": "rect",
+      "name": "散点 B",
+      "parentId": "scatter_page",
+      "x": 250,
+      "y": 140,
+      "width": 130,
+      "height": 110,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#4199E8FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "scatter_2": {
+      "id": "scatter_2",
+      "type": "rect",
+      "name": "散点 C",
+      "parentId": "scatter_page",
+      "x": 460,
+      "y": 310,
+      "width": 90,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#33B99BFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "scatter_3": {
+      "id": "scatter_3",
+      "type": "rect",
+      "name": "散点 D",
+      "parentId": "scatter_page",
+      "x": 80,
+      "y": 390,
+      "width": 140,
+      "height": 100,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#EBA558FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "scatter_4": {
+      "id": "scatter_4",
+      "type": "rect",
+      "name": "散点 E",
+      "parentId": "scatter_page",
+      "x": 300,
+      "y": 510,
+      "width": 100,
+      "height": 80,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#CD6BA6FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "scatter_5": {
+      "id": "scatter_5",
+      "type": "rect",
+      "name": "散点 F",
+      "parentId": "scatter_page",
+      "x": 540,
+      "y": 640,
+      "width": 120,
+      "height": 70,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#8B94AFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "grid_0": {
+      "id": "grid_0",
+      "type": "rect",
+      "name": "网格 A",
+      "parentId": "grid_page",
+      "x": 40,
+      "y": 40,
+      "width": 80,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7966E8FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "grid_1": {
+      "id": "grid_1",
+      "type": "rect",
+      "name": "网格 B",
+      "parentId": "grid_page",
+      "x": 140,
+      "y": 40,
+      "width": 100,
+      "height": 100,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#4199E8FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "grid_2": {
+      "id": "grid_2",
+      "type": "rect",
+      "name": "网格 C",
+      "parentId": "grid_page",
+      "x": 260,
+      "y": 40,
+      "width": 80,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#33B99BFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "grid_3": {
+      "id": "grid_3",
+      "type": "rect",
+      "name": "网格 D",
+      "parentId": "grid_page",
+      "x": 40,
+      "y": 180,
+      "width": 80,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#EBA558FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "grid_4": {
+      "id": "grid_4",
+      "type": "rect",
+      "name": "网格 E",
+      "parentId": "grid_page",
+      "x": 140,
+      "y": 180,
+      "width": 120,
+      "height": 180,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#CD6BA6FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "grid_5": {
+      "id": "grid_5",
+      "type": "rect",
+      "name": "网格 F",
+      "parentId": "grid_page",
+      "x": 280,
+      "y": 180,
+      "width": 80,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#8B94AFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "grid_6": {
+      "id": "grid_6",
+      "type": "rect",
+      "name": "网格 G",
+      "parentId": "grid_page",
+      "x": 40,
+      "y": 400,
+      "width": 100,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#AF7B53FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    },
+    "grid_7": {
+      "id": "grid_7",
+      "type": "rect",
+      "name": "网格 H",
+      "parentId": "grid_page",
+      "x": 160,
+      "y": 400,
+      "width": 80,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#579D76FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 8
+      }
+    }
+  },
+  "styles": {}
+}

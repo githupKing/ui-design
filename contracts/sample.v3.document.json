@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "page_depth",
+      "name": "功能深化验收",
+      "children": [
+        "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c",
+        "frame_2301e573af93474082b691b29c17dced",
+        "frame_e034be440173437f8f7b72bab36ce4f1"
+      ]
+    }
+  ],
+  "nodes": {
+    "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c": {
+      "id": "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c",
+      "type": "frame",
+      "name": "外观、富文本与布局",
+      "parentId": "page_depth",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 880,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "rect_fba3491ef503488db38f2619fa394348",
+        "ellipse_569258c54cd347f48ba8935a5cc13f1c",
+        "rect_d8088a25711e430cbedd33d771f17993",
+        "text_decc9afe55d54602bf53e09e543b4883",
+        "frame_e727f253bb6a4a749e777a564cd5a2aa"
+      ],
+      "paint": {
+        "fill": "#F5F3FAFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "rect_fba3491ef503488db38f2619fa394348": {
+      "id": "rect_fba3491ef503488db38f2619fa394348",
+      "type": "rect",
+      "name": "渐变与多重描边",
+      "parentId": "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c",
+      "x": 60,
+      "y": 70,
+      "width": 360,
+      "height": 170,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 24,
+        "fills": [
+          {
+            "type": "linear",
+            "angle": 25,
+            "center": [
+              0.5,
+              0.5
+            ],
+            "radius": 0.5,
+            "visible": true,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#7565EBFF"
+              },
+              {
+                "offset": 0.5,
+                "color": "#C267D8FF"
+              },
+              {
+                "offset": 1,
+                "color": "#F1949AFF"
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "color": "#FFFFFFFF",
+            "width": 8,
+            "visible": true
+          },
+          {
+            "color": "#7964BFFF",
+            "width": 2,
+            "visible": true
+          }
+        ],
+        "effects": [
+          {
+            "type": "shadow",
+            "x": 0,
+            "y": 12,
+            "blur": 14,
+            "color": "#39215B40",
+            "visible": true
+          }
+        ]
+      },
+      "interactions": [
+        {
+          "trigger": "click",
+          "delay": 1000,
+          "action": "navigate",
+          "targetId": "frame_2301e573af93474082b691b29c17dced",
+          "transition": "slide",
+          "duration": 250
+        }
+      ]
+    },
+    "ellipse_569258c54cd347f48ba8935a5cc13f1c": {
+      "id": "ellipse_569258c54cd347f48ba8935a5cc13f1c",
+      "type": "ellipse",
+      "name": "径向渐变",
+      "parentId": "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c",
+      "x": 490,
+      "y": 70,
+      "width": 180,
+      "height": 180,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0,
+        "fills": [
+          {
+            "type": "radial",
+            "angle": 0,
+            "center": [
+              0.35,
+              0.35
+            ],
+            "radius": 0.65,
+            "visible": true,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#FFFFE6FF"
+              },
+              {
+                "offset": 0.5,
+                "color": "#F0A06EFF"
+              },
+              {
+                "offset": 1,
+                "color": "#B14380FF"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "rect_d8088a25711e430cbedd33d771f17993": {
+      "id": "rect_d8088a25711e430cbedd33d771f17993",
+      "type": "rect",
+      "name": "双重阴影",
+      "parentId": "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c",
+      "x": 750,
+      "y": 70,
+      "width": 300,
+      "height": 170,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 24,
+        "effects": [
+          {
+            "type": "shadow",
+            "x": 12,
+            "y": 16,
+            "blur": 10,
+            "color": "#7565EB66",
+            "visible": true
+          },
+          {
+            "type": "shadow",
+            "x": -8,
+            "y": -6,
+            "blur": 5,
+            "color": "#ED678A40",
+            "visible": true
+          }
+        ]
+      }
+    },
+    "text_decc9afe55d54602bf53e09e543b4883": {
+      "id": "text_decc9afe55d54602bf53e09e543b4883",
+      "type": "text",
+      "name": "富文本标题",
+      "parentId": "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c",
+      "x": 60,
+      "y": 300,
+      "width": 1050,
+      "height": 112,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "Design 你好，世界。\n让每一段文字，都有自己的表达。",
+        "fontFamily": "Arial",
+        "fontSize": 30,
+        "fontWeight": 400,
+        "lineHeight": 48,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF",
+        "runs": [
+          {
+            "start": 0,
+            "end": 6,
+            "style": {
+              "fontSize": 52,
+              "lineHeight": 64,
+              "fontWeight": 700,
+              "color": "#7565EBFF"
+            }
+          },
+          {
+            "start": 7,
+            "end": 9,
+            "style": {
+              "fontSize": 40,
+              "fontWeight": 700,
+              "decoration": "underline",
+              "color": "#E05B75FF"
+            }
+          }
+        ]
+      }
+    },
+    "frame_e727f253bb6a4a749e777a564cd5a2aa": {
+      "id": "frame_e727f253bb6a4a749e777a564cd5a2aa",
+      "type": "frame",
+      "name": "自动换行与填充",
+      "parentId": "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c",
+      "x": 60,
+      "y": 470,
+      "width": 1080,
+      "height": 288,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "rect_35cb732c0c73401fa082d5bb385e86f4",
+        "rect_0ac626ed44574471be6675da027688ce",
+        "rect_bde7ddce4e994d32839151a46ed59300",
+        "rect_44155ce77752480f9d8dfbdf79f718db",
+        "rect_b4da06613973469aa73e3d0886ce9d3c"
+      ],
+      "paint": {
+        "fill": "#E9E4F6FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 20
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "horizontal",
+        "gap": 20,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "hug",
+        "wrap": true,
+        "lineGap": 20
+      }
+    },
+    "rect_35cb732c0c73401fa082d5bb385e86f4": {
+      "id": "rect_35cb732c0c73401fa082d5bb385e86f4",
+      "type": "rect",
+      "name": "布局卡片 1",
+      "parentId": "frame_e727f253bb6a4a749e777a564cd5a2aa",
+      "x": 24,
+      "y": 24,
+      "width": 330.6666666666667,
+      "height": 110,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFDD",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 14
+      },
+      "layoutItem": {
+        "widthMode": "fill",
+        "heightMode": "fixed",
+        "minWidth": 300,
+        "maxWidth": 100000,
+        "minHeight": 0,
+        "maxHeight": 100000,
+        "grow": 1
+      }
+    },
+    "rect_0ac626ed44574471be6675da027688ce": {
+      "id": "rect_0ac626ed44574471be6675da027688ce",
+      "type": "rect",
+      "name": "布局卡片 2",
+      "parentId": "frame_e727f253bb6a4a749e777a564cd5a2aa",
+      "x": 374.6666666666667,
+      "y": 24,
+      "width": 330.6666666666667,
+      "height": 110,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#CCC2F3FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 14
+      },
+      "layoutItem": {
+        "widthMode": "fill",
+        "heightMode": "fixed",
+        "minWidth": 300,
+        "maxWidth": 100000,
+        "minHeight": 0,
+        "maxHeight": 100000,
+        "grow": 1
+      }
+    },
+    "rect_bde7ddce4e994d32839151a46ed59300": {
+      "id": "rect_bde7ddce4e994d32839151a46ed59300",
+      "type": "rect",
+      "name": "布局卡片 3",
+      "parentId": "frame_e727f253bb6a4a749e777a564cd5a2aa",
+      "x": 725.3333333333334,
+      "y": 24,
+      "width": 330.6666666666667,
+      "height": 110,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#E6C0D9FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 14
+      },
+      "layoutItem": {
+        "widthMode": "fill",
+        "heightMode": "fixed",
+        "minWidth": 300,
+        "maxWidth": 100000,
+        "minHeight": 0,
+        "maxHeight": 100000,
+        "grow": 1
+      }
+    },
+    "rect_44155ce77752480f9d8dfbdf79f718db": {
+      "id": "rect_44155ce77752480f9d8dfbdf79f718db",
+      "type": "rect",
+      "name": "布局卡片 4",
+      "parentId": "frame_e727f253bb6a4a749e777a564cd5a2aa",
+      "x": 24,
+      "y": 154,
+      "width": 506,
+      "height": 110,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#BFD8D7FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 14
+      },
+      "layoutItem": {
+        "widthMode": "fill",
+        "heightMode": "fixed",
+        "minWidth": 300,
+        "maxWidth": 100000,
+        "minHeight": 0,
+        "maxHeight": 100000,
+        "grow": 1
+      }
+    },
+    "rect_b4da06613973469aa73e3d0886ce9d3c": {
+      "id": "rect_b4da06613973469aa73e3d0886ce9d3c",
+      "type": "rect",
+      "name": "布局卡片 5",
+      "parentId": "frame_e727f253bb6a4a749e777a564cd5a2aa",
+      "x": 550,
+      "y": 154,
+      "width": 506,
+      "height": 110,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#EBD5BAFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 14
+      },
+      "layoutItem": {
+        "widthMode": "fill",
+        "heightMode": "fixed",
+        "minWidth": 300,
+        "maxWidth": 100000,
+        "minHeight": 0,
+        "maxHeight": 100000,
+        "grow": 1
+      }
+    },
+    "frame_2301e573af93474082b691b29c17dced": {
+      "id": "frame_2301e573af93474082b691b29c17dced",
+      "type": "frame",
+      "name": "组件与原型",
+      "parentId": "page_depth",
+      "x": 1350,
+      "y": 60,
+      "width": 390,
+      "height": 320,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_ec720a2863214991abf42cd094cc6543"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "component": true,
+      "componentVariant": {
+        "setId": "卡片",
+        "values": {
+          "状态": "默认"
+        }
+      },
+      "variableBindings": {
+        "fill": "brand_color"
+      },
+      "interactions": [
+        {
+          "trigger": "click",
+          "delay": 1000,
+          "action": "back",
+          "transition": "fade",
+          "duration": 200
+        }
+      ]
+    },
+    "text_ec720a2863214991abf42cd094cc6543": {
+      "id": "text_ec720a2863214991abf42cd094cc6543",
+      "type": "text",
+      "name": "按钮标签",
+      "parentId": "frame_2301e573af93474082b691b29c17dced",
+      "x": 30,
+      "y": 45,
+      "width": 330,
+      "height": 70,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "共享按钮 · 点击返回",
+        "fontFamily": "Arial",
+        "fontSize": 26,
+        "fontWeight": 400,
+        "lineHeight": 36,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "frame_e034be440173437f8f7b72bab36ce4f1": {
+      "id": "frame_e034be440173437f8f7b72bab36ce4f1",
+      "type": "frame",
+      "name": "组件与原型 实例",
+      "parentId": "page_depth",
+      "x": 1810,
+      "y": 60,
+      "width": 390,
+      "height": 320,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_5bca8951033d435fb3b0b39c9f076f56"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "interactions": [
+        {
+          "trigger": "click",
+          "delay": 1000,
+          "action": "back",
+          "transition": "fade",
+          "duration": 200
+        }
+      ],
+      "instance": {
+        "componentId": "frame_2301e573af93474082b691b29c17dced",
+        "mapping": {
+          "frame_2301e573af93474082b691b29c17dced": "frame_e034be440173437f8f7b72bab36ce4f1",
+          "text_ec720a2863214991abf42cd094cc6543": "text_5bca8951033d435fb3b0b39c9f076f56"
+        },
+        "overrides": {}
+      }
+    },
+    "text_5bca8951033d435fb3b0b39c9f076f56": {
+      "id": "text_5bca8951033d435fb3b0b39c9f076f56",
+      "type": "text",
+      "name": "按钮标签",
+      "parentId": "frame_e034be440173437f8f7b72bab36ce4f1",
+      "x": 30,
+      "y": 45,
+      "width": 330,
+      "height": 70,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "共享按钮 · 点击返回",
+        "fontFamily": "Arial",
+        "fontSize": 26,
+        "fontWeight": 400,
+        "lineHeight": 36,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    }
+  },
+  "styles": {},
+  "variables": {
+    "modes": [
+      "默认",
+      "深色"
+    ],
+    "mode": "默认",
+    "items": {
+      "brand_color": {
+        "name": "品牌色",
+        "type": "color",
+        "values": {
+          "默认": "#7565EBFF",
+          "深色": "#45317DFF"
+        }
+      }
+    }
+  },
+  "prototype": {
+    "startFrameId": "frame_71f481e8aeb648dc8e1c1c3c5ae0d69c"
+  }
+}

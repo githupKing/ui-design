@@ -1,0 +1,1276 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "vector_page",
+      "name": "矢量深度验收",
+      "children": [
+        "vector_board"
+      ]
+    }
+  ],
+  "nodes": {
+    "vector_board": {
+      "id": "vector_board",
+      "type": "frame",
+      "name": "区域填色与修剪",
+      "parentId": "vector_page",
+      "x": 0,
+      "y": 0,
+      "width": 1000,
+      "height": 720,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "label_regions",
+        "vector_regions",
+        "label_crossings",
+        "vector_crossings",
+        "label_holes",
+        "vector_holes",
+        "label_trim",
+        "vector_trim",
+        "label_instructions",
+        "label_instructions2",
+        "label_instructions3"
+      ],
+      "paint": {
+        "fill": "#F6F7FBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "label_regions": {
+      "id": "label_regions",
+      "type": "text",
+      "name": "四个区域 · 独立颜色与渐变",
+      "parentId": "vector_board",
+      "x": 40,
+      "y": 30,
+      "width": 290,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "四个区域 · 独立颜色与渐变",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "vector_regions": {
+      "id": "vector_regions",
+      "type": "path",
+      "name": "区域填色示例",
+      "parentId": "vector_board",
+      "x": 40,
+      "y": 75,
+      "width": 260,
+      "height": 260,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#CBD3EFFF",
+        "stroke": "#26315BFF",
+        "strokeWidth": 2,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 30,
+                "y": 30,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v1",
+                "edgeId": "e1"
+              },
+              {
+                "x": 130,
+                "y": 30,
+                "inX": -50,
+                "inY": 0,
+                "outX": 50,
+                "outY": 0,
+                "vertexId": "v15",
+                "edgeId": "e7"
+              },
+              {
+                "x": 230,
+                "y": 30,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v2",
+                "edgeId": "e2"
+              },
+              {
+                "x": 230.00000000000006,
+                "y": 130,
+                "inX": -5.684341886080802e-14,
+                "inY": -50,
+                "outX": -5.684341886080802e-14,
+                "outY": 50,
+                "vertexId": "v13",
+                "edgeId": "e8"
+              },
+              {
+                "x": 230,
+                "y": 230,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v3",
+                "edgeId": "e3"
+              },
+              {
+                "x": 130,
+                "y": 230,
+                "inX": 50,
+                "inY": 0,
+                "outX": -50,
+                "outY": 0,
+                "vertexId": "v17",
+                "edgeId": "e9"
+              },
+              {
+                "x": 30,
+                "y": 230,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v4",
+                "edgeId": "e4"
+              },
+              {
+                "x": 30.000000000000004,
+                "y": 130,
+                "inX": -3.552713678800501e-15,
+                "inY": 50,
+                "outX": -3.552713678800501e-15,
+                "outY": -50,
+                "vertexId": "v9",
+                "edgeId": "e10"
+              }
+            ]
+          },
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 130,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v5",
+                "edgeId": "e5"
+              },
+              {
+                "x": 130,
+                "y": 30,
+                "inX": 0,
+                "inY": -18.357566877220247,
+                "outX": 0,
+                "outY": 25.018475187183576,
+                "vertexId": "v15",
+                "edgeId": "e11"
+              },
+              {
+                "x": 130,
+                "y": 130,
+                "inX": 0,
+                "inY": -37.49076240640822,
+                "outX": 0,
+                "outY": 37.49076240640824,
+                "vertexId": "v11",
+                "edgeId": "e12"
+              },
+              {
+                "x": 130,
+                "y": 230,
+                "inX": 0,
+                "inY": -25.018475187183526,
+                "outX": 0,
+                "outY": 18.35756687722028,
+                "vertexId": "v17",
+                "edgeId": "e13"
+              },
+              {
+                "x": 130,
+                "y": 260,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v6"
+              }
+            ]
+          },
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 130,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v7",
+                "edgeId": "e6"
+              },
+              {
+                "x": 30.000000000000004,
+                "y": 130,
+                "inX": -18.35756687722025,
+                "inY": 0,
+                "outX": 25.018475187183572,
+                "outY": 0,
+                "vertexId": "v9",
+                "edgeId": "e14"
+              },
+              {
+                "x": 130,
+                "y": 130,
+                "inX": -37.49076240640822,
+                "inY": 0,
+                "outX": 37.49076240640824,
+                "outY": 0,
+                "vertexId": "v11",
+                "edgeId": "e15"
+              },
+              {
+                "x": 230.00000000000006,
+                "y": 130,
+                "inX": -25.018475187183583,
+                "inY": 0,
+                "outX": 18.357566877220222,
+                "outY": 0,
+                "vertexId": "v13",
+                "edgeId": "e16"
+              },
+              {
+                "x": 260,
+                "y": 130,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v8"
+              }
+            ]
+          }
+        ],
+        "regions": [
+          {
+            "id": "region_1oo0jwp_by7o2h",
+            "loops": [
+              [
+                {
+                  "edgeId": "e1",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e11",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e14",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e10",
+                  "reversed": false
+                }
+              ]
+            ],
+            "fills": [
+              {
+                "type": "solid",
+                "visible": true,
+                "color": "#F16B77FF"
+              }
+            ]
+          },
+          {
+            "id": "region_1ol4flt_1csa5hn",
+            "loops": [
+              [
+                {
+                  "edgeId": "e7",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e2",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e15",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e11",
+                  "reversed": true
+                }
+              ]
+            ],
+            "fills": [
+              {
+                "type": "solid",
+                "visible": true,
+                "color": "#F9CB63FF"
+              }
+            ]
+          },
+          {
+            "id": "region_c30zlu_1877asg",
+            "loops": [
+              [
+                {
+                  "edgeId": "e8",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e3",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e12",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e15",
+                  "reversed": false
+                }
+              ]
+            ],
+            "fills": [
+              {
+                "type": "linear",
+                "visible": true,
+                "angle": 45,
+                "center": [
+                  0.5,
+                  0.5
+                ],
+                "radius": 0.5,
+                "stops": [
+                  {
+                    "offset": 0,
+                    "color": "#6579E8FF"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#B3A6F5FF"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "region_tetq2l_18wig2p",
+            "loops": [
+              [
+                {
+                  "edgeId": "e9",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e4",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e14",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e12",
+                  "reversed": false
+                }
+              ]
+            ],
+            "fills": [
+              {
+                "type": "solid",
+                "visible": true,
+                "color": "#71C8B0FF"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "label_crossings": {
+      "id": "label_crossings",
+      "type": "text",
+      "name": "曲线自交 · 多交点分段",
+      "parentId": "vector_board",
+      "x": 355,
+      "y": 30,
+      "width": 290,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "曲线自交 · 多交点分段",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "vector_crossings": {
+      "id": "vector_crossings",
+      "type": "path",
+      "name": "曲线交点示例",
+      "parentId": "vector_board",
+      "x": 355,
+      "y": 75,
+      "width": 300,
+      "height": 300,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#CBD3EFFF",
+        "stroke": "#26315BFF",
+        "strokeWidth": 2,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 50,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 45.08066615170342,
+                "outY": 45.08066615170342,
+                "vertexId": "v1",
+                "edgeId": "e1"
+              },
+              {
+                "x": 150.00000000000014,
+                "y": 120.00000000000023,
+                "inX": -22.540333075851663,
+                "inY": -34.91933384829673,
+                "outX": 19.72464000518569,
+                "outY": 30.557280900008323,
+                "vertexId": "v9",
+                "edgeId": "e3"
+              },
+              {
+                "x": 188.49001794597507,
+                "y": 200,
+                "inX": -6.574880001728587,
+                "inY": -22.77605243332485,
+                "outX": 38.49001794597501,
+                "outY": 133.33333333333337,
+                "vertexId": "v7",
+                "edgeId": "e4"
+              },
+              {
+                "x": 111.50998205402507,
+                "y": 200,
+                "inX": -38.49001794597518,
+                "inY": 133.33333333333337,
+                "outX": 6.574880001728445,
+                "outY": -22.776052433324878,
+                "vertexId": "v5",
+                "edgeId": "e5"
+              },
+              {
+                "x": 150.00000000000014,
+                "y": 120.00000000000023,
+                "inX": -19.72464000518596,
+                "inY": 30.557280900008294,
+                "outX": 22.54033307585142,
+                "outY": -34.919333848296745,
+                "vertexId": "v9",
+                "edgeId": "e6"
+              },
+              {
+                "x": 250,
+                "y": 0,
+                "inX": -45.08066615170338,
+                "inY": 45.08066615170341,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v2"
+              }
+            ]
+          },
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 200,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v3",
+                "edgeId": "e2"
+              },
+              {
+                "x": 111.50998205402507,
+                "y": 200,
+                "inX": -60.188789560399556,
+                "inY": 0,
+                "outX": 25.144156973847288,
+                "outY": 0,
+                "vertexId": "v5",
+                "edgeId": "e7"
+              },
+              {
+                "x": 188.49001794597507,
+                "y": 200,
+                "inX": -25.14415697384726,
+                "inY": 0,
+                "outX": 60.18878956039947,
+                "outY": 0,
+                "vertexId": "v7",
+                "edgeId": "e8"
+              },
+              {
+                "x": 300,
+                "y": 200,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v4"
+              }
+            ]
+          }
+        ],
+        "regions": [
+          {
+            "id": "region_83wm22_xjrrgc",
+            "loops": [
+              [
+                {
+                  "edgeId": "e3",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e7",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e5",
+                  "reversed": false
+                }
+              ]
+            ],
+            "fills": []
+          },
+          {
+            "id": "region_bcyrln_16ov5ft",
+            "loops": [
+              [
+                {
+                  "edgeId": "e4",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e7",
+                  "reversed": false
+                }
+              ]
+            ],
+            "fills": []
+          }
+        ]
+      }
+    },
+    "label_holes": {
+      "id": "label_holes",
+      "type": "text",
+      "name": "带孔边界 · 内外分别填色",
+      "parentId": "vector_board",
+      "x": 710,
+      "y": 30,
+      "width": 290,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "带孔边界 · 内外分别填色",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "vector_holes": {
+      "id": "vector_holes",
+      "type": "path",
+      "name": "内外区域",
+      "parentId": "vector_board",
+      "x": 710,
+      "y": 105,
+      "width": 200,
+      "height": 200,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#CBD3EFFF",
+        "stroke": "#26315BFF",
+        "strokeWidth": 2,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "evenodd",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v1",
+                "edgeId": "e1"
+              },
+              {
+                "x": 200,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v2",
+                "edgeId": "e2"
+              },
+              {
+                "x": 200,
+                "y": 200,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v3",
+                "edgeId": "e3"
+              },
+              {
+                "x": 0,
+                "y": 200,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v4",
+                "edgeId": "e4"
+              }
+            ]
+          },
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 50,
+                "y": 50,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v5",
+                "edgeId": "e5"
+              },
+              {
+                "x": 150,
+                "y": 50,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v6",
+                "edgeId": "e6"
+              },
+              {
+                "x": 150,
+                "y": 150,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v7",
+                "edgeId": "e7"
+              },
+              {
+                "x": 50,
+                "y": 150,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v8",
+                "edgeId": "e8"
+              }
+            ]
+          }
+        ],
+        "regions": [
+          {
+            "id": "region_1l3r2az_169ipqp",
+            "loops": [
+              [
+                {
+                  "edgeId": "e1",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e2",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e3",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e4",
+                  "reversed": false
+                }
+              ],
+              [
+                {
+                  "edgeId": "e8",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e7",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e6",
+                  "reversed": true
+                },
+                {
+                  "edgeId": "e5",
+                  "reversed": true
+                }
+              ]
+            ],
+            "fills": [
+              {
+                "type": "solid",
+                "visible": true,
+                "color": "#71C8B0FF"
+              }
+            ]
+          },
+          {
+            "id": "region_1yra2j0_1dbwlly",
+            "loops": [
+              [
+                {
+                  "edgeId": "e5",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e6",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e7",
+                  "reversed": false
+                },
+                {
+                  "edgeId": "e8",
+                  "reversed": false
+                }
+              ]
+            ],
+            "fills": [
+              {
+                "type": "solid",
+                "visible": true,
+                "color": "#F9CB63FF"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "label_trim": {
+      "id": "label_trim",
+      "type": "text",
+      "name": "修剪测试 · X 划过线段",
+      "parentId": "vector_board",
+      "x": 40,
+      "y": 420,
+      "width": 290,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "修剪测试 · X 划过线段",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "vector_trim": {
+      "id": "vector_trim",
+      "type": "path",
+      "name": "连续修剪示例",
+      "parentId": "vector_board",
+      "x": 40,
+      "y": 470,
+      "width": 300,
+      "height": 130,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#CBD3EFFF",
+        "stroke": "#26315BFF",
+        "strokeWidth": 2,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 30,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v1",
+                "edgeId": "e1"
+              },
+              {
+                "x": 49.999999999999986,
+                "y": 30,
+                "inX": -29.852536447115288,
+                "inY": 0,
+                "outX": 27.744704423294408,
+                "outY": 0,
+                "vertexId": "v11",
+                "edgeId": "e6"
+              },
+              {
+                "x": 150,
+                "y": 30,
+                "inX": -36.1276477883528,
+                "inY": 0,
+                "outX": 36.12764778835276,
+                "outY": 0,
+                "vertexId": "v13",
+                "edgeId": "e7"
+              },
+              {
+                "x": 249.99999999999991,
+                "y": 30,
+                "inX": -27.744704423294394,
+                "inY": 0,
+                "outX": 29.85253644711534,
+                "outY": 0,
+                "vertexId": "v15",
+                "edgeId": "e8"
+              },
+              {
+                "x": 300,
+                "y": 30,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v2"
+              }
+            ]
+          },
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 100,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v3",
+                "edgeId": "e2"
+              },
+              {
+                "x": 49.999999999999986,
+                "y": 100,
+                "inX": -29.852536447115288,
+                "inY": 0,
+                "outX": 27.744704423294408,
+                "outY": 0,
+                "vertexId": "v17",
+                "edgeId": "e9"
+              },
+              {
+                "x": 150,
+                "y": 100,
+                "inX": -36.1276477883528,
+                "inY": 0,
+                "outX": 36.12764778835276,
+                "outY": 0,
+                "vertexId": "v19",
+                "edgeId": "e10"
+              },
+              {
+                "x": 249.99999999999991,
+                "y": 100,
+                "inX": -27.744704423294394,
+                "inY": 0,
+                "outX": 29.85253644711534,
+                "outY": 0,
+                "vertexId": "v21",
+                "edgeId": "e11"
+              },
+              {
+                "x": 300,
+                "y": 100,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v4"
+              }
+            ]
+          },
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 50,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v5",
+                "edgeId": "e3"
+              },
+              {
+                "x": 49.999999999999986,
+                "y": 30,
+                "inX": 1.4210854715202004e-14,
+                "inY": -17.378029456981032,
+                "outX": 1.4210854715202004e-14,
+                "outY": 21.014965792561206,
+                "vertexId": "v11",
+                "edgeId": "e12"
+              },
+              {
+                "x": 49.999999999999986,
+                "y": 100,
+                "inX": 1.4210854715202004e-14,
+                "inY": -21.014965792561206,
+                "outX": 1.4210854715202004e-14,
+                "outY": 17.37802945698104,
+                "vertexId": "v17",
+                "edgeId": "e13"
+              },
+              {
+                "x": 50,
+                "y": 130,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v6"
+              }
+            ]
+          },
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 150,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v7",
+                "edgeId": "e4"
+              },
+              {
+                "x": 150,
+                "y": 30,
+                "inX": 0,
+                "inY": -17.378029456981032,
+                "outX": 0,
+                "outY": 21.014965792561206,
+                "vertexId": "v13",
+                "edgeId": "e14"
+              },
+              {
+                "x": 150,
+                "y": 100,
+                "inX": 0,
+                "inY": -21.014965792561206,
+                "outX": 0,
+                "outY": 17.37802945698104,
+                "vertexId": "v19",
+                "edgeId": "e15"
+              },
+              {
+                "x": 150,
+                "y": 130,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v8"
+              }
+            ]
+          },
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 250,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v9",
+                "edgeId": "e5"
+              },
+              {
+                "x": 249.99999999999991,
+                "y": 30,
+                "inX": 8.526512829121202e-14,
+                "inY": -17.378029456981032,
+                "outX": 8.526512829121202e-14,
+                "outY": 21.014965792561206,
+                "vertexId": "v15",
+                "edgeId": "e16"
+              },
+              {
+                "x": 249.99999999999991,
+                "y": 100,
+                "inX": 8.526512829121202e-14,
+                "inY": -21.014965792561206,
+                "outX": 8.526512829121202e-14,
+                "outY": 17.37802945698104,
+                "vertexId": "v21",
+                "edgeId": "e17"
+              },
+              {
+                "x": 250,
+                "y": 130,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v10"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "label_instructions": {
+      "id": "label_instructions",
+      "type": "text",
+      "name": "双击路径 → B 填色 / X 修剪",
+      "parentId": "vector_board",
+      "x": 450,
+      "y": 440,
+      "width": 290,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "双击路径 → B 填色 / X 修剪",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "label_instructions2": {
+      "id": "label_instructions2",
+      "type": "text",
+      "name": "Option 清除填色 / 保留线段",
+      "parentId": "vector_board",
+      "x": 450,
+      "y": 480,
+      "width": 290,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "Option 清除填色 / 保留线段",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "label_instructions3": {
+      "id": "label_instructions3",
+      "type": "text",
+      "name": "Esc 取消 · 撤销恢复整次操作",
+      "parentId": "vector_board",
+      "x": 450,
+      "y": 520,
+      "width": 290,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "Esc 取消 · 撤销恢复整次操作",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    }
+  },
+  "styles": {}
+}

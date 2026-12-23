@@ -1,0 +1,360 @@
+[
+  {
+    "name": "distinct insertions",
+    "before": {
+      "content": "Hello world"
+    },
+    "local": {
+      "content": "Hello brave world"
+    },
+    "remote": {
+      "content": "Hello world!"
+    },
+    "expected": {
+      "content": "Hello brave world!"
+    }
+  },
+  {
+    "name": "delete and replace Chinese",
+    "before": {
+      "content": "今天一起设计按钮"
+    },
+    "local": {
+      "content": "今天设计按钮"
+    },
+    "remote": {
+      "content": "今天一起设计卡片"
+    },
+    "expected": {
+      "content": "今天设计卡片"
+    }
+  },
+  {
+    "name": "emoji boundaries",
+    "before": {
+      "content": "A😀BC"
+    },
+    "local": {
+      "content": "A😃BC"
+    },
+    "remote": {
+      "content": "A😀BCD"
+    },
+    "expected": {
+      "content": "A😃BCD"
+    }
+  },
+  {
+    "name": "shift formatting after insertion",
+    "before": {
+      "content": "abcd"
+    },
+    "local": {
+      "content": "Zabcd"
+    },
+    "remote": {
+      "content": "abcd",
+      "runs": [
+        {
+          "start": 2,
+          "end": 4,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "content": "Zabcd",
+      "runs": [
+        {
+          "start": 3,
+          "end": 5,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "disjoint styles same span",
+    "before": {
+      "content": "abcd"
+    },
+    "local": {
+      "content": "abcd",
+      "runs": [
+        {
+          "start": 0,
+          "end": 2,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    "remote": {
+      "content": "abcd",
+      "runs": [
+        {
+          "start": 0,
+          "end": 2,
+          "style": {
+            "fontWeight": 700
+          }
+        }
+      ]
+    },
+    "expected": {
+      "content": "abcd",
+      "runs": [
+        {
+          "start": 0,
+          "end": 2,
+          "style": {
+            "italic": true,
+            "fontWeight": 700
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "independent global styles",
+    "before": {
+      "content": "abc",
+      "fontSize": 16,
+      "color": "#000000FF"
+    },
+    "local": {
+      "content": "abc",
+      "fontSize": 20,
+      "color": "#000000FF"
+    },
+    "remote": {
+      "content": "abc",
+      "fontSize": 16,
+      "color": "#FF0000FF"
+    },
+    "expected": {
+      "content": "abc",
+      "fontSize": 20,
+      "color": "#FF0000FF"
+    }
+  },
+  {
+    "name": "inherit unchanged rich span",
+    "before": {
+      "content": "abcd",
+      "runs": [
+        {
+          "start": 0,
+          "end": 4,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    "local": {
+      "content": "aXbcd",
+      "runs": [
+        {
+          "start": 0,
+          "end": 5,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    "remote": {
+      "content": "abcdY",
+      "runs": [
+        {
+          "start": 0,
+          "end": 5,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "content": "aXbcdY",
+      "runs": [
+        {
+          "start": 0,
+          "end": 6,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "identical operation",
+    "before": {
+      "content": "abc"
+    },
+    "local": {
+      "content": "abcd"
+    },
+    "remote": {
+      "content": "abcd"
+    },
+    "expected": {
+      "content": "abcd"
+    }
+  },
+  {
+    "name": "same insertion position conflicts",
+    "before": {
+      "content": "abc"
+    },
+    "local": {
+      "content": "aXbc"
+    },
+    "remote": {
+      "content": "aYbc"
+    },
+    "conflict": true
+  },
+  {
+    "name": "overlapping replacement conflicts",
+    "before": {
+      "content": "abcdef"
+    },
+    "local": {
+      "content": "aXef"
+    },
+    "remote": {
+      "content": "abcYf"
+    },
+    "conflict": true
+  },
+  {
+    "name": "same style property conflicts",
+    "before": {
+      "content": "abc"
+    },
+    "local": {
+      "content": "abc",
+      "runs": [
+        {
+          "start": 0,
+          "end": 2,
+          "style": {
+            "fontSize": 20
+          }
+        }
+      ]
+    },
+    "remote": {
+      "content": "abc",
+      "runs": [
+        {
+          "start": 1,
+          "end": 3,
+          "style": {
+            "fontSize": 30
+          }
+        }
+      ]
+    },
+    "conflict": true
+  },
+  {
+    "name": "multiple separated edits interleave",
+    "before": {
+      "content": "abcdefghij"
+    },
+    "local": {
+      "content": "AbcdefghiJ"
+    },
+    "remote": {
+      "content": "abcDEfghij"
+    },
+    "expected": {
+      "content": "AbcDEfghiJ"
+    }
+  },
+  {
+    "name": "shared hunk is applied once",
+    "before": {
+      "content": "abcdefghi"
+    },
+    "local": {
+      "content": "AbcdefghI"
+    },
+    "remote": {
+      "content": "AbcdEfghi"
+    },
+    "expected": {
+      "content": "AbcdEfghI"
+    }
+  },
+  {
+    "name": "multiple emoji hunks preserve UTF16 style offsets",
+    "before": {
+      "content": "甲😀乙🙂丙"
+    },
+    "local": {
+      "content": "甲😃乙🙂丙!"
+    },
+    "remote": {
+      "content": "甲😀新乙🙂丙"
+    },
+    "expected": {
+      "content": "甲😃新乙🙂丙!"
+    }
+  },
+  {
+    "name": "format survives multiple character insertions",
+    "before": {
+      "content": "abcd"
+    },
+    "local": {
+      "content": "XabcdY"
+    },
+    "remote": {
+      "content": "abcd",
+      "runs": [
+        {
+          "start": 1,
+          "end": 3,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "content": "XabcdY",
+      "runs": [
+        {
+          "start": 2,
+          "end": 4,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "overlap in one of several hunks conflicts",
+    "before": {
+      "content": "abcdefghi"
+    },
+    "local": {
+      "content": "AbcDefghI"
+    },
+    "remote": {
+      "content": "abcZefghi"
+    },
+    "conflict": true
+  }
+]

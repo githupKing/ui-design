@@ -1,0 +1,25 @@
+@value toolFontSize, toolLineHeight, toolFontFamily, toolHeadingWeight from "./tool-typography.module.css";
+.chrome.chrome{height:48px;min-height:48px;flex:none;display:flex;align-items:center;flex-wrap:nowrap;gap:12px;padding:0 12px;position:relative;z-index:40;justify-content:space-between;border-bottom:1px solid #e9e9eb;background:#fafafa;color:#303238;font:toolFontSize/toolLineHeight toolFontFamily;box-sizing:border-box}
+.fileHeading{display:flex;align-items:center;gap:8px;width:236px;flex:none;min-width:0}
+.chrome .name{min-width:30px;width:100%;flex:1;height:28px;padding:2px 0;border:0;background:transparent;color:inherit;box-shadow:none;text-overflow:ellipsis;font:toolHeadingWeight toolFontSize/toolLineHeight toolFontFamily}
+.chrome.chrome button{font:inherit;color:inherit;cursor:pointer}.chrome.chrome button:disabled{opacity:.4;cursor:default}.chrome button:focus-visible,.chrome summary:focus-visible{outline:2px solid #89a6ff;outline-offset:1px}
+.chrome.chrome .brand{background:none;padding:0;border:0;border-radius:0;width:23px;height:23px;flex:none}
+.status{flex:none;margin-left:-3px}.status i{display:block;width:5px;height:5px;border-radius:50%;background:#69ac91}.status i[data-error=true]{background:#db6659}
+.visuallyHidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.fileMenu{position:relative;color:#555960}.fileMenu>summary{display:flex;width:24px;height:28px;padding:4px;align-items:center;justify-content:center;cursor:pointer;list-style:none;box-sizing:border-box}.fileMenu>summary::-webkit-details-marker{display:none}.menuGlyph{display:grid;gap:4px;width:15px}.menuGlyph i{display:block;height:1.5px;background:currentColor}
+.fileMenu>div{position:absolute;left:0;top:calc(100% + 8px);width:226px;max-height:calc(100dvh - 64px);overflow:auto;padding:5px;background:#fff;border:1px solid #e5e6e9;border-radius:7px;box-shadow:0 8px 24px #18223a24;box-sizing:border-box}
+.chrome .fileMenu>div>button{display:flex;align-items:center;justify-content:flex-start;min-height:30px;width:100%;padding:5px 8px;gap:8px;border:0;border-radius:4px;background:transparent;text-align:left}.chrome .fileMenu>div>button:hover{background:#edf2ff}.fileMenu small{font-size:toolFontSize;margin-left:auto;color:#9498a1;white-space:nowrap}
+.tools{flex:1;min-width:0;display:flex;justify-content:center;align-items:center}
+.actions{display:flex;align-items:center;gap:5px;flex:none}.chrome .actions>button{height:32px;min-width:30px;padding:5px 7px;border:0;border-radius:5px;background:transparent;display:flex;align-items:center;justify-content:center}.chrome .actions>button:hover{background:#eceef1}.chrome .actions>.primary{min-width:48px;background:#3567f6;color:white;padding:5px 12px}.chrome[data-mode=dev] .actions>.primary{background:#159b64}.chrome .actions>.modeToggle{background:#f0f0f0;border-radius:16px;color:#6a6e76;width:36px}.chrome .actions>.modeToggle[data-active=true]{background:#e4efe8;color:#15816c}
+/* Reserve the full zoom range (0.02% … 20000%) so the centre toolbar
+   and the adjacent actions do not move as the number of digits changes. */
+.zoom{flex:0 0 84px;width:84px;margin-left:2px}
+.zoom summary{height:32px;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 8px;background:#f0f0f0;border-radius:5px;box-sizing:border-box}.zoom summary:after{content:'⌄';font-size:toolFontSize;color:#73777e}.zoom summary::-webkit-details-marker{display:none}.chrome .zoom details>div{left:auto;right:0;top:calc(100% + 9px);bottom:auto;z-index:60}
+.workspace{--left-width:260px;--right-width:252px;min-height:0;flex:1;display:grid;grid-template-columns:var(--left-width) minmax(0,1fr) var(--right-width);overflow:hidden}.workspace>[hidden]{display:none}
+/* Keep the left panel, canvas and inspector in their slots when a panel is hidden. */
+.workspace>:nth-child(1){grid-row:1;grid-column:1}.workspace>:nth-child(2){grid-row:1;grid-column:2}.workspace>:nth-child(3){grid-row:1;grid-column:3}
+@media(max-width:1200px){.fileHeading{width:205px}.chrome.chrome{gap:8px}.actions>[data-compact-hide]{display:none!important}}
+@media(max-width:1000px){.fileHeading{width:180px}.actions{gap:3px}.actions>[data-online]{display:none}}
+@media(max-width:800px){.workspace{--left-width:174px;--right-width:224px}.chrome.chrome{padding:0 7px;gap:4px}.fileHeading{width:154px;gap:5px}.chrome .actions>.primary{min-width:40px;padding:5px 8px}.chrome .actions>.modeToggle{width:30px}.zoom{width:74px;flex-basis:74px}.zoom summary{padding:5px;gap:2px}}
+@media(max-width:640px){.fileHeading{width:117px}.chrome.chrome .brand{display:none}.chrome .actions>.modeToggle{display:none}.actions{gap:0}.chrome .actions>button{min-width:24px;padding:5px}.zoom{width:59px;flex-basis:59px}.zoom summary{padding:4px;justify-content:center}.zoom summary:after{display:none}}
+.workspace[data-left-open=false]{--left-width:0px}.workspace[data-right-open=false]{--right-width:0px}

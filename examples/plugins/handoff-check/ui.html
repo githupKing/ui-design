@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body{font:13px/1.6 system-ui;color:#233250}
+  header,article{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  h2{font-size:17px;margin:0}p,small{color:#5a6b83}
+  article{padding:12px 0;border-top:1px solid #e8ecf3}
+  strong,small{display:block;overflow-wrap:anywhere}
+  button{color:#3056c6;background:#edf2ff;border:0;border-radius:7px;padding:6px 12px;white-space:nowrap}
+  img{display:block;max-width:100%;max-height:174px;margin:12px auto}
+</style>
+<header><h2>画板交付检查</h2><button id="quit">完成检查</button></header>
+<p>统计选中画板，未选择时检查当前页的顶层画板。预览在本地生成。</p>
+<section></section>
+<div role="status"></div>
+<img alt="">
+<script>
+  const send = value => parent.postMessage(value, '*');
+  const statusLine = document.querySelector('[role=status]');
+  const preview = document.querySelector('img');
+  document.querySelector('#quit').onclick = () => send('close');
+  onmessage = event => {
+    const {rows, png, name, error} = event.data;
+    if (error) statusLine.textContent = error;
+    if (png) {
+      if (preview.src) URL.revokeObjectURL(preview.src);
+      preview.src = URL.createObjectURL(new Blob([png], {type:'image/png'}));
+      statusLine.textContent = name + ' · 1× 预览';
+    }
+    if (!rows) return;
+    if (!rows.length) statusLine.textContent = '没有可检查的画板。请勾选读取当前设计文档，或选中画板再运行。';
+    for (const row of rows) {
+      const article = document.createElement('article');
+      article.innerHTML = '<div><strong></strong><small></small></div><button>预览</button>';
+      article.querySelector('strong').textContent = row.name;
+      article.querySelector('small').textContent = row.size + ' · ' + row.texts + ' 个文本层 · ' + row.exports + ' 个已配置导出的图层';
+      article.querySelector('button').onclick = () => send(row.id);
+      document.querySelector('section').appendChild(article);
+    }
+  };
+</script>

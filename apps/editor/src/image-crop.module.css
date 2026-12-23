@@ -1,0 +1,9 @@
+@value toolFontSize from "../../../packages/shared-ui/src/tool-typography.module.css";
+.stage{display:flex;justify-content:center;align-items:center;min-height:180px;padding:24px;background:#f4f5f8;border:1px solid #eceef2;border-radius:12px;overflow:auto}
+.window{position:relative;flex-shrink:0;overflow:hidden;background:repeating-conic-gradient(#e8e9ed 0% 25%,#fff 0% 50%) 0/16px 16px;box-shadow:0 0 0 1px #b8bbca,0 6px 24px #24273318}
+.window canvas{display:block;cursor:grab;touch-action:none;outline-offset:-3px}
+.window canvas:active{cursor:grabbing}
+.grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 33.1%,#ffffff80 33.1%,#ffffff80 33.5%,transparent 33.5%,transparent 66.5%,#ffffff80 66.5%,#ffffff80 66.9%,transparent 66.9%),linear-gradient(to bottom,transparent 33.1%,#ffffff80 33.1%,#ffffff80 33.5%,transparent 33.5%,transparent 66.5%,#ffffff80 66.5%,#ffffff80 66.9%,transparent 66.9%)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-size:toolFontSize;color:#74798a}
+.controls{display:flex;gap:16px;align-items:center;margin-top:22px;font-size:toolFontSize}.controls input{flex:1;min-width:60px;accent-color:#4968f4}.controls output{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:toolFontSize;color:#74798a;line-height:1.7}.error{color:#b42336;font-size:toolFontSize}.actions{display:flex;gap:8px;align-items:center;margin-top:22px}.actions span{flex:1}.actions .primary{background:#4968f4;color:white;border-color:#4968f4}

@@ -1,0 +1,13 @@
+.filters{display:flex;gap:8px;align-items:center;margin:10px 0}.filters button[aria-pressed=true]{background:#3169f5;color:white}.threads{max-height:38vh;overflow:auto}.threads article{border:1px solid #e5dfee;border-radius:8px;padding:12px;margin:12px 0}.threads article header{align-items:center;gap:8px}.threads article header>strong{flex:1}.threads article header>button{margin:0;font-size:12px;border:1px solid #ddd;padding:4px 8px}.message{padding:10px 0;border-bottom:1px solid #f0edf5}.message>div{display:flex;gap:8px;align-items:center}.message time{font-size:11px;color:#93869d;flex:1}.message p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}.message small{color:#7565c7}.message button{font-size:11px!important;padding:2px 6px!important}.compose{margin-top:20px;display:flex;flex-direction:column;gap:10px}.compose textarea{resize:vertical;min-height:80px;border:1px solid #d7cde5;border-radius:8px;padding:10px;font:inherit}.mentions{display:flex;flex-wrap:wrap;gap:8px}.mentions label{display:flex;align-items:center;gap:4px}
+
+.pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pinGroup{position:absolute;pointer-events:auto}.pins .pin{display:flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;border:2px solid white;border-radius:50% 50% 50% 2px;background:#7559d9;color:white;font-size:11px;box-shadow:0 2px 7px #39275e44;cursor:pointer;transform:translate(-4px,-25px)}.pins .pin:focus-visible{outline:3px solid #219ebc;outline-offset:2px}.pins .pin:hover{background:#563cb5;color:white}.pinMenu{position:absolute;top:8px;left:-30px;min-width:155px;max-height:180px;overflow:auto;background:white;border:1px solid #d9d0e9;border-radius:6px;box-shadow:0 5px 18px #39275e33;padding:4px;z-index:4}.pinMenu button{display:block;width:100%;white-space:nowrap;text-align:left;padding:7px 10px;border:0;background:white;color:#59456f}
+.pickArea{position:absolute;inset:0;z-index:25;touch-action:none;cursor:crosshair;outline:none;overflow:hidden}
+.pickArea>button{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#242835;color:#fff;font-size:12px;border:0;padding:8px 14px;border-radius:7px;cursor:pointer;z-index:1}
+.region{position:absolute;box-sizing:border-box;border:1.5px dashed #4767ec;pointer-events:none;background:#4169eb0d}
+.region[data-proof=true]{border-color:#cf7306;background:#f386000d}
+.pins .pin[data-proof=true]{background:#b85600}
+.lanes{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.lanes button{padding:6px 10px;font-size:12px;border:0;cursor:pointer;border-radius:5px;background:#f1f3f7}
+.lanes button[aria-pressed=true]{background:#e7edff;color:#244ace}
+.lanes button:last-child{margin-left:auto}
+

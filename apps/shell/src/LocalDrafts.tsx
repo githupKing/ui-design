@@ -1,0 +1,26 @@
+import {useEffect,useState} from 'react';
+import {DraftRepository,newUUID,type DraftSummary} from '@design/editor-core';
+import {UiIcon} from '@design/shared-ui';
+import {WorkspaceEmptyState} from './WorkspaceLayout';
+import {Modal} from '../../editor/src/Modal';
+import styles from './workspace.module.css';
+
+export function LocalDrafts({userId,query,navigate}:{userId:string;query:string;navigate:(path:string)=>Promise<void>}){
+ const [items,setItems]=useState<DraftSummary[]>([]),[revision,reload]=useState(0),[trash,setTrash]=useState(false),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[error,setError]=useState(''),[legacy,setLegacy]=useState(false);
+ useEffect(()=>{let disposed=false;const repository=new DraftRepository();setLoading(true);void repository.list(userId).then(items=>{if(!disposed)setItems(items);}).catch(e=>{if(!disposed)setError(e.message);}).finally(()=>{if(!disposed)setLoading(false);void repository.close().catch(()=>{});});return()=>{disposed=true;};},[userId,revision]);
+ useEffect(()=>{const refresh=()=>reload(n=>n+1);window.addEventListener('focus',refresh);return()=>window.removeEventListener('focus',refresh);},[]);
+ async function act(work:(repository:DraftRepository)=>Promise<void>){if(busy)return;setBusy(true);setError('');const repository=new DraftRepository();try{await work(repository);reload(n=>n+1);}catch(e){setError(e instanceof Error?e.message:'草稿操作失败');}finally{await repository.close().catch(()=>{});setBusy(false);}}
+ async function create(repository:DraftRepository){const id='draft_'+newUUID();await repository.write(userId,id,{scene:{schemaVersion:1,pages:[{id:'page_home',name:'页面 1',children:[]}],nodes:{},styles:{}},title:'未命名草稿',baseVersion:0,localSequence:1,savedAt:new Date().toISOString()});await navigate('/editor/'+id+'?mode=edit');}
+ async function recoverLegacy(repository:DraftRepository){let count=0;for(const [owner,key] of [['designer-local','local'],['demo-local','demo']]){const draft=await repository.read(owner,key);if(!draft)continue;const id='draft_'+newUUID(),oldScope=JSON.stringify([owner,key]),newScope=JSON.stringify([userId,id]);for(const asset of new Set(Object.values(draft.scene.nodes).flatMap(n=>n.assetId?[n.assetId]:[]))){const blob=await repository.getAsset(oldScope,asset);if(!blob)throw new Error('旧版草稿有缺失图片，原草稿已保留，请先导出备份');await repository.putAsset(newScope,asset,blob);}await repository.write(userId,id,{...draft,title:(draft.title||'旧版草稿')+' · 恢复副本',baseVersion:0,localSequence:1,savedAt:new Date().toISOString(),pendingSave:undefined,collaboration:undefined});count++;}if(!count)throw new Error('此浏览器没有旧版本机草稿');setLegacy(false);}
+ const shown=items.filter(item=>!!item.trashedAt===trash&&item.title.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+ return <section aria-label="本机草稿">
+  <div className={styles.draftIntro}><div><strong>保存在当前浏览器，按账号独立保存</strong><p>云端未提交的修改也会列在这里。清除浏览器数据会移除本机草稿，请及时导出源文件备份。</p></div><button className={styles.primary} disabled={busy} onClick={()=>void act(create)}><UiIcon name="plus" size={16}/>新建本机草稿</button></div>
+  <div className={styles.filters}><div className={styles.draftTabs}><button aria-pressed={!trash} onClick={()=>setTrash(false)}>全部草稿</button><button aria-pressed={trash} onClick={()=>setTrash(true)}>本机回收站</button></div><button onClick={()=>setLegacy(true)}>恢复旧版草稿</button></div>
+  {error&&<p className={styles.error} role="alert">{error}<button onClick={()=>reload(n=>n+1)}>重新加载</button></p>}
+  {loading?<p role="status">正在读取本机草稿…</p>:shown.length?<div className={styles.grid}>{shown.map(item=><article className={styles.card} key={item.key}>
+   <button className={styles.preview} disabled={!!item.trashedAt||busy} onClick={()=>void navigate('/editor/'+item.fileId+'?mode=edit')} aria-label={'打开草稿 '+item.title}><div className={styles.placeholder}><div><UiIcon name="file" size={30}/><span>{item.title}</span><small>{item.pages} 个页面 · {item.layers} 个图层</small></div></div></button>
+   <div className={styles.fileMeta}><div className={styles.fileTitle}><strong>{item.title}</strong></div><p>{item.kind==='recovery'?'云端待恢复修改':'本机草稿'} · {new Date(item.savedAt).toLocaleString('zh-CN')}</p><div className={styles.draftActions}>{item.trashedAt?<button disabled={busy} onClick={()=>void act(r=>r.trash(userId,item.key,false))}>恢复草稿</button>:<><button disabled={busy} onClick={()=>void navigate('/editor/'+item.fileId+'?mode=edit')}>{item.kind==='recovery'?'打开文件并恢复':'继续编辑'}</button>{item.kind==='local'&&<button disabled={busy} onClick={()=>void act(r=>r.trash(userId,item.key,true))}>移至本机回收站</button>}</>}</div></div>
+  </article>)}</div>:<WorkspaceEmptyState icon={trash?'trash':'file'} title={query?'没有匹配的草稿':trash?'本机回收站为空':'还没有本机草稿'} description={query?'试试其他关键词。':trash?'移除的本机草稿可以在这里恢复。':'创建一个空白文件，随时记录灵感。'}/>}
+  {legacy&&<Modal label="恢复旧版草稿" close={()=>!busy&&setLegacy(false)}><div className={styles.dialogForm}><h2>恢复此浏览器的旧版草稿</h2><p>旧版本地工作区没有区分账号。确认这些设计属于你后，可复制到当前账号的草稿箱，原数据会保留。</p>{error&&<p role="alert">{error}</p>}<footer><button disabled={busy} onClick={()=>setLegacy(false)}>取消</button><button className={styles.primary} disabled={busy} onClick={()=>void act(recoverLegacy)}>复制到我的草稿箱</button></footer></div></Modal>}
+ </section>;
+}

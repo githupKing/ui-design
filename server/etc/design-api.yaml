@@ -1,0 +1,52 @@
+Name: design-api
+BillingAdminUsers: ${DESIGN_BILLING_ADMIN_USERS}
+Host: 127.0.0.1
+Port: 8888
+Mode: dev
+Timeout: 10000
+MaxBytes: 6291456
+Auth:
+  AccessSecret: ${DESIGN_JWT_SECRET}
+  AccessExpire: 28800
+Postgres:
+  DataSource: ${DESIGN_POSTGRES_DSN}
+  MaxOpenConns: 20
+  MaxIdleConns: 5
+Storage:
+  Enabled: true
+  Endpoint: ${DESIGN_S3_ENDPOINT}
+  PublicEndpoint: ${DESIGN_S3_PUBLIC_ENDPOINT}
+  Region: ${DESIGN_S3_REGION}
+  Bucket: ${DESIGN_S3_BUCKET}
+  AccessKey: ${DESIGN_S3_ACCESS_KEY}
+  SecretKey: ${DESIGN_S3_SECRET_KEY}
+  Secure: ${DESIGN_S3_SECURE}
+  UploadTTLSeconds: 300
+  MaxImageBytes: 5242880
+  MaxImagePixels: 20000000
+Scene:
+  MaxBytes: 5242880
+  MaxNodes: 10000
+  MaxDepth: 32
+PublicBaseURL: ${DESIGN_PUBLIC_BASE_URL}
+RegistrationEnabled: true
+Log:
+  ServiceName: design-api
+  Mode: console
+  Level: error
+Middlewares:
+  Log: false
+
+# Enable only after merchant configuration and sandbox acceptance. PEM files stay on the server.
+Alipay:
+  Enabled: false
+  Gateway: https://openapi.alipay.com/gateway.do
+
+SMS:
+  Mode: disabled
+  PreviewDirectory: ./.local/sms-preview
+
+# Shared administration uses independent RBAC sessions, not designer login tokens.
+Admin:
+  Enabled: false
+  RBACBaseURL: http://127.0.0.1:12417/rbac/v1

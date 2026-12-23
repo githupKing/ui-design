@@ -1,0 +1,16 @@
+/** Separable max/min filter of alpha in O(width*height), independent of spread radius. */
+export function spreadAlpha(data:Uint8ClampedArray,width:number,height:number,radius:number){
+ const r=Math.min(Math.max(width,height),Math.round(Math.abs(radius)));if(!r)return data.slice();const dilate=radius>0,a=new Uint8ClampedArray(width*height),b=new Uint8ClampedArray(a.length),out=data.slice();for(let i=0;i<a.length;i++)a[i]=data[i*4+3];
+ const pass=(source:Uint8ClampedArray,target:Uint8ClampedArray,length:number,lines:number,along:number,across:number)=>{const deque=new Int32Array(length+2*r+1);for(let line=0;line<lines;line++){let head=0,tail=0;const value=(i:number)=>i<0||i>=length?0:source[line*across+i*along];for(let i=-r;i<length+r;i++){while(head<tail&&(dilate?value(deque[tail-1])<=value(i):value(deque[tail-1])>=value(i)))tail--;deque[tail++]=i;while(head<tail&&deque[head]<i-2*r)head++;const x=i-r;if(x>=0)target[line*across+x*along]=value(deque[head]);}}};
+ pass(a,b,width,height,1,width);pass(b,a,height,width,width,1);for(let i=0;i<a.length;i++){out[i*4]=out[i*4+1]=out[i*4+2]=255;out[i*4+3]=a[i];}return out;
+}
+export function sampleChannel(data:Uint8ClampedArray,w:number,h:number,x:number,y:number,c:number){x=Math.min(w-1,Math.max(0,x));y=Math.min(h-1,Math.max(0,y));const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,at=(a:number,b:number)=>data[(Math.min(h-1,b)*w+Math.min(w-1,a))*4+c];return (at(ix,iy)*(1-fx)+at(ix+1,iy)*fx)*(1-fy)+(at(ix,iy+1)*(1-fx)+at(ix+1,iy+1)*fx)*fy;}
+/** Compact standards-compliant PNG with stored deflate blocks, available in Node and browsers. */
+export function rgbaPNG(width:number,height:number,rgba:Uint8ClampedArray){
+ const scan=new Uint8Array(height*(width*4+1));for(let y=0;y<height;y++)scan.set(rgba.subarray(y*width*4,(y+1)*width*4),y*(width*4+1)+1);
+ const parts:Uint8Array[]=[new Uint8Array([0x78,0x01])];for(let i=0;i<scan.length;i+=65535){const block=scan.subarray(i,i+65535),len=block.length;parts.push(new Uint8Array([i+len===scan.length?1:0,len&255,len>>>8,(~len)&255,(~len>>>8)&255]),block);}
+ let a=1,b=0;for(const byte of scan){a=(a+byte)%65521;b=(b+a)%65521;}const adler=new Uint8Array(4);new DataView(adler.buffer).setUint32(0,((b<<16)|a)>>>0);parts.push(adler);
+ const concat=(ps:Uint8Array[])=>{const result=new Uint8Array(ps.reduce((s,p)=>s+p.length,0));let at=0;for(const p of ps){result.set(p,at);at+=p.length;}return result;};
+ const chunk=(name:string,data:Uint8Array)=>{const bytes=new Uint8Array(data.length+12),view=new DataView(bytes.buffer);view.setUint32(0,data.length);bytes.set(new TextEncoder().encode(name),4);bytes.set(data,8);let crc=0xffffffff;for(const byte of bytes.subarray(4,-4)){crc^=byte;for(let bit=0;bit<8;bit++)crc=crc&1?0xedb88320^(crc>>>1):crc>>>1;}view.setUint32(bytes.length-4,(crc^0xffffffff)>>>0);return bytes;};
+ const header=new Uint8Array(13),hv=new DataView(header.buffer);hv.setUint32(0,width);hv.setUint32(4,height);header[8]=8;header[9]=6;const bytes=concat([new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',concat(parts)),chunk('IEND',new Uint8Array())]);let text='';for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));return 'data:image/png;base64,'+btoa(text);
+}

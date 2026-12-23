@@ -1,2 +1,63 @@
-# ui-design
-ui 设计软件
+# 界舟设计 · Jiezhou Design
+
+把界面设计、多人协作和研发交付放进同一个浏览器工作区。你可以在自己的服务器上运行界舟，用可编辑的图层制作界面，给团队共享只读预览，或将设计保存为包含图片的 `.design` 文件。
+
+[在本机运行](#在本机运行) · [开发与测试](#开发与测试) · [参与贡献](CONTRIBUTING.md) · [支持界舟](#支持界舟) · [AGPL-3.0-only](LICENSE)
+
+## 可以试什么
+
+- 在画板里组合文本、图片和矢量，使用自动布局、约束、组件变体和实例覆盖。
+- 在团队里共享设计，跟踪评论和版本。通过只读链接查看标注、切图和代码片段。
+- 在「插件中心 → 安装本机插件」导入自己有权使用的 JS 或 ZIP。兼容部分 MasterGo、Figma 接口。界舟不打包第三方原版插件，也无需连接 MasterGo。
+- 想写第一个插件，可以打开[画板交付检查](examples/plugins/handoff-check/)，在编辑器「插件 → 已安装插件」中载入示例。内置工具可直接使用。
+
+## 在本机运行
+
+使用 Node.js 22、pnpm 8.6.1、Go 1.26.x 和 Docker Compose v2。以下命令适用于 macOS 或 Linux 上的 Bash。在仓库根目录执行。
+
+```sh
+pnpm install --frozen-lockfile
+node scripts/init-env.mjs
+pnpm infra:up
+pnpm dev:server
+```
+
+初次构建对象存储需要下载 Go 依赖。另开终端运行 `pnpm dev`，打开 [本机界舟](http://localhost:3000/)。可用邮箱注册测试账号，创建空白设计。开发配置不要求真实短信和支付账号。
+
+- [健康检查](http://127.0.0.1:8888/api/v1/health)用于确认进程响应，[就绪检查](http://127.0.0.1:8888/api/v1/ready)用于检查依赖。
+- `node scripts/init-env.mjs` 为本机随机生成凭据，保留已有的 `.env`。工作台用 3000，编辑器和查看器用 7101、7102。数据库用 54329，对象存储用 19000、19001。
+- 首次创建空数据库卷时，会按文件名执行 [db](db/) 下的 SQL。已有数据库要先备份，再按序应用缺失的迁移。重启容器不会自动迁移旧卷。
+- 只想用本机 PostgreSQL 时，在空库依次执行上述 SQL，将 `.env` 内的 `DESIGN_POSTGRES_DSN` 指向该库，在 `server/etc/design-api.yaml` 中把 `Storage.Enabled` 改成 `false`，跳过 `pnpm infra:up`。此模式下云端图片存储不可用。
+- 结束本机服务后用 `pnpm infra:down` 停止依赖容器。请保留数据库卷和对象存储卷。
+
+## 开发与测试
+
+```sh
+pnpm test
+pnpm build
+pnpm check:server
+```
+
+| 目录 | 内容 |
+| --- | --- |
+| [apps](apps/) | 工作台、编辑器、只读查看器 |
+| [packages](packages/) | 文档校验、编辑命令、Konva 渲染、标注、共享界面和 API 客户端 |
+| [server](server/) | Go、go-zero、GORM 服务 |
+| [contracts](contracts/) | 接口定义和文档 JSON Schema |
+| [tools/design-mcp](tools/design-mcp/) | 只读设计分享工具 |
+
+开发默认关闭短信、正式支付和共享管理平台。公开部署前请设置自己的域名、HTTPS、密钥和访问控制，关闭不需要的注册和预览功能。不要公开开发数据库、存储控制台或 `.env`。
+
+## 支持界舟
+
+如果界舟帮你少做了一次重复劳动，欢迎请开发者喝杯咖啡。我们会继续把时间花在编辑器体验、插件兼容和自建部署上。
+
+启用赞赏的站点会在官网页脚和工作台侧栏显示「支持界舟」。打开后可用站点维护者提供的微信或支付宝赞赏码，付款前请核对收款方。赞赏完全自愿，与功能、授权和套餐无关。报告一个可复现的问题、分享插件或改进文档也很有帮助。
+
+自建站点默认没有收款码。配置与替换方法见[站点维护说明](CONTRIBUTING.md#站点维护)。
+
+## 许可证
+
+界舟自有代码采用 [GNU Affero General Public License 第 3 版](LICENSE)（SPDX `AGPL-3.0-only`）。允许商业使用。若修改程序并通过网络提供交互，请按许可证第 13 条显著地向所有与该版本远程交互的用户免费提供该版本的相应源码。交付软件副本时也请遵守许可证的分发条件。以许可证原文为准。
+
+构建时将 `DESIGN_SOURCE_URL` 指向当前运行版本公开可下载的源码，官网和工作台会显示「源代码」。请提供你实际部署的修改版本及所需构建脚本。第三方依赖和字体保留[各自的许可](THIRD_PARTY_NOTICES.md)。请勿将自己的部署标为官方站点。

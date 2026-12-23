@@ -1,0 +1,14 @@
+{
+  "name": "@design/renderer-konva",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@design/editor-core": "workspace:*",
+    "@design/document": "workspace:*",
+    "konva": "10.12.0"
+  },
+  "license": "AGPL-3.0-only"
+}

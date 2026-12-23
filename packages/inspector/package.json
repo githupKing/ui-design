@@ -1,0 +1,13 @@
+{
+  "name": "@design/inspector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@design/document": "workspace:*",
+    "@design/editor-core": "workspace:*"
+  },
+  "license": "AGPL-3.0-only"
+}

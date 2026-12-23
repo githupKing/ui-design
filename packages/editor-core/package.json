@@ -1,0 +1,23 @@
+{
+  "name": "@design/editor-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./geometry": "./src/geometry.ts"
+  },
+  "dependencies": {
+    "@design/document": "workspace:*",
+    "@xmldom/xmldom": "0.9.12",
+    "color": "5.0.3",
+    "paper": "0.17.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0"
+  },
+  "license": "AGPL-3.0-only"
+}

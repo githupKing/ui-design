@@ -1,0 +1,2 @@
+const path=require('node:path');
+module.exports={mode:'production',target:'node18',entry:path.resolve(__dirname,'server.ts'),output:{path:path.resolve(__dirname,'../../dist/shell/downloads'),filename:'design-mcp.cjs',clean:false},resolve:{extensions:['.ts','.js']},module:{rules:[{test:/\.ts$/,exclude:/node_modules/,use:{loader:'ts-loader',options:{transpileOnly:true,compilerOptions:{noEmit:false}}}}]},optimization:{minimize:false},devtool:false};

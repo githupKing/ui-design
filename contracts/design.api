@@ -1,0 +1,1780 @@
+syntax = "v1"
+
+info (
+	title:   "Design Workbench MVP API"
+	desc:    "Collaborative design editing, components, vectors, read-only sharing and developer inspection"
+	version: "1.0"
+)
+
+type (
+	PluginInfo {
+		Id               string `json:"id"`
+		OwnerId          string `json:"ownerId"`
+		OrganizationId   string `json:"organizationId"`
+		Name             string `json:"name"`
+		Description      string `json:"description"`
+		Scope            string `json:"scope"`
+		Version          int64  `json:"version"`
+		InstalledVersion int64  `json:"installedVersion"`
+		Author           string `json:"author"`
+		ReviewStatus     string `json:"reviewStatus,optional"`
+		ReviewNote       string `json:"reviewNote,optional"`
+	}
+	CatalogReq {
+		Own       bool   `form:"own,optional"`
+		Installed bool   `form:"installed,optional"`
+		Search    string `form:"search,optional"`
+		Page      int    `form:"page,default=1,range=[1:1000]"`
+	}
+	PluginsResp {
+		Items []PluginInfo `json:"items"`
+		Total int64        `json:"total"`
+	}
+	PluginReq {
+		PluginId string `path:"pluginId"`
+		Version  int64  `form:"version,default=0,range=[0:100]"`
+	}
+	PluginDetailResp {
+		Plugin      PluginInfo `json:"plugin"`
+		Version     int64      `json:"version"`
+		Source      string     `json:"source"`
+		Permissions []string   `json:"permissions"`
+		Hash        string     `json:"hash"`
+	}
+	PluginVersionInfo {
+		Version     int64    `json:"version"`
+		Hash        string   `json:"hash"`
+		Permissions []string `json:"permissions"`
+		CreatedAt   string   `json:"createdAt"`
+		Withdrawn   bool     `json:"withdrawn"`
+	}
+	PluginVersionPathReq {
+		PluginId string `path:"pluginId"`
+		Version  int64  `path:"version"`
+	}
+	PluginAuditEvent {
+		Id        string `json:"id"`
+		Action    string `json:"action"`
+		Version   int64  `json:"version"`
+		ActorId   string `json:"actorId"`
+		CreatedAt string `json:"createdAt"`
+	}
+	PluginAuditResp {
+		Items []PluginAuditEvent `json:"items"`
+	}
+	PluginVersionsResp {
+		Items []PluginVersionInfo `json:"items"`
+	}
+	PublishPluginReq {
+		PluginId       string   `path:"pluginId"`
+		Name           string   `json:"name"`
+		Description    string   `json:"description"`
+		Scope          string   `json:"scope"`
+		OrganizationId string   `json:"organizationId,optional"`
+		BaseVersion    int64    `json:"baseVersion"`
+		Source         string   `json:"source"`
+		Permissions    []string `json:"permissions"`
+		Consent        bool     `json:"consent,optional"`
+	}
+	InstallPluginReq {
+		PluginId string `path:"pluginId"`
+		Version  int64  `json:"version"`
+		Hash     string `json:"hash"`
+	}
+	CommunityInfo {
+		ReviewStatus string   `json:"reviewStatus,optional"`
+		ReviewNote   string   `json:"reviewNote,optional"`
+		SubmissionId string   `json:"submissionId,optional"`
+		Id           string   `json:"id"`
+		OwnerId      string   `json:"ownerId"`
+		FileId       string   `json:"fileId"`
+		Title        string   `json:"title"`
+		Description  string   `json:"description"`
+		License      string   `json:"license"`
+		Thumbnail    string   `json:"thumbnail"`
+		Tags         []string `json:"tags"`
+		Version      int64    `json:"version"`
+		Published    bool     `json:"published"`
+		Author       string   `json:"author"`
+	}
+	CommunityResp {
+		Items []CommunityInfo `json:"items"`
+		Total int64           `json:"total"`
+	}
+	CommunityReq {
+		ResourceId string `path:"resourceId"`
+	}
+	CommunityDetailResp {
+		Resource CommunityInfo `json:"resource"`
+		Scene    interface{}   `json:"scene"`
+	}
+	PublishCommunityReq {
+		ResourceId  string   `path:"resourceId"`
+		FileId      string   `json:"fileId"`
+		Title       string   `json:"title"`
+		Description string   `json:"description"`
+		License     string   `json:"license"`
+		Tags        []string `json:"tags"`
+		BaseVersion int64    `json:"baseVersion"`
+		Published   bool     `json:"published"`
+		Consent     bool     `json:"consent,optional"`
+	}
+	WebhookInfo {
+		Id      string   `json:"id"`
+		Name    string   `json:"name"`
+		Url     string   `json:"url"`
+		Events  []string `json:"events"`
+		Enabled bool     `json:"enabled"`
+	}
+	WebhooksResp {
+		Items []WebhookInfo `json:"items"`
+	}
+	SaveWebhookReq {
+		OrganizationId string   `path:"organizationId"`
+		WebhookId      string   `path:"webhookId"`
+		Name           string   `json:"name"`
+		Url            string   `json:"url"`
+		Events         []string `json:"events"`
+		Enabled        bool     `json:"enabled"`
+		RotateSecret   bool     `json:"rotateSecret,optional"`
+	}
+	WebhookSecretResp {
+		Secret string `json:"secret"`
+	}
+	WebhookDeliveriesReq {
+		OrganizationId string `path:"organizationId"`
+		WebhookId      string `path:"webhookId"`
+	}
+	WebhookDeliveryInfo {
+		Id         string `json:"id"`
+		Status     string `json:"status"`
+		Attempts   int    `json:"attempts"`
+		LastStatus int    `json:"lastStatus"`
+		CreatedAt  string `json:"createdAt"`
+	}
+	WebhookDeliveriesResp {
+		Items []WebhookDeliveryInfo `json:"items"`
+	}
+	RetryWebhookReq {
+		OrganizationId string `path:"organizationId"`
+		DeliveryId     string `path:"deliveryId"`
+	}
+	LibraryAudienceReq {
+		FileId  string `path:"fileId"`
+		Enabled bool   `json:"enabled"`
+	}
+	LibraryAudienceResp {
+		OrganizationId   string `json:"organizationId"`
+		OrganizationName string `json:"organizationName"`
+		Enabled          bool   `json:"enabled"`
+		CanManage        bool   `json:"canManage"`
+	}
+	OrganizationInfo {
+		Id          string `json:"id"`
+		OwnerId     string `json:"ownerId"`
+		Name        string `json:"name"`
+		Role        string `json:"role"`
+		MemberCount int64  `json:"memberCount"`
+	}
+	OrganizationsResp {
+		Items []OrganizationInfo `json:"items"`
+	}
+	CreateOrganizationReq {
+		Name            string `json:"name"`
+		ClientRequestId string `json:"clientRequestId"`
+	}
+	OrganizationReq {
+		OrganizationId string `path:"organizationId"`
+	}
+	RenameOrganizationReq {
+		OrganizationId string `path:"organizationId"`
+		Name           string `json:"name"`
+	}
+	OrgMemberInfo {
+		UserId       string `json:"userId"`
+		Email        string `json:"email"`
+		DisplayName  string `json:"displayName"`
+		Role         string `json:"role"`
+		Status       string `json:"status"`
+		DepartmentId string `json:"departmentId"`
+	}
+	OrgMembersResp {
+		Items []OrgMemberInfo `json:"items"`
+	}
+	UpdateOrgMemberReq {
+		OrganizationId string `path:"organizationId"`
+		Account        string `json:"account"`
+		Role           string `json:"role"`
+		Status         string `json:"status"`
+		DepartmentId   string `json:"departmentId,optional"`
+	}
+	OrgDepartmentInfo {
+		Id       string `json:"id"`
+		ParentId string `json:"parentId"`
+		Name     string `json:"name"`
+	}
+	OrgDepartmentsResp {
+		Items []OrgDepartmentInfo `json:"items"`
+	}
+	SaveDepartmentReq {
+		OrganizationId string `path:"organizationId"`
+		DepartmentId   string `path:"departmentId"`
+		Name           string `json:"name"`
+		ParentId       string `json:"parentId,optional"`
+	}
+	DeleteDepartmentReq {
+		OrganizationId string `path:"organizationId"`
+		DepartmentId   string `path:"departmentId"`
+	}
+	TeamOrganizationReq {
+		TeamId         string `path:"teamId"`
+		OrganizationId string `json:"organizationId"`
+	}
+	OrgAuditReq {
+		OrganizationId string `path:"organizationId"`
+		Page           int    `form:"page,default=1,range=[1:10000]"`
+	}
+	OrgAuditInfo {
+		Id        string `json:"id"`
+		ActorId   string `json:"actorId"`
+		Action    string `json:"action"`
+		Subject   string `json:"subject"`
+		CreatedAt string `json:"createdAt"`
+	}
+	OrgAuditResp {
+		Items []OrgAuditInfo `json:"items"`
+		Total int64          `json:"total"`
+	}
+	SSOProviderInfo {
+		Id          string `json:"id"`
+		Name        string `json:"name"`
+		Kind        string `json:"kind"`
+		Enabled     bool   `json:"enabled"`
+		AllowJit    bool   `json:"allowJit"`
+		Issuer      string `json:"issuer"`
+		ClientId    string `json:"clientId"`
+		Metadata    string `json:"metadata"`
+		HasSecret   bool   `json:"hasSecret"`
+		MetadataUrl string `json:"metadataUrl"`
+		CallbackUrl string `json:"callbackUrl"`
+		Revision    int64  `json:"revision"`
+	}
+	SSOProvidersResp {
+		Items []SSOProviderInfo `json:"items"`
+	}
+	SaveSSOProviderReq {
+		OrganizationId string `path:"organizationId"`
+		ProviderId     string `path:"providerId"`
+		Revision       int64  `json:"revision,optional"`
+		Name           string `json:"name"`
+		Kind           string `json:"kind"`
+		Enabled        bool   `json:"enabled"`
+		AllowJit       bool   `json:"allowJit"`
+		Issuer         string `json:"issuer,optional"`
+		ClientId       string `json:"clientId,optional"`
+		ClientSecret   string `json:"clientSecret,optional"`
+		Metadata       string `json:"metadata,optional"`
+	}
+	SSOStartReq {
+		ProviderId string `json:"providerId"`
+		Challenge  string `json:"challenge"`
+	}
+	SSOStartResp {
+		Url string `json:"url"`
+	}
+	SSOCallbackReq {
+		ProviderId string `path:"providerId"`
+	}
+	SSOExchangeReq {
+		Ticket   string `json:"ticket"`
+		Verifier string `json:"verifier"`
+	}
+	LibraryInfo {
+		FileId         string `json:"fileId"`
+		Name           string `json:"name"`
+		Version        int64  `json:"version"`
+		Notes          string `json:"notes"`
+		ComponentCount int    `json:"componentCount"`
+		GridCount      int    `json:"gridCount"`
+		StyleCount     int    `json:"styleCount"`
+		VariableCount  int    `json:"variableCount"`
+		PublishedAt    string `json:"publishedAt"`
+	}
+	LibraryResp {
+		Library LibraryInfo `json:"library"`
+		Scene   interface{} `json:"scene"`
+	}
+	PublishLibraryReq {
+		FileId      string `path:"fileId"`
+		BaseVersion int64  `json:"baseVersion"`
+		Notes       string `json:"notes"`
+	}
+	LibraryHistoryReq {
+		FileId string `path:"fileId"`
+	}
+	LibraryHistoryResp {
+		Items []LibraryInfo `json:"items"`
+	}
+	ReadLibraryReq {
+		FileId  string `path:"fileId"`
+		Version int64  `form:"version,optional"`
+	}
+	CheckLibrariesReq {
+		FileIds []string `json:"fileIds"`
+	}
+	CheckLibrariesResp {
+		Items []LibraryInfo `json:"items"`
+	}
+	TeamFontInfo {
+		Id         string `json:"id"`
+		Family     string `json:"family"`
+		Style      string `json:"style"`
+		Weight     int    `json:"weight"`
+		SourceName string `json:"sourceName"`
+		Size       int64  `json:"size"`
+		Sha256     string `json:"sha256"`
+		Archived   bool   `json:"archived"`
+		CreatedAt  string `json:"createdAt"`
+	}
+	TeamFontsResp {
+		Items []TeamFontInfo `json:"items"`
+	}
+	UploadTeamFontReq {
+		TeamId string `path:"teamId"`
+		Name   string `json:"name"`
+		Data   string `json:"data"`
+	}
+	ArchiveTeamFontReq {
+		TeamId   string `path:"teamId"`
+		FontId   string `path:"fontId"`
+		Archived bool   `json:"archived"`
+	}
+	FileFontsReq {
+		FileId  string `path:"fileId"`
+		ShareId string `header:"X-Share-Id,optional"`
+	}
+	ReadFontReq {
+		FileId  string `path:"fileId"`
+		FontId  string `path:"fontId"`
+		ShareId string `header:"X-Share-Id,optional"`
+	}
+	FontContentResp {
+		Data   string `json:"data"`
+		Sha256 string `json:"sha256"`
+	}
+	AdminAccessUser {
+		Id            string `json:"id"`
+		ApplicationId string `json:"application_id"`
+		Username      string `json:"username"`
+		Name          string `json:"name"`
+		Portal        string `json:"portal"`
+		TenantId      string `json:"tenant_id"`
+		ConsoleType   string `json:"console_type"`
+	}
+	AdminPluginListReq {
+		Status   string `form:"status,optional"`
+		Page     int    `form:"page,default=1,range=[1:1000]"`
+		PageSize int    `form:"pageSize,default=50,range=[1:100]"`
+	}
+	AdminPluginListResp {
+		Items []PluginInfo `json:"items"`
+		Total int64        `json:"total"`
+	}
+	AdminCommunityReviewReq {
+		ResourceId   string `path:"resourceId"`
+		SubmissionId string `json:"submissionId"`
+		Decision     string `json:"decision"`
+		Note         string `json:"note,optional"`
+	}
+	AdminReviewPluginReq {
+		Version  int64  `json:"version"`
+		PluginId string `path:"pluginId"`
+		Decision string `json:"decision"`
+		Note     string `json:"note,optional"`
+	}
+	AdminClientErrorsReq {
+		Limit int `form:"limit,default=100,range=[1:500]"`
+	}
+	AdminClientErrorInfo {
+		Id             string `json:"id"`
+		Source         string `json:"source"`
+		At             string `json:"at"`
+		Url            string `json:"url"`
+		Message        string `json:"message"`
+		Stack          string `json:"stack"`
+		ComponentStack string `json:"componentStack"`
+		CreatedAt      string `json:"createdAt"`
+	}
+	AdminClientErrorsResp {
+		Items []AdminClientErrorInfo `json:"items"`
+	}
+	AdminAccessResp {
+		User            AdminAccessUser `json:"user"`
+		Roles           []string        `json:"roles"`
+		PermissionCodes []string        `json:"permission_codes"`
+		SuperAdmin      bool            `json:"super_admin"`
+		AccessVersion   int64           `json:"access_version"`
+		Menus           []string        `json:"menus"`
+	}
+	SmsStatusResp {
+		Mode string `json:"mode"`
+	}
+	SendSmsReq {
+		Phone string `json:"phone"`
+	}
+	SendSmsResp {
+		ChallengeId       string `json:"challengeId"`
+		ExpiresAt         string `json:"expiresAt"`
+		RetryAfterSeconds int    `json:"retryAfterSeconds"`
+	}
+	SmsLoginReq {
+		Phone       string `json:"phone"`
+		ChallengeId string `json:"challengeId"`
+		Code        string `json:"code"`
+	}
+	BindPhoneReq {
+		Phone       string `json:"phone"`
+		ChallengeId string `json:"challengeId"`
+		Code        string `json:"code"`
+		Password    string `json:"password,optional"`
+	}
+	PhoneStatusResp {
+		PhoneMasked string `json:"phoneMasked"`
+		HasPassword bool   `json:"hasPassword"`
+		HasEmail    bool   `json:"hasEmail"`
+		SmsMode     string `json:"smsMode"`
+	}
+	ChangePhoneReq {
+		Phone          string `json:"phone"`
+		OldChallengeId string `json:"oldChallengeId"`
+		OldCode        string `json:"oldCode"`
+		NewChallengeId string `json:"newChallengeId"`
+		NewCode        string `json:"newCode"`
+	}
+	CreateTeamTransferReq {
+		TeamId          string `path:"teamId"`
+		RecipientId     string `json:"recipientId"`
+		ClientRequestId string `json:"clientRequestId"`
+	}
+	DecideTeamTransferReq {
+		TransferId string `path:"transferId"`
+		Decision   string `json:"decision"`
+	}
+	TeamTransferInfo {
+		Id         string `json:"id"`
+		TeamId     string `json:"teamId"`
+		TeamName   string `json:"teamName"`
+		FromUserId string `json:"fromUserId"`
+		FromName   string `json:"fromName"`
+		ToUserId   string `json:"toUserId"`
+		ToName     string `json:"toName"`
+		Status     string `json:"status"`
+		CreatedAt  string `json:"createdAt"`
+		ExpiresAt  string `json:"expiresAt"`
+		DecidedAt  string `json:"decidedAt"`
+	}
+	TeamTransfersResp {
+		Items []TeamTransferInfo `json:"items"`
+	}
+	MonitorCheck {
+		Code   string `json:"code"`
+		Label  string `json:"label"`
+		Status string `json:"status"`
+		Detail string `json:"detail"`
+	}
+	BackupInfo {
+		Id                 string `json:"id"`
+		CreatedAt          string `json:"createdAt"`
+		VerifiedAt         string `json:"verifiedAt"`
+		Status             string `json:"status"`
+		Bytes              int64  `json:"bytes"`
+		DatabaseSha256     string `json:"databaseSha256"`
+		AssetCount         int64  `json:"assetCount"`
+		RetentionCandidate bool   `json:"retentionCandidate"`
+	}
+	MonitorReport {
+		CollectedAt             string         `json:"collectedAt"`
+		Release                 string         `json:"release"`
+		Checks                  []MonitorCheck `json:"checks"`
+		DiskTotalBytes          int64          `json:"diskTotalBytes"`
+		DiskFreeBytes           int64          `json:"diskFreeBytes"`
+		MemoryTotalBytes        int64          `json:"memoryTotalBytes"`
+		MemoryAvailableBytes    int64          `json:"memoryAvailableBytes"`
+		BillingQueued           int64          `json:"billingQueued"`
+		BillingPaused           int64          `json:"billingPaused"`
+		BillingOverdue          int64          `json:"billingOverdue"`
+		SmsFailures             int64          `json:"smsFailures"`
+		MailFailures            int64          `json:"mailFailures"`
+		Backups                 []BackupInfo   `json:"backups"`
+		BackupCount             int64          `json:"backupCount"`
+		BackupBytes             int64          `json:"backupBytes"`
+		LatestVerifiedAt        string         `json:"latestVerifiedAt"`
+		LastBackupStatus        string         `json:"lastBackupStatus"`
+		LastBackupAt            string         `json:"lastBackupAt"`
+		RetentionPolicyVersion  int64          `json:"retentionPolicyVersion"`
+		RetentionPlanToken      string         `json:"retentionPlanToken"`
+		RetentionCandidateCount int64          `json:"retentionCandidateCount"`
+		RetentionCandidateBytes int64          `json:"retentionCandidateBytes"`
+		WorkerEnabled           bool           `json:"workerEnabled"`
+	}
+	MonitorAlert {
+		Id             string `json:"id"`
+		Code           string `json:"code"`
+		Severity       string `json:"severity"`
+		Title          string `json:"title"`
+		Detail         string `json:"detail"`
+		OpenedAt       string `json:"openedAt"`
+		LastSeenAt     string `json:"lastSeenAt"`
+		ResolvedAt     string `json:"resolvedAt"`
+		AcknowledgedAt string `json:"acknowledgedAt"`
+		AcknowledgedBy string `json:"acknowledgedBy"`
+		Note           string `json:"note"`
+	}
+	BackupJobInfo {
+		Id         string `json:"id"`
+		Kind       string `json:"kind"`
+		Target     string `json:"target"`
+		Status     string `json:"status"`
+		ActorName  string `json:"actorName"`
+		Note       string `json:"note"`
+		CreatedAt  string `json:"createdAt"`
+		StartedAt  string `json:"startedAt"`
+		FinishedAt string `json:"finishedAt"`
+		ErrorCode  string `json:"errorCode"`
+		Result     string `json:"result"`
+	}
+	BackupPolicy {
+		Version         int64  `json:"version"`
+		KeepDays        int    `json:"keepDays"`
+		MinimumVerified int    `json:"minimumVerified"`
+		UpdatedAt       string `json:"updatedAt"`
+		ActorName       string `json:"actorName"`
+	}
+	MonitoringReq {
+		Page   int    `form:"page,default=1,range=[1:1000]"`
+		Status string `form:"status,default=active"`
+	}
+	MonitoringSummary {
+		Unacknowledged int64 `json:"unacknowledged"`
+		Active         int64 `json:"active"`
+		Stale          bool  `json:"stale"`
+	}
+	MonitoringResp {
+		Report     MonitorReport     `json:"report"`
+		Summary    MonitoringSummary `json:"summary"`
+		Alerts     []MonitorAlert    `json:"alerts"`
+		AlertTotal int64             `json:"alertTotal"`
+		Jobs       []BackupJobInfo   `json:"jobs"`
+		Policy     BackupPolicy      `json:"policy"`
+	}
+	AcknowledgeAlertReq {
+		AlertId string `path:"alertId"`
+		Note    string `json:"note"`
+	}
+	CreateBackupJobReq {
+		Kind            string `json:"kind"`
+		Target          string `json:"target,optional"`
+		PlanToken       string `json:"planToken,optional"`
+		Confirmed       bool   `json:"confirmed"`
+		Note            string `json:"note"`
+		ClientRequestId string `json:"clientRequestId"`
+	}
+	UpdateBackupPolicyReq {
+		Version         int64  `json:"version"`
+		KeepDays        int    `json:"keepDays"`
+		MinimumVerified int    `json:"minimumVerified"`
+		Note            string `json:"note"`
+	}
+	OperationsAccessResp {
+		CanManageBilling    bool `json:"canManageBilling"`
+		CanManageOperations bool `json:"canManageOperations"`
+	}
+	AdminOrdersReq {
+		Page     int    `form:"page,default=1,range=[1:1000]"`
+		PageSize int    `form:"pageSize,default=20,range=[1:100]"`
+		Status   string `form:"status,optional"`
+		Query    string `form:"query,optional"`
+	}
+	OrderResolutionInfo {
+		Action           string `json:"action"`
+		Note             string `json:"note"`
+		RefundReference  string `json:"refundReference"`
+		ActorName        string `json:"actorName"`
+		ResolvedAt       string `json:"resolvedAt"`
+		GrantedPlan      string `json:"grantedPlan"`
+		GrantedExpiresAt string `json:"grantedExpiresAt"`
+	}
+	AdminOrderInfo {
+		Order            OrderInfo           `json:"order"`
+		UserId           string              `json:"userId"`
+		DisplayName      string              `json:"displayName"`
+		PhoneMasked      string              `json:"phoneMasked"`
+		Email            string              `json:"email"`
+		TradeNo          string              `json:"tradeNo"`
+		CurrentPlan      string              `json:"currentPlan"`
+		CurrentExpiresAt string              `json:"currentExpiresAt"`
+		Resolution       OrderResolutionInfo `json:"resolution"`
+		Refunds          []RefundInfo        `json:"refunds"`
+		Jobs             []BillingJobInfo    `json:"jobs"`
+		JobRuns          []BillingJobRunInfo `json:"jobRuns"`
+		PaymentEnabled   bool                `json:"paymentEnabled"`
+	}
+	RefundInfo {
+		Id           string `json:"id"`
+		Status       string `json:"status"`
+		Amount       int64  `json:"amount"`
+		Reason       string `json:"reason"`
+		DecisionNote string `json:"decisionNote"`
+		ActorName    string `json:"actorName"`
+		CreatedAt    string `json:"createdAt"`
+		DecidedAt    string `json:"decidedAt"`
+		CompletedAt  string `json:"completedAt"`
+		LastError    string `json:"lastError"`
+	}
+	BillingJobInfo {
+		Id          string `json:"id"`
+		RefundId    string `json:"refundId"`
+		Kind        string `json:"kind"`
+		Status      string `json:"status"`
+		Attempts    int    `json:"attempts"`
+		Failures    int    `json:"failures"`
+		NextRunAt   string `json:"nextRunAt"`
+		LastOutcome string `json:"lastOutcome"`
+		LastError   string `json:"lastError"`
+		UpdatedAt   string `json:"updatedAt"`
+	}
+	BillingJobRunInfo {
+		Id         string `json:"id"`
+		JobId      string `json:"jobId"`
+		Attempt    int    `json:"attempt"`
+		Outcome    string `json:"outcome"`
+		ErrorCode  string `json:"errorCode"`
+		StartedAt  string `json:"startedAt"`
+		FinishedAt string `json:"finishedAt"`
+	}
+	RequestRefundReq {
+		OrderId         string `path:"orderId"`
+		ClientRequestId string `json:"clientRequestId"`
+		Reason          string `json:"reason"`
+	}
+	DecideRefundReq {
+		OrderId         string `path:"orderId"`
+		RefundId        string `path:"refundId"`
+		ClientRequestId string `json:"clientRequestId"`
+		Decision        string `json:"decision"`
+		Note            string `json:"note"`
+	}
+	RetryBillingJobReq {
+		OrderId string `path:"orderId"`
+		JobId   string `path:"jobId"`
+	}
+	AdminOrdersResp {
+		Items []AdminOrderInfo `json:"items"`
+		Total int64            `json:"total"`
+	}
+	ResolveOrderReq {
+		OrderId         string `path:"orderId"`
+		ClientRequestId string `json:"clientRequestId"`
+		Action          string `json:"action"`
+		Note            string `json:"note"`
+		RefundReference string `json:"refundReference,optional"`
+	}
+	TeamInfo {
+		OrganizationId string `json:"organizationId"`
+		Id             string `json:"id"`
+		Name           string `json:"name"`
+		Role           string `json:"role"`
+		OwnerId        string `json:"ownerId"`
+		MemberCount    int64  `json:"memberCount"`
+	}
+	TeamsResp {
+		Items []TeamInfo `json:"items"`
+	}
+	CreateTeamReq {
+		Name            string `json:"name"`
+		ClientRequestId string `json:"clientRequestId"`
+	}
+	TeamIdReq {
+		TeamId string `path:"teamId"`
+	}
+	RenameTeamReq {
+		TeamId string `path:"teamId"`
+		Name   string `json:"name"`
+	}
+	TeamMembersReq {
+		TeamId string `path:"teamId"`
+	}
+	UpdateTeamMemberReq {
+		Account string `json:"account,optional"`
+		TeamId  string `path:"teamId"`
+		Email   string `json:"email,optional"`
+		Role    string `json:"role"`
+	}
+	RemoveTeamMemberReq {
+		TeamId string `path:"teamId"`
+		UserId string `path:"userId"`
+	}
+	MoveFileTeamReq {
+		FileId string `path:"fileId"`
+		TeamId string `json:"teamId"`
+	}
+	PlanInfo {
+		Id        string `json:"id"`
+		Name      string `json:"name"`
+		Amount    int64  `json:"amount"`
+		TeamLimit int64  `json:"teamLimit"`
+	}
+	BillingResp {
+		Plans               []PlanInfo  `json:"plans"`
+		Plan                string      `json:"plan"`
+		ExpiresAt           string      `json:"expiresAt"`
+		Active              bool        `json:"active"`
+		TeamLimit           int64       `json:"teamLimit"`
+		OwnedTeams          int64       `json:"ownedTeams"`
+		PaymentEnabled      bool        `json:"paymentEnabled"`
+		CanActivateTestPlan bool        `json:"canActivateTestPlan"`
+		TestSubscription    bool        `json:"testSubscription"`
+		Orders              []OrderInfo `json:"orders"`
+	}
+	CreateOrderReq {
+		Plan            string `json:"plan"`
+		ClientRequestId string `json:"clientRequestId"`
+	}
+	OrderIdReq {
+		OrderId string `path:"orderId"`
+	}
+	OrderInfo {
+		Id         string              `json:"id"`
+		Plan       string              `json:"plan"`
+		Amount     int64               `json:"amount"`
+		Status     string              `json:"status"`
+		CreatedAt  string              `json:"createdAt"`
+		ExpiresAt  string              `json:"expiresAt"`
+		PaidAt     string              `json:"paidAt"`
+		Resolution OrderResolutionInfo `json:"resolution"`
+		Refund     RefundInfo          `json:"refund"`
+	}
+	CheckoutResp {
+		Url string `json:"url"`
+	}
+	MailStatusResp {
+		Mode string `json:"mode"`
+	}
+	RequestEmailRecoveryReq {
+		Email string `json:"email"`
+	}
+	VerifyEmailReq {
+		Code string `json:"code"`
+	}
+	EmailSettingsResp {
+		Email         string `json:"email"`
+		Verified      bool   `json:"verified"`
+		Notifications bool   `json:"notifications"`
+		Mode          string `json:"mode"`
+	}
+	EmailSettingsReq {
+		Notifications bool `json:"notifications"`
+	}
+	CommentInfo {
+		Id        string   `json:"id"`
+		AuthorId  string   `json:"authorId"`
+		Author    string   `json:"author"`
+		Content   string   `json:"content"`
+		Mentions  []string `json:"mentions"`
+		CreatedAt string   `json:"createdAt"`
+	}
+	CommentThreadInfo {
+		AreaWidth float64 `json:"areaWidth,optional"`
+		AreaHeight float64 `json:"areaHeight,optional"`
+		Proofread bool `json:"proofread,optional"`
+		Id       string        `json:"id"`
+		AuthorId string        `json:"authorId"`
+		PageId   string        `json:"pageId"`
+		NodeId   string        `json:"nodeId"`
+		X        float64       `json:"x"`
+		Y        float64       `json:"y"`
+		Resolved bool          `json:"resolved"`
+		Messages []CommentInfo `json:"messages"`
+	}
+	CommentsReq {
+		Proofread bool `form:"proofread,optional"`
+		FileId   string `path:"fileId"`
+		Resolved bool   `form:"resolved,optional"`
+		Page     int    `form:"page,default=1"`
+	}
+	CommentsResp {
+		Items []CommentThreadInfo `json:"items"`
+		Total int64               `json:"total"`
+	}
+	CommentPinInfo {
+		AreaWidth float64 `json:"areaWidth,optional"`
+		AreaHeight float64 `json:"areaHeight,optional"`
+		Proofread bool `json:"proofread,optional"`
+		Id     string  `json:"id"`
+		PageId string  `json:"pageId"`
+		NodeId string  `json:"nodeId"`
+		X      float64 `json:"x"`
+		Y      float64 `json:"y"`
+		Count  int64   `json:"count"`
+	}
+	CommentPinsResp {
+		Items []CommentPinInfo `json:"items"`
+	}
+	CommentThreadReq {
+		FileId   string `path:"fileId"`
+		ThreadId string `path:"threadId"`
+	}
+	AddCommentReq {
+		AreaWidth float64 `json:"areaWidth,optional"`
+		AreaHeight float64 `json:"areaHeight,optional"`
+		Proofread bool `json:"proofread,optional"`
+		FileId   string   `path:"fileId"`
+		Id       string   `json:"id"`
+		ThreadId string   `json:"threadId"`
+		Content  string   `json:"content"`
+		Mentions []string `json:"mentions"`
+		PageId   string   `json:"pageId"`
+		NodeId   string   `json:"nodeId"`
+		X        float64  `json:"x"`
+		Y        float64  `json:"y"`
+	}
+	ResolveCommentReq {
+		FileId   string `path:"fileId"`
+		ThreadId string `path:"threadId"`
+		Resolved bool   `json:"resolved"`
+	}
+	DeleteCommentReq {
+		FileId    string `path:"fileId"`
+		CommentId string `path:"commentId"`
+	}
+	NotificationsReq {
+		Page int `form:"page,default=1"`
+	}
+	NotificationInfo {
+		NodeId      string `json:"nodeId,optional"`
+		PageId      string `json:"pageId,optional"`
+		FromVersion int64  `json:"fromVersion,optional"`
+		ToVersion   int64  `json:"toVersion,optional"`
+		Id          string `json:"id"`
+		FileId      string `json:"fileId"`
+		ThreadId    string `json:"threadId"`
+		FileName    string `json:"fileName"`
+		Author      string `json:"author"`
+		Content     string `json:"content"`
+		Kind        string `json:"kind"`
+		Read        bool   `json:"read"`
+		CreatedAt   string `json:"createdAt"`
+	}
+	NotificationsResp {
+		Items  []NotificationInfo `json:"items"`
+		Total  int64              `json:"total"`
+		Unread int64              `json:"unread"`
+	}
+	ReadNotificationsReq {
+		Ids []string `json:"ids"`
+	}
+	FolderInfo {
+		Id       string `json:"id"`
+		ParentId string `json:"parentId"`
+		Name     string `json:"name"`
+	}
+	ListFoldersResp {
+		Items []FolderInfo `json:"items"`
+	}
+	CreateFolderReq {
+		Name     string `json:"name"`
+		ParentId string `json:"parentId,optional"`
+	}
+	RenameFolderReq {
+		FolderId string `path:"folderId"`
+		Name     string `json:"name"`
+	}
+	FolderIdReq {
+		FolderId string `path:"folderId"`
+	}
+	MoveFolderReq {
+		FolderId string `path:"folderId"`
+		ParentId string `json:"parentId"`
+	}
+	MoveFileReq {
+		FileId   string `path:"fileId"`
+		FolderId string `json:"folderId"`
+	}
+	ThumbnailReq {
+		FileId  string `path:"fileId"`
+		Version int64  `json:"version"`
+		Data    string `json:"data"`
+	}
+	VersionInfo {
+		Version   int64  `json:"version"`
+		Name      string `json:"name"`
+		Label     string `json:"label"`
+		Actor     string `json:"actor"`
+		CreatedAt string `json:"createdAt"`
+	}
+	VersionsResp {
+		Items []VersionInfo `json:"items"`
+	}
+	VersionReq {
+		FileId  string `path:"fileId"`
+		Version int64  `path:"version"`
+	}
+	NameVersionReq {
+		FileId  string `path:"fileId"`
+		Version int64  `path:"version"`
+		Label   string `json:"label"`
+	}
+	RestoreVersionReq {
+		FileId      string `path:"fileId"`
+		Version     int64  `path:"version"`
+		BaseVersion int64  `json:"baseVersion"`
+		MutationId  string `json:"mutationId"`
+	}
+	MemberInfo {
+		UserId      string `json:"userId"`
+		Email       string `json:"email"`
+		DisplayName string `json:"displayName"`
+		Role        string `json:"role"`
+	}
+	MembersResp {
+		TeamId string       `json:"teamId,optional"`
+		Items  []MemberInfo `json:"items"`
+	}
+	HandoffState {
+		NodeId            string `json:"nodeId"`
+		Changed           bool   `json:"changed"`
+		BaselineVersion   int64  `json:"baselineVersion"`
+		SeenVersion       int64  `json:"seenVersion"`
+		BaselineAvailable bool   `json:"baselineAvailable"`
+	}
+	HandoffResp {
+		Items   []HandoffState `json:"items"`
+		Version int64          `json:"version"`
+	}
+	AddMemberReq {
+		Account string `json:"account,optional"`
+		FileId  string `path:"fileId"`
+		Email   string `json:"email,optional"`
+		Role    string `json:"role"`
+	}
+	RemoveMemberReq {
+		FileId string `path:"fileId"`
+		UserId string `path:"userId"`
+	}
+	SceneChange {
+		Path      []string    `json:"path"`
+		HadBefore bool        `json:"hadBefore"`
+		Before    interface{} `json:"before"`
+		HasAfter  bool        `json:"hasAfter"`
+		After     interface{} `json:"after"`
+	}
+	ApplyOperationsReq {
+		Delta       bool          `json:"delta,optional"`
+		FileId      string        `path:"fileId"`
+		MutationId  string        `json:"mutationId"`
+		BaseVersion int64         `json:"baseVersion"`
+		Changes     []SceneChange `json:"changes"`
+	}
+	ApplyOperationsResp {
+		Delta            bool                   `json:"delta"`
+		BaseVersion      int64                  `json:"baseVersion"`
+		Changes          []SceneChange          `json:"changes"`
+		Version          int64                  `json:"version"`
+		CommittedVersion int64                  `json:"committedVersion"`
+		Scene            map[string]interface{} `json:"scene"`
+	}
+	Presence {
+		ViewX       float64  `json:"viewX,optional"`
+		ViewY       float64  `json:"viewY,optional"`
+		Zoom        float64  `json:"zoom,optional"`
+		ClientId    string   `json:"clientId"`
+		UserId      string   `json:"userId"`
+		DisplayName string   `json:"displayName"`
+		PageId      string   `json:"pageId"`
+		X           float64  `json:"x"`
+		Y           float64  `json:"y"`
+		Active      bool     `json:"active"`
+		Selection   []string `json:"selection"`
+	}
+	SyncFileReq {
+		ViewX     float64  `json:"viewX,optional"`
+		ViewY     float64  `json:"viewY,optional"`
+		Zoom      float64  `json:"zoom,optional"`
+		Delta     bool     `json:"delta,optional"`
+		FileId    string   `path:"fileId"`
+		ClientId  string   `json:"clientId"`
+		Version   int64    `json:"version"`
+		PageId    string   `json:"pageId"`
+		X         float64  `json:"x"`
+		Y         float64  `json:"y"`
+		Active    bool     `json:"active"`
+		Selection []string `json:"selection"`
+	}
+	SyncFileResp {
+		Delta       bool                   `json:"delta"`
+		BaseVersion int64                  `json:"baseVersion"`
+		Changes     []SceneChange          `json:"changes"`
+		Version     int64                  `json:"version"`
+		Name        string                 `json:"name"`
+		Role        string                 `json:"role"`
+		Changed     bool                   `json:"changed"`
+		Scene       map[string]interface{} `json:"scene"`
+		Peers       []Presence             `json:"peers"`
+	}
+	HealthResp {
+		Status  string `json:"status"`
+		Service string `json:"service"`
+		Version string `json:"version"`
+	}
+	ReadyResp {
+		Status       string            `json:"status"`
+		Dependencies map[string]string `json:"dependencies"`
+	}
+	RegisterReq {
+		Email       string `json:"email"`
+		Password    string `json:"password"`
+		DisplayName string `json:"displayName"`
+	}
+	LoginReq {
+		Email    string `json:"email"`
+		Password string `json:"password"`
+	}
+	UserInfo {
+		Id          string `json:"id"`
+		Email       string `json:"email"`
+		DisplayName string `json:"displayName"`
+	}
+	LoginResp {
+		RefreshToken string   `json:"refreshToken"`
+		AccessToken  string   `json:"accessToken"`
+		ExpiresAt    string   `json:"expiresAt"`
+		User         UserInfo `json:"user"`
+	}
+	RefreshReq {
+		RefreshToken string `json:"refreshToken"`
+	}
+	ChangePasswordReq {
+		CurrentPassword string `json:"currentPassword"`
+		NewPassword     string `json:"newPassword"`
+	}
+	RecoveryCodeReq {
+		Password string `json:"password"`
+	}
+	RecoveryCodeResp {
+		Code string `json:"code"`
+	}
+	ResetPasswordReq {
+		Email       string `json:"email"`
+		Code        string `json:"code"`
+		NewPassword string `json:"newPassword"`
+	}
+	ListFilesReq {
+		TeamId   string `form:"teamId,optional"`
+		Search   string `form:"search,optional"`
+		FolderId string `form:"folderId,optional"`
+		Trash    bool   `form:"trash,optional"`
+		Page     int    `form:"page,default=1"`
+		PageSize int    `form:"pageSize,default=20"`
+	}
+	FileInfo {
+		TeamId           string `json:"teamId,optional"`
+		FolderId         string `json:"folderId,optional"`
+		Thumbnail        string `json:"thumbnail,optional"`
+		ThumbnailVersion int64  `json:"thumbnailVersion,optional"`
+		DeletedAt        string `json:"deletedAt,optional"`
+		Role             string `json:"role"`
+		Id               string `json:"id"`
+		Name             string `json:"name"`
+		Version          int64  `json:"version"`
+		UpdatedAt        string `json:"updatedAt"`
+	}
+	ListFilesResp {
+		Items []FileInfo `json:"items"`
+		Total int64      `json:"total"`
+	}
+	CreateFileReq {
+		TeamId          string `json:"teamId,optional"`
+		Name            string `json:"name"`
+		ClientRequestId string `json:"clientRequestId"`
+	}
+	FileIdReq {
+		FileId string `path:"fileId"`
+	}
+	RenameFileReq {
+		FileId string `path:"fileId"`
+		Name   string `json:"name"`
+	}
+	DocumentResp {
+		DisableCopy bool `json:"disableCopy,optional"`
+		DisableDownload bool `json:"disableDownload,optional"`
+		Role    string                 `json:"role"`
+		FileId  string                 `json:"fileId"`
+		Name    string                 `json:"name"`
+		Version int64                  `json:"version"`
+		Scene   map[string]interface{} `json:"scene"`
+		SavedAt string                 `json:"savedAt"`
+	}
+	SaveDocumentReq {
+		FileId      string                 `path:"fileId"`
+		BaseVersion int64                  `json:"baseVersion"`
+		MutationId  string                 `json:"mutationId"`
+		Scene       map[string]interface{} `json:"scene"`
+	}
+	SaveDocumentResp {
+		FileId     string `json:"fileId"`
+		Version    int64  `json:"version"`
+		MutationId string `json:"mutationId"`
+		SavedAt    string `json:"savedAt"`
+	}
+	CreateShareReq {
+		DisableCopy bool `json:"disableCopy,optional"`
+		DisableDownload bool `json:"disableDownload,optional"`
+		ReleaseVersion int64  `json:"releaseVersion,optional"`
+		RootId         string `json:"rootId,optional"`
+		Note           string `json:"note,optional"`
+		FileId         string `path:"fileId"`
+		ExpiresInHours int    `json:"expiresInHours,default=168"`
+	}
+	ShareInfo {
+		DisableCopy bool `json:"disableCopy,optional"`
+		DisableDownload bool `json:"disableDownload,optional"`
+		ReleaseVersion int64  `json:"releaseVersion,optional"`
+		RootId         string `json:"rootId,optional"`
+		RootName       string `json:"rootName,optional"`
+		Note           string `json:"note,optional"`
+		Id             string `json:"id"`
+		ExpiresAt      string `json:"expiresAt"`
+		Revoked        bool   `json:"revoked"`
+		CreatedAt      string `json:"createdAt"`
+	}
+	CreateShareResp {
+		Id        string `json:"id"`
+		Url       string `json:"url"`
+		ExpiresAt string `json:"expiresAt"`
+	}
+	ListSharesResp {
+		Items []ShareInfo `json:"items"`
+	}
+	RevokeShareReq {
+		FileId  string `path:"fileId"`
+		ShareId string `path:"shareId"`
+	}
+	ShareReadReq {
+		ShareId    string `path:"shareId"`
+		ShareToken string `header:"X-Share-Token"`
+	}
+	ManifestResp {
+		DisableCopy bool `json:"disableCopy,optional"`
+		DisableDownload bool `json:"disableDownload,optional"`
+		ReleaseNote      string `json:"releaseNote,optional"`
+		ReleaseArea      string `json:"releaseArea,optional"`
+		ReleaseExpiresAt string `json:"releaseExpiresAt,optional"`
+		Fixed            bool   `json:"fixed,optional"`
+		FileId           string `json:"fileId"`
+		Name             string `json:"name"`
+		Version          int64  `json:"version"`
+		CanInspect       bool   `json:"canInspect"`
+		UpdatedAt        string `json:"updatedAt"`
+	}
+	InitAssetReq {
+		FileId      string `path:"fileId"`
+		ContentType string `json:"contentType"`
+		Size        int64  `json:"size"`
+		Sha256      string `json:"sha256"`
+	}
+	InitAssetResp {
+		AssetId   string            `json:"assetId"`
+		UploadUrl string            `json:"uploadUrl"`
+		Headers   map[string]string `json:"headers"`
+		ExpiresAt string            `json:"expiresAt"`
+	}
+	AssetIdReq {
+		FileId  string `path:"fileId"`
+		AssetId string `path:"assetId"`
+	}
+	AssetInfo {
+		AssetId     string `json:"assetId"`
+		ContentType string `json:"contentType"`
+		Size        int64  `json:"size"`
+		Sha256      string `json:"sha256"`
+		State       string `json:"state"`
+		Width       int    `json:"width"`
+		Height      int    `json:"height"`
+	}
+	ReadAssetReq {
+		FileId        string `path:"fileId"`
+		AssetId       string `path:"assetId"`
+		Authorization string `header:"Authorization,optional"`
+		ShareId       string `header:"X-Share-Id,optional"`
+		ShareToken    string `header:"X-Share-Token,optional"`
+	}
+	ClientErrorReq {
+		Source         string `json:"source"`
+		Message        string `json:"message"`
+		Stack          string `json:"stack,optional"`
+		Url            string `json:"url,optional"`
+		At             string `json:"at,optional"`
+		ComponentStack string `json:"componentStack,optional"`
+	}
+	ClientErrorResp {
+		Accepted bool `json:"accepted"`
+	}
+)
+
+@server (
+	prefix:     /api/v1
+	group:      clienterrors
+	middleware: AuthRateLimit
+	maxBytes:   16384
+)
+service design-api {
+	@handler ReportClientError
+	post /client-errors (ClientErrorReq) returns (ClientErrorResp)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      auth
+	middleware: AuthRateLimit
+)
+service design-api {
+	@handler SmsStatus
+	get /auth/sms/status returns (SmsStatusResp)
+
+	@handler SendLoginSms
+	post /auth/sms/code (SendSmsReq) returns (SendSmsResp)
+
+	@handler SmsLogin
+	post /auth/sms/login (SmsLoginReq) returns (LoginResp)
+
+	@handler Register
+	post /auth/register (RegisterReq) returns (UserInfo)
+
+	@handler Login
+	post /auth/login (LoginReq) returns (LoginResp)
+
+	@handler Refresh
+	post /auth/refresh (RefreshReq) returns (LoginResp)
+
+	@handler ResetPassword
+	post /auth/reset-password (ResetPasswordReq)
+
+	@handler MailStatus
+	get /auth/email/status returns (MailStatusResp)
+
+	@handler RequestEmailRecovery
+	post /auth/email/recovery (RequestEmailRecoveryReq)
+}
+
+@server (
+	prefix: /api/v1
+	group:  system
+)
+service design-api {
+	@handler Health
+	get /health returns (HealthResp)
+
+	@handler Ready
+	get /ready returns (ReadyResp)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      files
+	middleware: OwnerAuth
+)
+service design-api {
+	@handler PublishLibrary
+	post /files/:fileId/library (PublishLibraryReq) returns (LibraryInfo)
+
+	@handler ReadLibrary
+	get /files/:fileId/library (ReadLibraryReq) returns (LibraryResp)
+
+	@handler LibraryHistory
+	get /files/:fileId/library/history (LibraryHistoryReq) returns (LibraryHistoryResp)
+
+	@handler CheckLibraries
+	post /libraries/check (CheckLibrariesReq) returns (CheckLibrariesResp)
+
+	@handler PhoneStatus
+	get /auth/phone returns (PhoneStatusResp)
+
+	@handler SendBindSms
+	post /auth/phone/code (SendSmsReq) returns (SendSmsResp)
+
+	@handler BindPhone
+	post /auth/phone/bind (BindPhoneReq)
+
+	@handler SendOldPhoneCode
+	post /auth/phone/change/old-code returns (SendSmsResp)
+
+	@handler SendNewPhoneCode
+	post /auth/phone/change/new-code (SendSmsReq) returns (SendSmsResp)
+
+	@handler ChangePhone
+	post /auth/phone/change (ChangePhoneReq)
+
+	@handler ListTeamTransfers
+	get /team-transfers returns (TeamTransfersResp)
+
+	@handler CreateTeamTransfer
+	post /teams/:teamId/transfers (CreateTeamTransferReq) returns (TeamTransferInfo)
+
+	@handler DecideTeamTransfer
+	post /team-transfers/:transferId/decision (DecideTeamTransferReq) returns (TeamTransferInfo)
+
+	@handler GetMonitoring
+	get /operations/monitoring (MonitoringReq) returns (MonitoringResp)
+
+	@handler GetMonitoringSummary
+	get /operations/monitoring/summary returns (MonitoringSummary)
+
+	@handler AcknowledgeAlert
+	post /operations/alerts/:alertId/acknowledge (AcknowledgeAlertReq)
+
+	@handler CreateBackupJob
+	post /operations/backup-jobs (CreateBackupJobReq) returns (BackupJobInfo)
+
+	@handler UpdateBackupPolicy
+	patch /operations/backup-policy (UpdateBackupPolicyReq) returns (BackupPolicy)
+
+	@handler OperationsAccess
+	get /operations/access returns (OperationsAccessResp)
+
+	@handler ListTeams
+	get /teams returns (TeamsResp)
+
+	@handler CreateTeam
+	post /teams (CreateTeamReq) returns (TeamInfo)
+
+	@handler RenameTeam
+	patch /teams/:teamId (RenameTeamReq) returns (TeamInfo)
+
+	@handler DeleteTeam
+	delete /teams/:teamId (TeamIdReq)
+
+	@handler ListTeamMembers
+	get /teams/:teamId/members (TeamMembersReq) returns (MembersResp)
+
+	@handler UpdateTeamMember
+	put /teams/:teamId/members (UpdateTeamMemberReq)
+
+	@handler RemoveTeamMember
+	delete /teams/:teamId/members/:userId (RemoveTeamMemberReq)
+
+	@handler MoveFileTeam
+	patch /files/:fileId/team (MoveFileTeamReq)
+
+	@handler GetBilling
+	get /billing returns (BillingResp)
+
+	@handler CreateOrder
+	post /billing/orders (CreateOrderReq) returns (OrderInfo)
+
+	@handler ActivateTestPlan
+	post /billing/test-plan (CreateOrderReq) returns (BillingResp)
+
+	@handler GetOrder
+	get /billing/orders/:orderId (OrderIdReq) returns (OrderInfo)
+
+	@handler CheckoutOrder
+	get /billing/orders/:orderId/checkout (OrderIdReq) returns (CheckoutResp)
+
+	@handler RefreshOrder
+	post /billing/orders/:orderId/refresh (OrderIdReq) returns (OrderInfo)
+
+	@handler RequestRefund
+	post /billing/orders/:orderId/refunds (RequestRefundReq) returns (OrderInfo)
+
+	@handler ListFolders
+	get /folders returns (ListFoldersResp)
+
+	@handler Logout
+	post /auth/logout
+
+	@handler ChangePassword
+	post /auth/change-password (ChangePasswordReq)
+
+	@handler RecoveryCode
+	post /auth/recovery-code (RecoveryCodeReq) returns (RecoveryCodeResp)
+
+	@handler GetEmailSettings
+	get /me/email returns (EmailSettingsResp)
+
+	@handler UpdateEmailSettings
+	patch /me/email (EmailSettingsReq)
+
+	@handler RequestEmailVerification
+	post /me/email/verification
+
+	@handler VerifyEmail
+	post /me/email/verify (VerifyEmailReq)
+
+	@handler ListComments
+	get /files/:fileId/comments (CommentsReq) returns (CommentsResp)
+
+	@handler ListCommentPins
+	get /files/:fileId/comment-pins (FileIdReq) returns (CommentPinsResp)
+
+	@handler GetCommentThread
+	get /files/:fileId/comment-threads/:threadId (CommentThreadReq) returns (CommentThreadInfo)
+
+	@handler AddComment
+	post /files/:fileId/comments (AddCommentReq)
+
+	@handler ResolveComment
+	patch /files/:fileId/comment-threads/:threadId (ResolveCommentReq)
+
+	@handler DeleteComment
+	delete /files/:fileId/comments/:commentId (DeleteCommentReq)
+
+	@handler ListNotifications
+	get /notifications (NotificationsReq) returns (NotificationsResp)
+
+	@handler ReadNotifications
+	post /notifications/read (ReadNotificationsReq)
+
+	@handler CreateFolder
+	post /folders (CreateFolderReq) returns (FolderInfo)
+
+	@handler RenameFolder
+	patch /folders/:folderId (RenameFolderReq) returns (FolderInfo)
+
+	@handler DeleteFolder
+	delete /folders/:folderId (FolderIdReq)
+
+	@handler MoveFolder
+	patch /folders/:folderId/parent (MoveFolderReq) returns (FolderInfo)
+
+	@handler MoveFile
+	patch /files/:fileId/folder (MoveFileReq)
+
+	@handler RestoreFile
+	post /files/:fileId/restore (FileIdReq)
+
+	@handler UpdateThumbnail
+	put /files/:fileId/thumbnail (ThumbnailReq)
+
+	@handler ListVersions
+	get /files/:fileId/versions (FileIdReq) returns (VersionsResp)
+
+	@handler GetVersion
+	get /files/:fileId/versions/:version (VersionReq) returns (DocumentResp)
+
+	@handler NameVersion
+	patch /files/:fileId/versions/:version (NameVersionReq)
+
+	@handler RestoreVersion
+	post /files/:fileId/versions/:version/restore (RestoreVersionReq) returns (DocumentResp)
+
+	@handler Me
+	get /me returns (UserInfo)
+
+	@handler ListFiles
+	get /files (ListFilesReq) returns (ListFilesResp)
+
+	@handler CreateFile
+	post /files (CreateFileReq) returns (FileInfo)
+
+	@handler RenameFile
+	patch /files/:fileId (RenameFileReq) returns (FileInfo)
+
+	@handler DeleteFile
+	delete /files/:fileId (FileIdReq)
+
+	@handler GetDocument
+	get /files/:fileId/document (FileIdReq) returns (DocumentResp)
+
+	@handler SaveDocument
+	put /files/:fileId/document (SaveDocumentReq) returns (SaveDocumentResp)
+
+	@handler GetHandoff
+	get /files/:fileId/handoff (FileIdReq) returns (HandoffResp)
+
+	@handler ListMembers
+	get /files/:fileId/members (FileIdReq) returns (MembersResp)
+
+	@handler AddMember
+	post /files/:fileId/members (AddMemberReq)
+
+	@handler RemoveMember
+	delete /files/:fileId/members/:userId (RemoveMemberReq)
+
+	@handler ApplyOperations
+	post /files/:fileId/operations (ApplyOperationsReq) returns (ApplyOperationsResp)
+
+	@handler SyncFile
+	post /files/:fileId/sync (SyncFileReq) returns (SyncFileResp)
+
+	@handler CreateShare
+	post /files/:fileId/shares (CreateShareReq) returns (CreateShareResp)
+
+	@handler ListShares
+	get /files/:fileId/shares (FileIdReq) returns (ListSharesResp)
+
+	@handler RevokeShare
+	delete /files/:fileId/shares/:shareId (RevokeShareReq)
+
+	@handler InitAsset
+	post /files/:fileId/assets (InitAssetReq) returns (InitAssetResp)
+
+	@handler CompleteAsset
+	post /files/:fileId/assets/:assetId/complete (AssetIdReq) returns (AssetInfo)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      share
+	middleware: ShareAuth
+)
+service design-api {
+	@handler GetShareManifest
+	get /shares/:shareId/manifest (ShareReadReq) returns (ManifestResp)
+
+	@handler GetShareDocument
+	get /shares/:shareId/document (ShareReadReq) returns (DocumentResp)
+}
+
+// Binary transport: generate with examples/goctl/handler.tpl and implement
+// ReadAssetLogic.Open. This endpoint deliberately has no JSON response type.
+@server (
+	prefix:     /api/v1
+	group:      media
+	middleware: MediaAuth
+	timeout:    30s
+)
+service design-api {
+	@handler ReadAsset
+	get /media/:fileId/:assetId/content (ReadAssetReq)
+}
+
+@server (
+	prefix: /api/v1
+	group:  payments
+)
+service design-api {
+	@handler AlipayNotify
+	post /payments/alipay/notify
+}
+
+@server (
+	prefix:     /api/v1/admin
+	group:      files
+	middleware: AdminAuth
+)
+service design-api {
+	@handler AdminAccess
+	get /access returns (AdminAccessResp)
+
+	@handler AdminListClientErrors
+	get /client-errors (AdminClientErrorsReq) returns (AdminClientErrorsResp)
+
+	@handler AdminListPlugins
+	get /plugins (AdminPluginListReq) returns (AdminPluginListResp)
+
+	@handler AdminGetPlugin
+	get /plugins/:pluginId (PluginReq) returns (PluginDetailResp)
+
+	@handler AdminListCommunity
+	get /community (AdminPluginListReq) returns (CommunityResp)
+
+	@handler AdminReviewCommunity
+	post /community/:resourceId/review (AdminCommunityReviewReq) returns (CommunityInfo)
+
+	@handler AdminReviewPlugin
+	post /plugins/:pluginId/review (AdminReviewPluginReq) returns (PluginInfo)
+
+	@handler AdminListOrders
+	get /orders (AdminOrdersReq) returns (AdminOrdersResp)
+
+	@handler AdminGetOrder
+	get /orders/:orderId (OrderIdReq) returns (AdminOrderInfo)
+
+	@handler AdminResolveOrder
+	post /orders/:orderId/resolve (ResolveOrderReq) returns (AdminOrderInfo)
+
+	@handler AdminDecideRefund
+	post /orders/:orderId/refunds/:refundId/decision (DecideRefundReq) returns (AdminOrderInfo)
+
+	@handler AdminRetryBillingJob
+	post /orders/:orderId/jobs/:jobId/retry (RetryBillingJobReq) returns (AdminOrderInfo)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      fonts
+	middleware: OwnerAuth
+	maxBytes:   30000000
+	timeout:    30s
+)
+service design-api {
+	@handler ListTeamFonts
+	get /teams/:teamId/fonts (TeamIdReq) returns (TeamFontsResp)
+
+	@handler UploadTeamFont
+	post /teams/:teamId/fonts (UploadTeamFontReq) returns (TeamFontsResp)
+
+	@handler ArchiveTeamFont
+	patch /teams/:teamId/fonts/:fontId (ArchiveTeamFontReq)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      fonts
+	middleware: MediaAuth
+	timeout:    30s
+)
+service design-api {
+	@handler ListFileFonts
+	get /font-media/:fileId (FileFontsReq) returns (TeamFontsResp)
+
+	@handler ReadFont
+	get /font-media/:fileId/:fontId (ReadFontReq) returns (FontContentResp)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      enterprise
+	middleware: OwnerAuth
+)
+service design-api {
+	@handler ListOrganizations
+	get /organizations returns (OrganizationsResp)
+
+	@handler CreateOrganization
+	post /organizations (CreateOrganizationReq) returns (OrganizationInfo)
+
+	@handler RenameOrganization
+	patch /organizations/:organizationId (RenameOrganizationReq)
+
+	@handler ListOrgMembers
+	get /organizations/:organizationId/members (OrganizationReq) returns (OrgMembersResp)
+
+	@handler UpdateOrgMember
+	put /organizations/:organizationId/members (UpdateOrgMemberReq)
+
+	@handler ListDepartments
+	get /organizations/:organizationId/departments (OrganizationReq) returns (OrgDepartmentsResp)
+
+	@handler SaveDepartment
+	put /organizations/:organizationId/departments/:departmentId (SaveDepartmentReq)
+
+	@handler DeleteDepartment
+	delete /organizations/:organizationId/departments/:departmentId (DeleteDepartmentReq)
+
+	@handler TeamOrganization
+	put /teams/:teamId/organization (TeamOrganizationReq)
+
+	@handler OrgAudit
+	get /organizations/:organizationId/audit (OrgAuditReq) returns (OrgAuditResp)
+
+	@handler ListSSOProviders
+	get /organizations/:organizationId/sso (OrganizationReq) returns (SSOProvidersResp)
+
+	@handler SaveSSOProvider
+	put /organizations/:organizationId/sso/:providerId (SaveSSOProviderReq)
+}
+
+@server (
+	prefix:     /api/v1/auth/sso
+	group:      sso
+	middleware: AuthRateLimit
+	maxBytes:   1500000
+	timeout:    20s
+)
+service design-api {
+	@handler SSOStart
+	post /start (SSOStartReq) returns (SSOStartResp)
+
+	@handler SSOExchange
+	post /exchange (SSOExchangeReq) returns (LoginResp)
+
+	@handler OIDCCallback
+	get /:providerId/oidc/callback (SSOCallbackReq)
+
+	@handler SAMLCallback
+	post /:providerId/saml/callback (SSOCallbackReq)
+
+	@handler SSOMetadata
+	get /:providerId/metadata (SSOCallbackReq)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      files
+	middleware: OwnerAuth
+)
+service design-api {
+	@handler LibraryCatalog
+	get /libraries/catalog returns (CheckLibrariesResp)
+
+	@handler GetLibraryAudience
+	get /files/:fileId/library/audience (FileIdReq) returns (LibraryAudienceResp)
+
+	@handler SetLibraryAudience
+	put /files/:fileId/library/audience (LibraryAudienceReq)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      enterprise
+	middleware: OwnerAuth
+)
+service design-api {
+	@handler ListWebhooks
+	get /organizations/:organizationId/integrations (OrganizationReq) returns (WebhooksResp)
+
+	@handler SaveWebhook
+	put /organizations/:organizationId/integrations/:webhookId (SaveWebhookReq) returns (WebhookSecretResp)
+
+	@handler WebhookDeliveries
+	get /organizations/:organizationId/integrations/:webhookId/deliveries (WebhookDeliveriesReq) returns (WebhookDeliveriesResp)
+
+	@handler RetryWebhook
+	post /organizations/:organizationId/integration-deliveries/:deliveryId/retry (RetryWebhookReq)
+}
+
+@server (
+	prefix:     /api/v1
+	group:      ecosystem
+	middleware: OwnerAuth
+	maxBytes:   2097152
+)
+service design-api {
+	@handler ListPlugins
+	get /plugins (CatalogReq) returns (PluginsResp)
+
+	@handler GetPlugin
+	get /plugins/:pluginId (PluginReq) returns (PluginDetailResp)
+
+	@handler ListPluginVersions
+	get /plugins/:pluginId/versions (PluginReq) returns (PluginVersionsResp)
+
+	@handler WithdrawPluginVersion
+	post /plugins/:pluginId/versions/:version/withdraw (PluginVersionPathReq)
+
+	@handler GetPluginAudit
+	get /plugins/:pluginId/audit (PluginReq) returns (PluginAuditResp)
+
+	@handler PublishPlugin
+	put /plugins/:pluginId (PublishPluginReq) returns (PluginInfo)
+
+	@handler InstallPlugin
+	put /plugins/:pluginId/install (InstallPluginReq)
+
+	@handler UninstallPlugin
+	delete /plugins/:pluginId/install (PluginReq)
+
+	@handler ListCommunity
+	get /community (CatalogReq) returns (CommunityResp)
+
+	@handler GetCommunity
+	get /community/:resourceId (CommunityReq) returns (CommunityDetailResp)
+
+	@handler PublishCommunity
+	put /community/:resourceId (PublishCommunityReq) returns (CommunityInfo)
+
+	@handler WithdrawCommunity
+	delete /community/:resourceId (CommunityReq)
+}
+

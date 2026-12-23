@@ -1,0 +1,15 @@
+.picker { min-width:0; margin-bottom:6px; font-size:12px }
+.picker button.trigger,.picker .choices button { display:flex; width:100%; align-items:center; text-align:left; gap:4px; border:0; color:inherit; padding:6px 10px; min-height:30px; height:auto; background:#f0f0f0; font-size:12px; border-radius:6px; justify-content:space-between }
+.picker span { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.picker .panel { margin:6px 0; padding:6px; background:white; border:1px solid #e3e5ea; border-radius:6px }
+.panel input { width:100%; height:28px; font-size:12px }
+.tabs { display:flex; flex-wrap:wrap; margin:4px 0 }
+.picker .panel button { border:0; background:transparent; font-size:12px; padding:4px; color:inherit }
+.picker .panel button:hover,.picker .panel button[aria-pressed=true] { background:#edf3ff; color:#255be4 }
+.picker .choices button { flex-direction:column; align-items:flex-start; gap:2px }
+.picker .choices { max-height:206px; overflow-y:auto; overscroll-behavior:contain }
+.picker small,.picker p { color:#737780; font-size:11px }
+.picker p { margin:6px 0 }
+.importFont { display:block; position:relative; cursor:pointer; padding:6px; text-align:center; color:#255be4; border:1px dashed #bac9ec; border-radius:5px }
+.importFont:focus-within { outline:2px solid #3567f6 }
+.importFont input[type=file] { opacity:0; position:absolute; inset:0; cursor:pointer; height:100% }

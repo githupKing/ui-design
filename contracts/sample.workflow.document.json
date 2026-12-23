@@ -1,0 +1,2261 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "page_workflow",
+      "name": "项目看板",
+      "children": [
+        "frame_board",
+        "frame_dialog"
+      ]
+    },
+    {
+      "id": "page_components",
+      "name": "设计组件",
+      "children": [
+        "component_button",
+        "frame_bca43ca4b78a4b83bf8edc3b52cc3c78",
+        "component_card"
+      ]
+    }
+  ],
+  "nodes": {
+    "frame_board": {
+      "id": "frame_board",
+      "type": "frame",
+      "name": "青岚 · 项目看板",
+      "parentId": "page_workflow",
+      "x": 0,
+      "y": 0,
+      "width": 1120,
+      "height": 820,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_sidebar",
+        "text_title",
+        "text_subtitle",
+        "frame_list",
+        "frame_c00649d0a4d54cc6b9e02dc525188101"
+      ],
+      "paint": {
+        "fill": "#F4F6FBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "frame_sidebar": {
+      "id": "frame_sidebar",
+      "type": "frame",
+      "name": "侧边导航",
+      "parentId": "frame_board",
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 820,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_brand",
+        "text_nav"
+      ],
+      "paint": {
+        "fill": "#202A41FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "text_brand": {
+      "id": "text_brand",
+      "type": "text",
+      "name": "品牌",
+      "parentId": "frame_sidebar",
+      "x": 24,
+      "y": 30,
+      "width": 150,
+      "height": 31.5,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "青岚工作室",
+        "fontFamily": "Arial",
+        "fontSize": 21,
+        "fontWeight": 400,
+        "lineHeight": 31.5,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "text_nav": {
+      "id": "text_nav",
+      "type": "text",
+      "name": "导航菜单",
+      "parentId": "frame_sidebar",
+      "x": 24,
+      "y": 116,
+      "width": 140,
+      "height": 22.5,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "工作空间\n\n项目看板\n\n设计资源\n\n团队成员",
+        "fontFamily": "Arial",
+        "fontSize": 15,
+        "fontWeight": 400,
+        "lineHeight": 22.5,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#C9D1E3FF"
+      }
+    },
+    "text_title": {
+      "id": "text_title",
+      "type": "text",
+      "name": "页面标题",
+      "parentId": "frame_board",
+      "x": 220,
+      "y": 35,
+      "width": 650,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "把好想法，做成好作品",
+        "fontFamily": "Arial",
+        "fontSize": 28,
+        "fontWeight": 400,
+        "lineHeight": 42,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#29334AFF"
+      }
+    },
+    "text_subtitle": {
+      "id": "text_subtitle",
+      "type": "text",
+      "name": "页面副标题",
+      "parentId": "frame_board",
+      "x": 220,
+      "y": 85,
+      "width": 700,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "所有项目都在这里，继续今天的设计。",
+        "fontFamily": "Arial",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": 21,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "frame_list": {
+      "id": "frame_list",
+      "type": "frame",
+      "name": "项目列表",
+      "parentId": "frame_board",
+      "x": 220,
+      "y": 160,
+      "width": 860,
+      "height": 556,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_2ebf9272c3d246f6a6cde336b84d0271",
+        "frame_64c6979473cf44c9a790b4ed1d3d691d",
+        "frame_32c756118dea4489968829e92d8c64bf"
+      ],
+      "paint": {
+        "fill": "#F4F6FBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "vertical",
+        "gap": 20,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "hug"
+      },
+      "constraints": {
+        "horizontal": "stretch",
+        "vertical": "start"
+      }
+    },
+    "component_button": {
+      "id": "component_button",
+      "type": "frame",
+      "name": "按钮 · 主要",
+      "parentId": "page_components",
+      "x": 0,
+      "y": 0,
+      "width": 144,
+      "height": 44,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "button_label"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 10
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "component": true,
+      "componentVariant": {
+        "setId": "项目按钮",
+        "values": {
+          "样式": "主要"
+        }
+      }
+    },
+    "button_label": {
+      "id": "button_label",
+      "type": "text",
+      "name": "按钮文字",
+      "parentId": "component_button",
+      "x": 18,
+      "y": 10,
+      "width": 108,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "查看项目",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "frame_bca43ca4b78a4b83bf8edc3b52cc3c78": {
+      "id": "frame_bca43ca4b78a4b83bf8edc3b52cc3c78",
+      "type": "frame",
+      "name": "按钮 · 次要",
+      "parentId": "page_components",
+      "x": 200,
+      "y": 24,
+      "width": 144,
+      "height": 44,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_7cfdd0ea170d4bf5a4c84acb8374e4b6"
+      ],
+      "paint": {
+        "fill": "#E6E2FFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 10
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "component": true,
+      "componentVariant": {
+        "setId": "项目按钮",
+        "values": {
+          "样式": "次要"
+        }
+      }
+    },
+    "text_7cfdd0ea170d4bf5a4c84acb8374e4b6": {
+      "id": "text_7cfdd0ea170d4bf5a4c84acb8374e4b6",
+      "type": "text",
+      "name": "按钮文字",
+      "parentId": "frame_bca43ca4b78a4b83bf8edc3b52cc3c78",
+      "x": 18,
+      "y": 10,
+      "width": 108,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "查看项目",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#5746BDFF"
+      }
+    },
+    "component_card": {
+      "id": "component_card",
+      "type": "frame",
+      "name": "项目卡片",
+      "parentId": "page_components",
+      "x": 0,
+      "y": 130,
+      "width": 860,
+      "height": 172,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "path_f6a06f5fc9b54f058f87b0a26b5db054",
+        "card_title",
+        "card_description",
+        "card_status",
+        "frame_3c8322be9486494eb6c760c9c2aa4293"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 16
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "stretch",
+        "vertical": "start"
+      },
+      "component": true
+    },
+    "path_f6a06f5fc9b54f058f87b0a26b5db054": {
+      "id": "path_f6a06f5fc9b54f058f87b0a26b5db054",
+      "type": "path",
+      "name": "卡片布尔标志",
+      "parentId": "component_card",
+      "x": 24,
+      "y": 24,
+      "width": 86,
+      "height": 72,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 56,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 56,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 56,
+                "y": 16.07032810212577,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0.6606030791327981,
+                "outY": -0.046622032291352866
+              },
+              {
+                "x": 58,
+                "y": 16,
+                "inX": -0.672466885074698,
+                "inY": 0,
+                "outX": 15.463972995262225,
+                "outY": 0
+              },
+              {
+                "x": 86,
+                "y": 44,
+                "inX": 0,
+                "inY": -15.463972995262218,
+                "outX": 0,
+                "outY": 15.463972995262225
+              },
+              {
+                "x": 58,
+                "y": 72,
+                "inX": 15.463972995262225,
+                "inY": 0,
+                "outX": -11.169583825072834,
+                "outY": 0
+              },
+              {
+                "x": 32.69452465509134,
+                "y": 56,
+                "inX": 4.493855743055789,
+                "inY": 9.459789338189523,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      },
+      "boolean": {
+        "operation": "unite",
+        "operands": [
+          {
+            "id": "logo_square",
+            "name": "标志方形",
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "width": 56,
+            "height": 56,
+            "rotation": 0,
+            "paint": {
+              "fill": "#7565EBFF",
+              "stroke": "#5144BFFF",
+              "strokeWidth": 0,
+              "radius": 0
+            }
+          },
+          {
+            "id": "logo_circle",
+            "name": "标志圆形",
+            "type": "ellipse",
+            "x": 30,
+            "y": 16,
+            "width": 56,
+            "height": 56,
+            "rotation": 0,
+            "paint": {
+              "fill": "#7565EBFF",
+              "stroke": "#5144BFFF",
+              "strokeWidth": 0,
+              "radius": 0
+            }
+          }
+        ]
+      }
+    },
+    "card_title": {
+      "id": "card_title",
+      "type": "text",
+      "name": "项目名称",
+      "parentId": "component_card",
+      "x": 132,
+      "y": 26,
+      "width": 500,
+      "height": 33,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "品牌官网升级",
+        "fontFamily": "Arial",
+        "fontSize": 22,
+        "fontWeight": 400,
+        "lineHeight": 33,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#29334AFF"
+      }
+    },
+    "card_description": {
+      "id": "card_description",
+      "type": "text",
+      "name": "项目描述",
+      "parentId": "component_card",
+      "x": 132,
+      "y": 68,
+      "width": 600,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "让品牌更清晰，让每次访问都成为新的连接。",
+        "fontFamily": "Arial",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": 21,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "card_status": {
+      "id": "card_status",
+      "type": "text",
+      "name": "项目状态",
+      "parentId": "component_card",
+      "x": 24,
+      "y": 124,
+      "width": 400,
+      "height": 19.5,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "进行中 · 8 个设计稿",
+        "fontFamily": "Arial",
+        "fontSize": 13,
+        "fontWeight": 400,
+        "lineHeight": 19.5,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "frame_3c8322be9486494eb6c760c9c2aa4293": {
+      "id": "frame_3c8322be9486494eb6c760c9c2aa4293",
+      "type": "frame",
+      "name": "卡片操作",
+      "parentId": "component_card",
+      "x": 692,
+      "y": 112,
+      "width": 144,
+      "height": 44,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_ea5e0bc958b44c3c9091583dfec85cb1"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 10
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "end",
+        "vertical": "end"
+      },
+      "instance": {
+        "componentId": "component_button",
+        "mapping": {
+          "component_button": "frame_3c8322be9486494eb6c760c9c2aa4293",
+          "button_label": "text_ea5e0bc958b44c3c9091583dfec85cb1"
+        },
+        "overrides": {
+          "component_button": [
+            "constraints"
+          ]
+        }
+      }
+    },
+    "text_ea5e0bc958b44c3c9091583dfec85cb1": {
+      "id": "text_ea5e0bc958b44c3c9091583dfec85cb1",
+      "type": "text",
+      "name": "按钮文字",
+      "parentId": "frame_3c8322be9486494eb6c760c9c2aa4293",
+      "x": 18,
+      "y": 10,
+      "width": 108,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "查看项目",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "frame_2ebf9272c3d246f6a6cde336b84d0271": {
+      "id": "frame_2ebf9272c3d246f6a6cde336b84d0271",
+      "type": "frame",
+      "name": "品牌官网",
+      "parentId": "frame_list",
+      "x": 0,
+      "y": 0,
+      "width": 860,
+      "height": 172,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "path_2e033e1e3d5d4d6ebb1838d77111f7b3",
+        "text_71a2ccb662f6482b84c7604b35505830",
+        "text_d3a5363dadb84a648b5d4e65fe0aa7b6",
+        "text_26700d24c8fa4a36bfdc1813122992be",
+        "frame_dd086e1f4b394cf98c4ae25a2646269e"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 16
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "stretch",
+        "vertical": "start"
+      },
+      "layoutItem": {
+        "widthMode": "fill",
+        "heightMode": "fixed",
+        "minWidth": 0,
+        "maxWidth": 100000,
+        "minHeight": 0,
+        "maxHeight": 100000,
+        "grow": 1
+      },
+      "instance": {
+        "componentId": "component_card",
+        "mapping": {
+          "component_card": "frame_2ebf9272c3d246f6a6cde336b84d0271",
+          "path_f6a06f5fc9b54f058f87b0a26b5db054": "path_2e033e1e3d5d4d6ebb1838d77111f7b3",
+          "card_title": "text_71a2ccb662f6482b84c7604b35505830",
+          "card_description": "text_d3a5363dadb84a648b5d4e65fe0aa7b6",
+          "card_status": "text_26700d24c8fa4a36bfdc1813122992be",
+          "frame_3c8322be9486494eb6c760c9c2aa4293": "frame_dd086e1f4b394cf98c4ae25a2646269e",
+          "text_ea5e0bc958b44c3c9091583dfec85cb1": "text_8704ed00f48e403f91dfc29e1ed9f2c9"
+        },
+        "overrides": {
+          "component_card": [
+            "layoutItem"
+          ]
+        }
+      }
+    },
+    "path_2e033e1e3d5d4d6ebb1838d77111f7b3": {
+      "id": "path_2e033e1e3d5d4d6ebb1838d77111f7b3",
+      "type": "path",
+      "name": "卡片布尔标志",
+      "parentId": "frame_2ebf9272c3d246f6a6cde336b84d0271",
+      "x": 24,
+      "y": 24,
+      "width": 86,
+      "height": 72,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 56,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 56,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 56,
+                "y": 16.07032810212577,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0.6606030791327981,
+                "outY": -0.046622032291352866
+              },
+              {
+                "x": 58,
+                "y": 16,
+                "inX": -0.672466885074698,
+                "inY": 0,
+                "outX": 15.463972995262225,
+                "outY": 0
+              },
+              {
+                "x": 86,
+                "y": 44,
+                "inX": 0,
+                "inY": -15.463972995262218,
+                "outX": 0,
+                "outY": 15.463972995262225
+              },
+              {
+                "x": 58,
+                "y": 72,
+                "inX": 15.463972995262225,
+                "inY": 0,
+                "outX": -11.169583825072834,
+                "outY": 0
+              },
+              {
+                "x": 32.69452465509134,
+                "y": 56,
+                "inX": 4.493855743055789,
+                "inY": 9.459789338189523,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      },
+      "boolean": {
+        "operation": "unite",
+        "operands": [
+          {
+            "id": "logo_square",
+            "name": "标志方形",
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "width": 56,
+            "height": 56,
+            "rotation": 0,
+            "paint": {
+              "fill": "#7565EBFF",
+              "stroke": "#5144BFFF",
+              "strokeWidth": 0,
+              "radius": 0
+            }
+          },
+          {
+            "id": "logo_circle",
+            "name": "标志圆形",
+            "type": "ellipse",
+            "x": 30,
+            "y": 16,
+            "width": 56,
+            "height": 56,
+            "rotation": 0,
+            "paint": {
+              "fill": "#7565EBFF",
+              "stroke": "#5144BFFF",
+              "strokeWidth": 0,
+              "radius": 0
+            }
+          }
+        ]
+      }
+    },
+    "text_71a2ccb662f6482b84c7604b35505830": {
+      "id": "text_71a2ccb662f6482b84c7604b35505830",
+      "type": "text",
+      "name": "项目名称",
+      "parentId": "frame_2ebf9272c3d246f6a6cde336b84d0271",
+      "x": 132,
+      "y": 26,
+      "width": 500,
+      "height": 33,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "品牌官网升级",
+        "fontFamily": "Arial",
+        "fontSize": 22,
+        "fontWeight": 400,
+        "lineHeight": 33,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#29334AFF"
+      }
+    },
+    "text_d3a5363dadb84a648b5d4e65fe0aa7b6": {
+      "id": "text_d3a5363dadb84a648b5d4e65fe0aa7b6",
+      "type": "text",
+      "name": "项目描述",
+      "parentId": "frame_2ebf9272c3d246f6a6cde336b84d0271",
+      "x": 132,
+      "y": 68,
+      "width": 600,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "让品牌更清晰，让每次访问都成为新的连接。",
+        "fontFamily": "Arial",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": 21,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "text_26700d24c8fa4a36bfdc1813122992be": {
+      "id": "text_26700d24c8fa4a36bfdc1813122992be",
+      "type": "text",
+      "name": "项目状态",
+      "parentId": "frame_2ebf9272c3d246f6a6cde336b84d0271",
+      "x": 24,
+      "y": 124,
+      "width": 400,
+      "height": 19.5,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "进行中 · 8 个设计稿",
+        "fontFamily": "Arial",
+        "fontSize": 13,
+        "fontWeight": 400,
+        "lineHeight": 19.5,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "frame_dd086e1f4b394cf98c4ae25a2646269e": {
+      "id": "frame_dd086e1f4b394cf98c4ae25a2646269e",
+      "type": "frame",
+      "name": "卡片操作",
+      "parentId": "frame_2ebf9272c3d246f6a6cde336b84d0271",
+      "x": 692,
+      "y": 112,
+      "width": 144,
+      "height": 44,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_8704ed00f48e403f91dfc29e1ed9f2c9"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 10
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "end",
+        "vertical": "end"
+      }
+    },
+    "text_8704ed00f48e403f91dfc29e1ed9f2c9": {
+      "id": "text_8704ed00f48e403f91dfc29e1ed9f2c9",
+      "type": "text",
+      "name": "按钮文字",
+      "parentId": "frame_dd086e1f4b394cf98c4ae25a2646269e",
+      "x": 18,
+      "y": 10,
+      "width": 108,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "查看项目",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "frame_64c6979473cf44c9a790b4ed1d3d691d": {
+      "id": "frame_64c6979473cf44c9a790b4ed1d3d691d",
+      "type": "frame",
+      "name": "移动端体验",
+      "parentId": "frame_list",
+      "x": 0,
+      "y": 192,
+      "width": 860,
+      "height": 172,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "path_14cbcb0bf7a24d0a81d3f0925ac5ce16",
+        "text_835635c3a15d45e68f14b352f44f653d",
+        "text_0eb676339411475e99fb88a936778ace",
+        "text_30504d4e4cce4dbdaa67add55a3118e1",
+        "frame_c54db7483e98495ca28a8a194df84a86"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 16
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "stretch",
+        "vertical": "start"
+      },
+      "layoutItem": {
+        "widthMode": "fill",
+        "heightMode": "fixed",
+        "minWidth": 0,
+        "maxWidth": 100000,
+        "minHeight": 0,
+        "maxHeight": 100000,
+        "grow": 1
+      },
+      "instance": {
+        "componentId": "component_card",
+        "mapping": {
+          "component_card": "frame_64c6979473cf44c9a790b4ed1d3d691d",
+          "path_f6a06f5fc9b54f058f87b0a26b5db054": "path_14cbcb0bf7a24d0a81d3f0925ac5ce16",
+          "card_title": "text_835635c3a15d45e68f14b352f44f653d",
+          "card_description": "text_0eb676339411475e99fb88a936778ace",
+          "card_status": "text_30504d4e4cce4dbdaa67add55a3118e1",
+          "frame_3c8322be9486494eb6c760c9c2aa4293": "frame_c54db7483e98495ca28a8a194df84a86",
+          "text_ea5e0bc958b44c3c9091583dfec85cb1": "text_640cbf4828a2414994ea918e6e27f091"
+        },
+        "overrides": {
+          "component_card": [
+            "layoutItem"
+          ],
+          "card_title": [
+            "text"
+          ]
+        }
+      }
+    },
+    "path_14cbcb0bf7a24d0a81d3f0925ac5ce16": {
+      "id": "path_14cbcb0bf7a24d0a81d3f0925ac5ce16",
+      "type": "path",
+      "name": "卡片布尔标志",
+      "parentId": "frame_64c6979473cf44c9a790b4ed1d3d691d",
+      "x": 24,
+      "y": 24,
+      "width": 86,
+      "height": 72,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 56,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 56,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 56,
+                "y": 16.07032810212577,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0.6606030791327981,
+                "outY": -0.046622032291352866
+              },
+              {
+                "x": 58,
+                "y": 16,
+                "inX": -0.672466885074698,
+                "inY": 0,
+                "outX": 15.463972995262225,
+                "outY": 0
+              },
+              {
+                "x": 86,
+                "y": 44,
+                "inX": 0,
+                "inY": -15.463972995262218,
+                "outX": 0,
+                "outY": 15.463972995262225
+              },
+              {
+                "x": 58,
+                "y": 72,
+                "inX": 15.463972995262225,
+                "inY": 0,
+                "outX": -11.169583825072834,
+                "outY": 0
+              },
+              {
+                "x": 32.69452465509134,
+                "y": 56,
+                "inX": 4.493855743055789,
+                "inY": 9.459789338189523,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      },
+      "boolean": {
+        "operation": "unite",
+        "operands": [
+          {
+            "id": "logo_square",
+            "name": "标志方形",
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "width": 56,
+            "height": 56,
+            "rotation": 0,
+            "paint": {
+              "fill": "#7565EBFF",
+              "stroke": "#5144BFFF",
+              "strokeWidth": 0,
+              "radius": 0
+            }
+          },
+          {
+            "id": "logo_circle",
+            "name": "标志圆形",
+            "type": "ellipse",
+            "x": 30,
+            "y": 16,
+            "width": 56,
+            "height": 56,
+            "rotation": 0,
+            "paint": {
+              "fill": "#7565EBFF",
+              "stroke": "#5144BFFF",
+              "strokeWidth": 0,
+              "radius": 0
+            }
+          }
+        ]
+      }
+    },
+    "text_835635c3a15d45e68f14b352f44f653d": {
+      "id": "text_835635c3a15d45e68f14b352f44f653d",
+      "type": "text",
+      "name": "项目名称",
+      "parentId": "frame_64c6979473cf44c9a790b4ed1d3d691d",
+      "x": 132,
+      "y": 26,
+      "width": 500,
+      "height": 33,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "移动端体验优化",
+        "fontFamily": "Arial",
+        "fontSize": 22,
+        "fontWeight": 400,
+        "lineHeight": 33,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#29334AFF"
+      }
+    },
+    "text_0eb676339411475e99fb88a936778ace": {
+      "id": "text_0eb676339411475e99fb88a936778ace",
+      "type": "text",
+      "name": "项目描述",
+      "parentId": "frame_64c6979473cf44c9a790b4ed1d3d691d",
+      "x": 132,
+      "y": 68,
+      "width": 600,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "让品牌更清晰，让每次访问都成为新的连接。",
+        "fontFamily": "Arial",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": 21,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "text_30504d4e4cce4dbdaa67add55a3118e1": {
+      "id": "text_30504d4e4cce4dbdaa67add55a3118e1",
+      "type": "text",
+      "name": "项目状态",
+      "parentId": "frame_64c6979473cf44c9a790b4ed1d3d691d",
+      "x": 24,
+      "y": 124,
+      "width": 400,
+      "height": 19.5,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "进行中 · 8 个设计稿",
+        "fontFamily": "Arial",
+        "fontSize": 13,
+        "fontWeight": 400,
+        "lineHeight": 19.5,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "frame_c54db7483e98495ca28a8a194df84a86": {
+      "id": "frame_c54db7483e98495ca28a8a194df84a86",
+      "type": "frame",
+      "name": "卡片操作",
+      "parentId": "frame_64c6979473cf44c9a790b4ed1d3d691d",
+      "x": 692,
+      "y": 112,
+      "width": 144,
+      "height": 44,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_640cbf4828a2414994ea918e6e27f091"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 10
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "end",
+        "vertical": "end"
+      }
+    },
+    "text_640cbf4828a2414994ea918e6e27f091": {
+      "id": "text_640cbf4828a2414994ea918e6e27f091",
+      "type": "text",
+      "name": "按钮文字",
+      "parentId": "frame_c54db7483e98495ca28a8a194df84a86",
+      "x": 18,
+      "y": 10,
+      "width": 108,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "查看项目",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "frame_32c756118dea4489968829e92d8c64bf": {
+      "id": "frame_32c756118dea4489968829e92d8c64bf",
+      "type": "frame",
+      "name": "设计系统",
+      "parentId": "frame_list",
+      "x": 0,
+      "y": 384,
+      "width": 860,
+      "height": 172,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "path_578951d639724ab59d1b1064c789926b",
+        "text_3151ed8cd46a464586f61e05cf1de828",
+        "text_be7344f3f0304a45878de3f09e7b44e8",
+        "text_b0850ffd6e8e4fa5ae47d05ace6db0bb",
+        "frame_1ff9daf7dfba4c1ea7d9ce6452bfbbf4"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 16
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "stretch",
+        "vertical": "start"
+      },
+      "layoutItem": {
+        "widthMode": "fill",
+        "heightMode": "fixed",
+        "minWidth": 0,
+        "maxWidth": 100000,
+        "minHeight": 0,
+        "maxHeight": 100000,
+        "grow": 1
+      },
+      "instance": {
+        "componentId": "component_card",
+        "mapping": {
+          "component_card": "frame_32c756118dea4489968829e92d8c64bf",
+          "path_f6a06f5fc9b54f058f87b0a26b5db054": "path_578951d639724ab59d1b1064c789926b",
+          "card_title": "text_3151ed8cd46a464586f61e05cf1de828",
+          "card_description": "text_be7344f3f0304a45878de3f09e7b44e8",
+          "card_status": "text_b0850ffd6e8e4fa5ae47d05ace6db0bb",
+          "frame_3c8322be9486494eb6c760c9c2aa4293": "frame_1ff9daf7dfba4c1ea7d9ce6452bfbbf4",
+          "text_ea5e0bc958b44c3c9091583dfec85cb1": "text_a9f9a326031a4ae9b904d75d8c936e55"
+        },
+        "overrides": {
+          "component_card": [
+            "layoutItem"
+          ],
+          "card_title": [
+            "text"
+          ]
+        }
+      }
+    },
+    "path_578951d639724ab59d1b1064c789926b": {
+      "id": "path_578951d639724ab59d1b1064c789926b",
+      "type": "path",
+      "name": "卡片布尔标志",
+      "parentId": "frame_32c756118dea4489968829e92d8c64bf",
+      "x": 24,
+      "y": 24,
+      "width": 86,
+      "height": 72,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 56,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 56,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 56,
+                "y": 16.07032810212577,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0.6606030791327981,
+                "outY": -0.046622032291352866
+              },
+              {
+                "x": 58,
+                "y": 16,
+                "inX": -0.672466885074698,
+                "inY": 0,
+                "outX": 15.463972995262225,
+                "outY": 0
+              },
+              {
+                "x": 86,
+                "y": 44,
+                "inX": 0,
+                "inY": -15.463972995262218,
+                "outX": 0,
+                "outY": 15.463972995262225
+              },
+              {
+                "x": 58,
+                "y": 72,
+                "inX": 15.463972995262225,
+                "inY": 0,
+                "outX": -11.169583825072834,
+                "outY": 0
+              },
+              {
+                "x": 32.69452465509134,
+                "y": 56,
+                "inX": 4.493855743055789,
+                "inY": 9.459789338189523,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      },
+      "boolean": {
+        "operation": "unite",
+        "operands": [
+          {
+            "id": "logo_square",
+            "name": "标志方形",
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "width": 56,
+            "height": 56,
+            "rotation": 0,
+            "paint": {
+              "fill": "#7565EBFF",
+              "stroke": "#5144BFFF",
+              "strokeWidth": 0,
+              "radius": 0
+            }
+          },
+          {
+            "id": "logo_circle",
+            "name": "标志圆形",
+            "type": "ellipse",
+            "x": 30,
+            "y": 16,
+            "width": 56,
+            "height": 56,
+            "rotation": 0,
+            "paint": {
+              "fill": "#7565EBFF",
+              "stroke": "#5144BFFF",
+              "strokeWidth": 0,
+              "radius": 0
+            }
+          }
+        ]
+      }
+    },
+    "text_3151ed8cd46a464586f61e05cf1de828": {
+      "id": "text_3151ed8cd46a464586f61e05cf1de828",
+      "type": "text",
+      "name": "项目名称",
+      "parentId": "frame_32c756118dea4489968829e92d8c64bf",
+      "x": 132,
+      "y": 26,
+      "width": 500,
+      "height": 33,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "统一团队设计语言",
+        "fontFamily": "Arial",
+        "fontSize": 22,
+        "fontWeight": 400,
+        "lineHeight": 33,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#29334AFF"
+      }
+    },
+    "text_be7344f3f0304a45878de3f09e7b44e8": {
+      "id": "text_be7344f3f0304a45878de3f09e7b44e8",
+      "type": "text",
+      "name": "项目描述",
+      "parentId": "frame_32c756118dea4489968829e92d8c64bf",
+      "x": 132,
+      "y": 68,
+      "width": 600,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "让品牌更清晰，让每次访问都成为新的连接。",
+        "fontFamily": "Arial",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": 21,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "text_b0850ffd6e8e4fa5ae47d05ace6db0bb": {
+      "id": "text_b0850ffd6e8e4fa5ae47d05ace6db0bb",
+      "type": "text",
+      "name": "项目状态",
+      "parentId": "frame_32c756118dea4489968829e92d8c64bf",
+      "x": 24,
+      "y": 124,
+      "width": 400,
+      "height": 19.5,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "进行中 · 8 个设计稿",
+        "fontFamily": "Arial",
+        "fontSize": 13,
+        "fontWeight": 400,
+        "lineHeight": 19.5,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "frame_1ff9daf7dfba4c1ea7d9ce6452bfbbf4": {
+      "id": "frame_1ff9daf7dfba4c1ea7d9ce6452bfbbf4",
+      "type": "frame",
+      "name": "卡片操作",
+      "parentId": "frame_32c756118dea4489968829e92d8c64bf",
+      "x": 692,
+      "y": 112,
+      "width": 144,
+      "height": 44,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_a9f9a326031a4ae9b904d75d8c936e55"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 10
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "end",
+        "vertical": "end"
+      }
+    },
+    "text_a9f9a326031a4ae9b904d75d8c936e55": {
+      "id": "text_a9f9a326031a4ae9b904d75d8c936e55",
+      "type": "text",
+      "name": "按钮文字",
+      "parentId": "frame_1ff9daf7dfba4c1ea7d9ce6452bfbbf4",
+      "x": 18,
+      "y": 10,
+      "width": 108,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "查看项目",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "frame_c00649d0a4d54cc6b9e02dc525188101": {
+      "id": "frame_c00649d0a4d54cc6b9e02dc525188101",
+      "type": "frame",
+      "name": "创建项目入口",
+      "parentId": "frame_board",
+      "x": 920,
+      "y": 38,
+      "width": 144,
+      "height": 44,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_3d30de3d0ea54b94a52822089753c41d"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 10
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "constraints": {
+        "horizontal": "end",
+        "vertical": "start"
+      },
+      "interactions": [
+        {
+          "trigger": "click",
+          "delay": 100,
+          "action": "overlay",
+          "targetId": "frame_dialog",
+          "transition": "fade",
+          "duration": 180
+        }
+      ],
+      "instance": {
+        "componentId": "component_button",
+        "mapping": {
+          "component_button": "frame_c00649d0a4d54cc6b9e02dc525188101",
+          "button_label": "text_3d30de3d0ea54b94a52822089753c41d"
+        },
+        "overrides": {
+          "component_button": [
+            "constraints",
+            "interactions"
+          ],
+          "button_label": [
+            "text"
+          ]
+        }
+      }
+    },
+    "text_3d30de3d0ea54b94a52822089753c41d": {
+      "id": "text_3d30de3d0ea54b94a52822089753c41d",
+      "type": "text",
+      "name": "按钮文字",
+      "parentId": "frame_c00649d0a4d54cc6b9e02dc525188101",
+      "x": 18,
+      "y": 10,
+      "width": 108,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "创建项目",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "frame_dialog": {
+      "id": "frame_dialog",
+      "type": "frame",
+      "name": "创建项目弹窗",
+      "parentId": "page_workflow",
+      "x": 1240,
+      "y": 80,
+      "width": 460,
+      "height": 320,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "dialog_title",
+        "dialog_description",
+        "dialog_input",
+        "dialog_placeholder",
+        "frame_23eebd79100a4154a342ace8d2c6aaf7"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 18
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "dialog_title": {
+      "id": "dialog_title",
+      "type": "text",
+      "name": "弹窗标题",
+      "parentId": "frame_dialog",
+      "x": 32,
+      "y": 28,
+      "width": 380,
+      "height": 37.5,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "开始一个新项目",
+        "fontFamily": "Arial",
+        "fontSize": 25,
+        "fontWeight": 400,
+        "lineHeight": 37.5,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#29334AFF"
+      }
+    },
+    "dialog_description": {
+      "id": "dialog_description",
+      "type": "text",
+      "name": "弹窗说明",
+      "parentId": "frame_dialog",
+      "x": 32,
+      "y": 76,
+      "width": 390,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "从一个名字开始，让团队一起把想法落地。",
+        "fontFamily": "Arial",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": 21,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#7A869AFF"
+      }
+    },
+    "dialog_input": {
+      "id": "dialog_input",
+      "type": "rect",
+      "name": "项目名输入框",
+      "parentId": "frame_dialog",
+      "x": 32,
+      "y": 130,
+      "width": 396,
+      "height": 56,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#F0F2F8FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "dialog_placeholder": {
+      "id": "dialog_placeholder",
+      "type": "text",
+      "name": "输入占位",
+      "parentId": "frame_dialog",
+      "x": 48,
+      "y": 145,
+      "width": 340,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "新项目名称",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#8E98AAFF"
+      }
+    },
+    "frame_23eebd79100a4154a342ace8d2c6aaf7": {
+      "id": "frame_23eebd79100a4154a342ace8d2c6aaf7",
+      "type": "frame",
+      "name": "确认创建",
+      "parentId": "frame_dialog",
+      "x": 284,
+      "y": 230,
+      "width": 144,
+      "height": 44,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "text_8ddec9b4d98046a797dfe60f5439c08b"
+      ],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 10
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "interactions": [
+        {
+          "trigger": "click",
+          "delay": 100,
+          "action": "closeOverlay",
+          "transition": "fade",
+          "duration": 180
+        }
+      ],
+      "instance": {
+        "componentId": "component_button",
+        "mapping": {
+          "component_button": "frame_23eebd79100a4154a342ace8d2c6aaf7",
+          "button_label": "text_8ddec9b4d98046a797dfe60f5439c08b"
+        },
+        "overrides": {
+          "button_label": [
+            "text"
+          ],
+          "component_button": [
+            "interactions"
+          ]
+        }
+      }
+    },
+    "text_8ddec9b4d98046a797dfe60f5439c08b": {
+      "id": "text_8ddec9b4d98046a797dfe60f5439c08b",
+      "type": "text",
+      "name": "按钮文字",
+      "parentId": "frame_23eebd79100a4154a342ace8d2c6aaf7",
+      "x": 18,
+      "y": 10,
+      "width": 108,
+      "height": 24,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "完成",
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    }
+  },
+  "styles": {},
+  "prototype": {
+    "startFrameId": "frame_board"
+  }
+}

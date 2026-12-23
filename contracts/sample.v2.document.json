@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 2,
+  "pages": [
+    {
+      "id": "page_main",
+      "name": "MVP 验收",
+      "children": [
+        "frame_demo"
+      ]
+    }
+  ],
+  "nodes": {
+    "frame_demo": {
+      "id": "frame_demo",
+      "type": "frame",
+      "name": "组件与矢量",
+      "parentId": "page_main",
+      "x": 0,
+      "y": 0,
+      "width": 1000,
+      "height": 720,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "group_47266d0f6518490ebe63b111a699940d",
+        "group_2c68a70bac24448894500f87d3574cba",
+        "path_51f27c3b22854c31a386dce4f5af8e3f",
+        "path_curve"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "rect_component": {
+      "id": "rect_component",
+      "type": "rect",
+      "name": "组件背景",
+      "parentId": "group_47266d0f6518490ebe63b111a699940d",
+      "x": 0,
+      "y": 0,
+      "width": 260,
+      "height": 120,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 24
+      }
+    },
+    "text_component": {
+      "id": "text_component",
+      "type": "text",
+      "name": "组件标题",
+      "parentId": "group_47266d0f6518490ebe63b111a699940d",
+      "x": 24,
+      "y": 32,
+      "width": 212,
+      "height": 48,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "可复用组件",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "fontWeight": 400,
+        "lineHeight": 34,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "group_47266d0f6518490ebe63b111a699940d": {
+      "id": "group_47266d0f6518490ebe63b111a699940d",
+      "type": "group",
+      "name": "按钮卡片",
+      "parentId": "frame_demo",
+      "x": 60,
+      "y": 60,
+      "width": 260,
+      "height": 120,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "rect_component",
+        "text_component"
+      ],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "component": true
+    },
+    "group_2c68a70bac24448894500f87d3574cba": {
+      "id": "group_2c68a70bac24448894500f87d3574cba",
+      "type": "group",
+      "name": "按钮卡片 实例",
+      "parentId": "frame_demo",
+      "x": 380,
+      "y": 60,
+      "width": 260,
+      "height": 120,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "rect_3676ee18ce194af5b574016bae8b7d5d",
+        "text_34e4cc1597f24b9293a304fa54881c78"
+      ],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "instance": {
+        "componentId": "group_47266d0f6518490ebe63b111a699940d",
+        "mapping": {
+          "group_47266d0f6518490ebe63b111a699940d": "group_2c68a70bac24448894500f87d3574cba",
+          "rect_component": "rect_3676ee18ce194af5b574016bae8b7d5d",
+          "text_component": "text_34e4cc1597f24b9293a304fa54881c78"
+        },
+        "overrides": {
+          "text_component": [
+            "text"
+          ]
+        }
+      }
+    },
+    "rect_3676ee18ce194af5b574016bae8b7d5d": {
+      "id": "rect_3676ee18ce194af5b574016bae8b7d5d",
+      "type": "rect",
+      "name": "组件背景",
+      "parentId": "group_2c68a70bac24448894500f87d3574cba",
+      "x": 0,
+      "y": 0,
+      "width": 260,
+      "height": 120,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 24
+      }
+    },
+    "text_34e4cc1597f24b9293a304fa54881c78": {
+      "id": "text_34e4cc1597f24b9293a304fa54881c78",
+      "type": "text",
+      "name": "组件标题",
+      "parentId": "group_2c68a70bac24448894500f87d3574cba",
+      "x": 24,
+      "y": 32,
+      "width": 212,
+      "height": 48,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "独立文本覆盖",
+        "fontFamily": "Arial",
+        "fontSize": 24,
+        "fontWeight": 400,
+        "lineHeight": 34,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#FFFFFFFF"
+      }
+    },
+    "path_51f27c3b22854c31a386dce4f5af8e3f": {
+      "id": "path_51f27c3b22854c31a386dce4f5af8e3f",
+      "type": "path",
+      "name": "带孔洞的布尔路径",
+      "parentId": "frame_demo",
+      "x": 60,
+      "y": 240,
+      "width": 260,
+      "height": 200,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 200,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 260,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 260,
+                "y": 200,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          },
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 130,
+                "y": 45,
+                "inX": 33.13708498984761,
+                "inY": 0,
+                "outX": -33.13708498984761,
+                "outY": 0
+              },
+              {
+                "x": 70,
+                "y": 100,
+                "inX": 0,
+                "inY": -30.37566124069366,
+                "outX": 0,
+                "outY": 30.37566124069366
+              },
+              {
+                "x": 130,
+                "y": 155,
+                "inX": -33.13708498984761,
+                "inY": 0,
+                "outX": 33.13708498984761,
+                "outY": 0
+              },
+              {
+                "x": 190,
+                "y": 100,
+                "inX": 0,
+                "inY": 30.37566124069366,
+                "outX": 0,
+                "outY": -30.37566124069366
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "path_curve": {
+      "id": "path_curve",
+      "type": "path",
+      "name": "贝塞尔曲线",
+      "parentId": "frame_demo",
+      "x": 380,
+      "y": 260,
+      "width": 260,
+      "height": 120,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#ED678AFF",
+        "strokeWidth": 6,
+        "radius": 0
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 100,
+                "inX": 0,
+                "inY": 0,
+                "outX": 80,
+                "outY": -160
+              },
+              {
+                "x": 260,
+                "y": 100,
+                "inX": -80,
+                "inY": -160,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "styles": {}
+}

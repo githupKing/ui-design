@@ -1,0 +1,10 @@
+.colors { padding:12px; border-bottom:1px solid #e7e7e8; font-size:12px }
+.colors summary { cursor:pointer; font-weight:600; line-height:22px }
+.colors .filters { display:grid; grid-template-columns:minmax(0,1fr) 78px; gap:6px; padding:8px 0 }
+.colors input,.colors select { min-width:0; border:1px solid #ddd; font-size:12px; padding:6px; border-radius:5px }
+.colors .item { padding:6px 0; border-top:1px solid #eee }
+.colors .item button { width:100%; height:auto; padding:5px; text-align:left; overflow-wrap:anywhere; white-space:normal; display:flex; gap:8px; align-items:center; justify-content:flex-start; border:0; background:transparent }
+.colors .item button:hover { background:#ebf4f1 }
+.colors i { flex:none; width:21px; height:21px; border:1px solid #0001; border-radius:4px }
+.colors strong { display:block; margin-bottom:4px }
+.colors .item summary { color:#666; padding-left:4px; font-weight:400 }

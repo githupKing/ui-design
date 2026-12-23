@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "appearance_page",
+      "name": "圆角与描边",
+      "children": [
+        "appearance_board"
+      ]
+    }
+  ],
+  "nodes": {
+    "appearance_board": {
+      "id": "appearance_board",
+      "type": "frame",
+      "name": "圆角与描边验收",
+      "parentId": "appearance_page",
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 700,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "label_corners",
+        "corners_rect",
+        "label_dash",
+        "dash_rect",
+        "label_sides",
+        "sides_rect",
+        "label_arrows",
+        "arrow_butt",
+        "arrow_round",
+        "arrow_square",
+        "label_curve",
+        "join_miter",
+        "join_round",
+        "join_bevel",
+        "label_hint"
+      ],
+      "paint": {
+        "fill": "#F6F7FBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "label_corners": {
+      "id": "label_corners",
+      "type": "text",
+      "name": "四角独立 · Option 单角调整",
+      "parentId": "appearance_board",
+      "x": 40,
+      "y": 25,
+      "width": 320,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "四角独立 · Option 单角调整",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "corners_rect": {
+      "id": "corners_rect",
+      "type": "rect",
+      "name": "独立圆角卡片",
+      "parentId": "appearance_board",
+      "x": 40,
+      "y": 80,
+      "width": 240,
+      "height": 170,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#8D7AF1FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0,
+        "cornerRadii": [
+          40,
+          0,
+          60,
+          12
+        ]
+      }
+    },
+    "label_dash": {
+      "id": "label_dash",
+      "type": "text",
+      "name": "虚线 · 偏移 · 圆头",
+      "parentId": "appearance_board",
+      "x": 370,
+      "y": 25,
+      "width": 320,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "虚线 · 偏移 · 圆头",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "dash_rect": {
+      "id": "dash_rect",
+      "type": "rect",
+      "name": "虚线边框",
+      "parentId": "appearance_board",
+      "x": 370,
+      "y": 80,
+      "width": 240,
+      "height": 170,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFF00",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 28,
+        "strokes": [
+          {
+            "color": "#25345AFF",
+            "width": 5,
+            "visible": true,
+            "dash": [
+              16,
+              8
+            ],
+            "dashOffset": 4,
+            "cap": "round",
+            "join": "round",
+            "align": "inside"
+          }
+        ]
+      }
+    },
+    "label_sides": {
+      "id": "label_sides",
+      "type": "text",
+      "name": "四边宽度 · 独立圆角",
+      "parentId": "appearance_board",
+      "x": 710,
+      "y": 25,
+      "width": 320,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "四边宽度 · 独立圆角",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "sides_rect": {
+      "id": "sides_rect",
+      "type": "rect",
+      "name": "四边描边",
+      "parentId": "appearance_board",
+      "x": 710,
+      "y": 80,
+      "width": 280,
+      "height": 170,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFF00",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0,
+        "cornerRadii": [
+          12,
+          32,
+          48,
+          0
+        ],
+        "strokes": [
+          {
+            "color": "#25345AFF",
+            "width": 8,
+            "visible": true,
+            "sides": [
+              8,
+              12,
+              20,
+              4
+            ],
+            "align": "inside"
+          }
+        ]
+      }
+    },
+    "label_arrows": {
+      "id": "label_arrows",
+      "type": "text",
+      "name": "端点箭头 · 虚线保持连续",
+      "parentId": "appearance_board",
+      "x": 40,
+      "y": 300,
+      "width": 320,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "端点箭头 · 虚线保持连续",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "arrow_butt": {
+      "id": "arrow_butt",
+      "type": "line",
+      "name": "箭头 butt",
+      "parentId": "appearance_board",
+      "x": 65,
+      "y": 360,
+      "width": 260,
+      "height": 0,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 2,
+        "radius": 0,
+        "strokes": [
+          {
+            "color": "#25345AFF",
+            "width": 6,
+            "visible": true,
+            "dash": [
+              18,
+              10
+            ],
+            "cap": "butt",
+            "startArrow": "circle",
+            "endArrow": "triangle"
+          }
+        ]
+      }
+    },
+    "arrow_round": {
+      "id": "arrow_round",
+      "type": "line",
+      "name": "箭头 round",
+      "parentId": "appearance_board",
+      "x": 65,
+      "y": 435,
+      "width": 260,
+      "height": 0,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 2,
+        "radius": 0,
+        "strokes": [
+          {
+            "color": "#25345AFF",
+            "width": 6,
+            "visible": true,
+            "dash": [
+              18,
+              10
+            ],
+            "cap": "round",
+            "startArrow": "diamond",
+            "endArrow": "open"
+          }
+        ]
+      }
+    },
+    "arrow_square": {
+      "id": "arrow_square",
+      "type": "line",
+      "name": "箭头 square",
+      "parentId": "appearance_board",
+      "x": 65,
+      "y": 510,
+      "width": 260,
+      "height": 0,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 2,
+        "radius": 0,
+        "strokes": [
+          {
+            "color": "#25345AFF",
+            "width": 6,
+            "visible": true,
+            "dash": [
+              18,
+              10
+            ],
+            "cap": "square",
+            "startArrow": "square",
+            "endArrow": "triangle"
+          }
+        ]
+      }
+    },
+    "label_curve": {
+      "id": "label_curve",
+      "type": "text",
+      "name": "曲线端点切线 · 三种连接",
+      "parentId": "appearance_board",
+      "x": 400,
+      "y": 300,
+      "width": 320,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "曲线端点切线 · 三种连接",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    },
+    "join_miter": {
+      "id": "join_miter",
+      "type": "path",
+      "name": "连接 miter",
+      "parentId": "appearance_board",
+      "x": 400,
+      "y": 380,
+      "width": 120,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFF00",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 2,
+        "radius": 0,
+        "strokes": [
+          {
+            "color": "#25345AFF",
+            "width": 14,
+            "visible": true,
+            "join": "miter",
+            "cap": "round",
+            "startArrow": "circle",
+            "endArrow": "triangle"
+          }
+        ]
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 120,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": -50
+              },
+              {
+                "x": 60,
+                "y": 0,
+                "inX": -40,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 110,
+                "y": 130,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "join_round": {
+      "id": "join_round",
+      "type": "path",
+      "name": "连接 round",
+      "parentId": "appearance_board",
+      "x": 565,
+      "y": 380,
+      "width": 120,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFF00",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 2,
+        "radius": 0,
+        "strokes": [
+          {
+            "color": "#25345AFF",
+            "width": 14,
+            "visible": true,
+            "join": "round",
+            "cap": "round",
+            "startArrow": "circle",
+            "endArrow": "triangle"
+          }
+        ]
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 120,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": -50
+              },
+              {
+                "x": 60,
+                "y": 0,
+                "inX": -40,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 110,
+                "y": 130,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "join_bevel": {
+      "id": "join_bevel",
+      "type": "path",
+      "name": "连接 bevel",
+      "parentId": "appearance_board",
+      "x": 730,
+      "y": 380,
+      "width": 120,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFF00",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 2,
+        "radius": 0,
+        "strokes": [
+          {
+            "color": "#25345AFF",
+            "width": 14,
+            "visible": true,
+            "join": "bevel",
+            "cap": "round",
+            "startArrow": "circle",
+            "endArrow": "triangle"
+          }
+        ]
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 120,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": -50
+              },
+              {
+                "x": 60,
+                "y": 0,
+                "inX": -40,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              },
+              {
+                "x": 110,
+                "y": 130,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "label_hint": {
+      "id": "label_hint",
+      "type": "text",
+      "name": "所有外观保存至云端与源文件；PNG / SVG 使用相同几何。",
+      "parentId": "appearance_board",
+      "x": 40,
+      "y": 620,
+      "width": 950,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#00000000",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "所有外观保存至云端与源文件；PNG / SVG 使用相同几何。",
+        "fontFamily": "Arial",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#242733FF"
+      }
+    }
+  },
+  "styles": {}
+}

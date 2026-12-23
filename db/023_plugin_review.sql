@@ -1,0 +1,12 @@
+BEGIN;
+ALTER TABLE design_plugins ADD COLUMN IF NOT EXISTS review_status text NOT NULL DEFAULT 'approved';
+ALTER TABLE design_plugins ADD COLUMN IF NOT EXISTS review_note text NOT NULL DEFAULT '';
+ALTER TABLE design_plugins ADD COLUMN IF NOT EXISTS reviewed_at timestamptz;
+ALTER TABLE design_plugins ADD COLUMN IF NOT EXISTS reviewed_by uuid;
+ALTER TABLE design_plugins DROP CONSTRAINT IF EXISTS design_plugins_review_status_check;
+ALTER TABLE design_plugins ADD CONSTRAINT design_plugins_review_status_check CHECK(review_status IN ('pending','approved','rejected'));
+CREATE INDEX IF NOT EXISTS design_plugins_pending ON design_plugins(created_at DESC) WHERE scope='public' AND review_status='pending';
+ALTER TABLE plugin_audit_events DROP CONSTRAINT IF EXISTS plugin_audit_events_action_check;
+ALTER TABLE plugin_audit_events ADD CONSTRAINT plugin_audit_events_action_check CHECK(action IN ('publish','withdraw','install','uninstall','approve','reject'));
+ALTER TABLE plugin_audit_events DROP CONSTRAINT IF EXISTS plugin_audit_events_actor_id_fkey;
+COMMIT;

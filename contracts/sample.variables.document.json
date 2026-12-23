@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "page",
+      "name": "Variables",
+      "children": [
+        "frame"
+      ]
+    }
+  ],
+  "nodes": {
+    "frame": {
+      "id": "frame",
+      "type": "frame",
+      "name": "画板",
+      "parentId": "page",
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 100,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "rect"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "variableModes": {
+        "theme": "dark"
+      },
+      "interactions": [
+        {
+          "trigger": "click",
+          "delay": 1000,
+          "action": "setVariable",
+          "transition": "instant",
+          "duration": 0,
+          "assignment": {
+            "variableId": "shown",
+            "value": true
+          },
+          "condition": {
+            "variableId": "shown",
+            "operator": "eq",
+            "value": false
+          }
+        }
+      ]
+    },
+    "rect": {
+      "id": "rect",
+      "type": "rect",
+      "name": "矩形",
+      "parentId": "frame",
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 100,
+      "rotation": 0,
+      "opacity": 0.8,
+      "visible": false,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#7565EBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "variableBindings": {
+        "opacity": "alias",
+        "visible": "shown"
+      }
+    }
+  },
+  "styles": {},
+  "variables": {
+    "modes": [
+      "默认"
+    ],
+    "mode": "默认",
+    "items": {
+      "base": {
+        "name": "Base",
+        "type": "number",
+        "collectionId": "theme",
+        "values": {
+          "light": 0.5,
+          "dark": 0.8
+        }
+      },
+      "alias": {
+        "name": "Alias",
+        "type": "number",
+        "values": {
+          "默认": {
+            "alias": "base"
+          }
+        }
+      },
+      "shown": {
+        "name": "Shown",
+        "type": "boolean",
+        "collectionId": "theme",
+        "values": {
+          "light": true,
+          "dark": false
+        }
+      }
+    },
+    "collections": {
+      "theme": {
+        "name": "Theme",
+        "modes": [
+          "light",
+          "dark"
+        ],
+        "mode": "light"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+import {useEffect,useState} from 'react';
+
+/** Cancel superseded searches without keeping inactive pages or polling in memory. */
+export function useDebouncedValue<T>(value:T,delay=300):T{
+ const [settled,setSettled]=useState(value);
+ useEffect(()=>{const timer=window.setTimeout(()=>setSettled(value),delay);return()=>window.clearTimeout(timer);},[value,delay]);
+ return settled;
+}

@@ -1,0 +1,37 @@
+.flow,.insetTitle,.overrideRow,.sectionHeading{display:flex;align-items:center;gap:8px;min-width:0}
+.flow{margin:10px 0 12px;gap:12px}
+.matrix,.segments{display:grid;background:#eeeef0;border-radius:6px;padding:2px}
+.matrix{grid-template-columns:repeat(3,22px);flex:none}
+.matrix button,.segments button,.overrideRow button,.sectionHeading button{background:transparent;border:0;box-shadow:none;min-width:0;padding:0;font:inherit;color:inherit;border-radius:4px}
+.matrix button{width:22px;height:22px;min-height:0;display:grid;place-items:center}
+.matrix i{display:block;width:4px;height:4px;border-radius:50%;background:#9b9da4}
+.matrix button:hover,.segments button:hover,.overrideRow button:hover,.sectionHeading button:hover{background:#e0e6fa;color:#2552bd}
+.matrix button[aria-pressed=true],.segments button[aria-pressed=true]{background:#fff;color:#265edb;box-shadow:0 1px 3px #1112}
+.matrix button[aria-pressed=true] i{width:10px;height:10px;border-radius:2px;background:#386aff}
+.gaps{display:grid;gap:6px;min-width:0;flex:1}
+.gaps>span{color:#747981;font-size:11px}
+.insetTitle,.sectionHeading{justify-content:space-between;margin:10px 0 6px}
+.segments{grid-auto-flow:column;gap:1px}
+.segments button{font-size:11px;height:22px;min-height:0;padding:0 5px;white-space:nowrap}
+.instance .sectionHeading{margin:0 0 8px}
+.instance .sectionHeading strong,.overrideRow button:first-child{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.instance .sectionHeading strong{color:#6349af}
+.instance .sectionHeading button,.instance .overrideRow button{font-size:11px;padding:2px 4px;min-height:24px;color:#2859bd}
+.instance summary{cursor:pointer;padding:8px 0;font-weight:500}
+.instance textarea{width:100%;box-sizing:border-box;min-height:32px;resize:vertical}
+.instance h4{margin:10px 0 6px;overflow-wrap:anywhere}
+.instance .overrideList{max-height:210px;overflow:auto;margin-bottom:6px}
+.instance .overrideRow{font-size:11px;gap:4px;min-height:28px}
+.instance .overrideRow button:first-child{color:#35373d}
+.instance .overrideRow span{color:#717580}
+.instance .instanceProp{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.instance .instanceProp label{display:flex;align-items:center;min-width:0;flex:1;gap:6px;margin:0}
+.instance .instanceProp label>span{flex:none;width:66px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.instance .instanceProp textarea{min-width:0;flex:1;line-height:18px;height:32px;padding:6px;min-height:30px;color:#2f3137}
+.instance .instanceProp input[type=checkbox]{margin-left:auto;flex:none}
+.instance .instanceProp button{background:transparent;width:24px;height:24px;border:0;min-height:0;display:grid;place-items:center;padding:0;color:#747981}
+.instance .instanceProp button:hover{background:#e8ecfa;color:#2859bd}
+.vectorModes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:6px 0}
+.vectorModes button{min-width:0;white-space:nowrap;height:28px;border:0;min-height:0;color:#30333b;font:inherit;background:#efeff1;border-radius:5px;padding:0 3px}
+.vectorModes button:hover{background:#e1e6f7}
+.vectorModes button[aria-pressed=true]{background:#dce7ff;color:#2155c4}

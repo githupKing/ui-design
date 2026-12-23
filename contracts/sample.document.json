@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "pages": [{"id": "page_main", "name": "首页", "children": ["frame_login"]}],
+ "nodes": {
+  "frame_login": {
+   "id": "frame_login", "type": "frame", "name": "登录画板", "parentId": "page_main",
+   "x": 100, "y": 80, "width": 360, "height": 640, "rotation": 0, "opacity": 1, "visible": true, "locked": false,
+   "children": ["title_main", "rect_button"],
+   "paint": {"fill": "#ffffffff", "stroke": "#00000000", "strokeWidth": 0, "radius": 0},
+   "layout": {"mode": "none", "gap": 0, "padding": [0,0,0,0], "align": "start", "widthMode": "fixed", "heightMode": "fixed"}, "clipContent": true
+  },
+  "title_main": {
+   "id": "title_main", "type": "text", "name": "标题", "parentId": "frame_login",
+   "x": 24, "y": 48, "width": 312, "height": 40, "rotation": 0, "opacity": 1, "visible": true, "locked": false, "children": [],
+   "paint": {"fill": "#00000000", "stroke": "#00000000", "strokeWidth": 0, "radius": 0},
+   "text": {"content": "欢迎使用", "fontFamily": "Noto Sans SC", "fontSize": 28, "fontWeight": 600, "lineHeight": 40, "letterSpacing": 0, "align": "left", "color": "#243247ff"}
+  },
+  "rect_button": {
+   "id": "rect_button", "type": "rect", "name": "按钮背景", "parentId": "frame_login",
+   "x": 24, "y": 120, "width": 312, "height": 48, "rotation": 0, "opacity": 1, "visible": true, "locked": false, "children": [],
+   "paint": {"fill": "#2463ebff", "stroke": "#00000000", "strokeWidth": 0, "radius": 8}, "colorStyleId": "color_primary"
+  }
+ },
+ "styles": {"color_primary": {"name": "主色", "kind": "color", "value": "#2463ebff"}}
+}

@@ -1,0 +1,17 @@
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#26233355;padding:24px;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#494054}.dialog{background:white;width:min(560px,100%);max-height:85vh;overflow:auto;border-radius:14px;padding:26px;box-shadow:0 15px 65px #1d123733}.dialog header{display:flex;gap:15px;align-items:flex-start}.dialog h2{font-size:21px;margin:0}.dialog header p{font-size:12px;color:#a094af;margin:7px 0 20px}.dialog button,.dialog select,.dialog input{font:inherit;border:1px solid #e3ddea;border-radius:6px;padding:7px 10px;background:white;color:#7562ba;cursor:pointer}.dialog button:disabled{opacity:.4;cursor:default}.dialog header>button{margin-left:auto;border:0;font-size:20px;padding:0 5px}.create{display:flex;align-items:end;gap:15px}.create label{flex:1;display:flex;flex-direction:column;font-size:12px;gap:5px}.create>button{background:#7565eb;color:white}.dialog h3{font-size:13px;margin:24px 0 8px}.newLink{background:#f7f5fc;border-radius:8px;padding:15px;margin:18px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:end}.newLink label{flex:1;font-size:12px;min-width:180px}.newLink input{width:100%;box-sizing:border-box;color:#847693;font-size:11px;margin-top:4px}.newLink small{width:100%;color:#9d8faa;font-size:11px}.list>div{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #eee9f3}.list small{display:block;font-size:11px;color:#a397ad}.list p,.message{font-size:12px;color:#a48bac}.message{min-height:18px}
+
+.dialog details>p{font-size:12px;color:#7d8796}.dialog details>label{display:flex;flex-direction:column;gap:6px;font-size:12px;margin:12px 0}.dialog details textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #e3e6ed;border-radius:6px;background:#f7f9fc;font:11px/1.6 ui-monospace,monospace;resize:vertical}.dialog details small{display:block;margin:8px 0;color:#8a94a3;font-size:11px}
+
+.libraryTabs{display:flex;gap:6px;border-bottom:1px solid #e5e9ef;margin-bottom:12px;padding-bottom:8px}.libraryTabs button{border:0;color:#7a8796}.libraryTabs button[aria-selected=true]{background:#edf2ff;color:#3567f6}
+
+.dialog .release{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:0;border:0;margin:0 0 14px;color:#3b4557}
+.release label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px}
+.release .wide{grid-column:1/-1}
+.release select,.release input{width:100%;min-width:0;box-sizing:border-box;min-height:32px;color:#273246;border-color:#e0e4eb;border-radius:5px;text-overflow:ellipsis}
+.release input{cursor:text}
+.release small,.linkHint{font-size:12px;line-height:1.6;color:#687387}
+.dialog .create>button{background:#3566ef;border-color:#3566ef;font-size:13px}
+.linkRecord{gap:8px;font-size:13px}
+.linkRecord span{min-width:0;flex:1;overflow-wrap:anywhere}
+.linkRecord button{flex:none;padding:5px 8px;font-size:12px}
+@media(max-width:560px){.dialog .release{grid-template-columns:minmax(0,1fr)}.linkRecord{flex-wrap:wrap}}

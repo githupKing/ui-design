@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {makeNode} from '../src';
+import {collapsePage,collapsedBranches,layerRows,layerSearchResult,revealLayers,toggleLayerBranch} from '../src/layer-rows';
+import type {DesignDocument} from '@design/document';
+test('collapsed pages reveal only the selected path and support recursive disclosure without changing document order',()=>{
+ const root=makeNode('frame','page'),left=makeNode('group',root.id),right=makeNode('group',root.id);
+ const a=makeNode('text',left.id),b=makeNode('rect',right.id);
+ root.children=[left.id,right.id];left.children=[a.id];right.children=[b.id];
+ const doc:DesignDocument={schemaVersion:3,pages:[{id:'page',name:'Page',children:[root.id]}],nodes:Object.fromEntries([root,left,right,a,b].map(n=>[n.id,n])),styles:{}};
+ const all=collapsedBranches(doc),one=revealLayers(doc,all,[a.id]);
+ assert.deepEqual(layerRows(doc,'page',all).map(n=>n.id),[root.id]);
+ assert.deepEqual([...one],[right.id]);assert.equal(revealLayers(doc,one,[a.id]),one);
+ assert.equal(toggleLayerBranch(doc,all,root.id,true).size,0);
+ assert.deepEqual(toggleLayerBranch(doc,one,root.id,true),all);
+ assert.deepEqual(collapsePage(doc,'page',new Set()),all);
+ assert.deepEqual(collapsePage(doc,'other',one),one);
+ assert.deepEqual(root.children,[left.id,right.id]);
+});
+test('virtual tree preserves reverse sibling order and nesting; search expands collapsed ancestors without mutating them',()=>{
+ const frame=makeNode('frame','page'),a=makeNode('rect',frame.id),b=makeNode('text',frame.id),other=makeNode('frame','other');frame.name='首页';a.name='按钮';b.name='登录文案';frame.children=[a.id,b.id];b.visible=false;
+ const doc:DesignDocument={schemaVersion:3,pages:[{id:'page',name:'Page',children:[frame.id]},{id:'other',name:'Other',children:[other.id]}],nodes:Object.fromEntries([frame,a,b,other].map(n=>[n.id,n])),styles:{}};
+ const collapsed=new Set([frame.id]);assert.deepEqual(layerRows(doc,'page',collapsed),[{id:frame.id,depth:0}]);
+ assert.deepEqual(layerRows(doc,'page',collapsed,'文案'),[{id:frame.id,depth:0},{id:b.id,depth:1}]);assert.equal(collapsed.has(frame.id),true);
+ assert.deepEqual(layerRows(doc,'page',new Set()).map(r=>r.id),[frame.id,b.id,a.id]);assert.deepEqual(layerRows(doc,'page',collapsed,'找不到'),[]);
+});
+
+test('filter types and explicit states intersect, without counting parents or empty scroll sections',()=>{
+ const frame=makeNode('frame','page'),a=makeNode('rect',frame.id),b=makeNode('text',frame.id),c=makeNode('text',frame.id);
+ frame.prototypeScroll='vertical';frame.name='露营';frame.children=[a.id,b.id,c.id];
+ a.name='露营封面';a.assetId='img';a.locked=true;a.prototypePosition={mode:'fixed'};
+ b.name='话题';b.text!.content='#川西露营';b.locked=true;b.prototypePosition={mode:'sticky',top:88};
+ c.name='露营地点';c.visible=false;
+ const doc:DesignDocument={schemaVersion:3,pages:[{id:'page',name:'首页',children:[frame.id]}],nodes:Object.fromEntries([frame,a,b,c].map(n=>[n.id,n])),styles:{}};
+ const collapsed=new Set([frame.id]);
+ const all=layerSearchResult(doc,'page',collapsed,'露营',{type:'text'});
+ assert.deepEqual(all.results,[b.id,c.id]);assert.equal(all.matchCount,2);
+ assert.deepEqual(all.rows.filter(row=>row.heading).map(row=>row.heading),['sticky','scroll']);
+ assert.deepEqual(all.selectable.map(row=>row.id),[frame.id,b.id,c.id]);
+ assert.deepEqual(layerSearchResult(doc,'page',collapsed,'',{type:'image',state:'locked'}).results,[a.id]);
+ assert.deepEqual(layerSearchResult(doc,'page',collapsed,'露营',{type:'text',state:'locked'}).results,[b.id]);
+ assert.deepEqual(layerSearchResult(doc,'page',collapsed,'',{state:'hidden'}).results,[c.id]);
+ assert.deepEqual(layerSearchResult(doc,'page',collapsed,'',{type:'instance'}).rows,[]);
+ const multi=layerSearchResult(doc,'page',collapsed,'露营',{type:['text','image','shape'],state:['hidden','locked']});
+ assert.deepEqual(multi.results,[a.id,b.id,c.id]);
+ assert.equal(multi.matchCount,3);
+ assert.deepEqual(layerSearchResult(doc,'page',collapsed,'',{type:['image','text'],state:['hidden']}).results,[c.id]);
+ assert.equal(layerSearchResult(doc,'page',collapsed,'',{type:[],state:[]}).active,false);
+ assert.equal(collapsed.size,1);
+});

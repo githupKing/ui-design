@@ -1,0 +1,10 @@
+.catalog {margin:18px 0;font-size:14px;color:#242b38}
+.catalog>div:first-child {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.catalog button {margin-left:auto}
+.catalog span {font-size:12px;color:#667287;line-height:1.65}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.grid article {display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid #e6e9ef;border-radius:10px;background:white}
+.grid svg {box-sizing:content-box;color:#3265ea;padding:8px;background:#edf2ff;border-radius:8px;flex:none}
+.grid span {display:block;margin-top:5px}
+@media(max-width:1100px){.grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.grid {grid-template-columns:minmax(0,1fr)}}

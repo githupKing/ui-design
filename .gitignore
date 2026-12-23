@@ -1,0 +1,13 @@
+node_modules/
+.tools/
+.local/
+/开源交付/
+.cache/
+.env
+.env.*
+!.env.example
+!*.env.example
+**/dist/
+server/design-api
+*.log
+.DS_Store

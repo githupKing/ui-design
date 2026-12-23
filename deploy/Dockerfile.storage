@@ -1,0 +1,15 @@
+# Upstream removed prebuilt community images; build checksum-verified official modules.
+FROM golang:1.26.9-alpine AS minio-build
+RUN go mod download github.com/minio/minio@v0.0.0-20251015172955-9e49d5e7a648
+RUN cd /go/pkg/mod/github.com/minio/minio@v0.0.0-20251015172955-9e49d5e7a648 && CGO_ENABLED=0 go build -trimpath -o /minio .
+FROM golang:1.26.9-alpine AS mc-build
+RUN go mod download github.com/minio/mc@v0.0.0-20250416181326-b00526b153a3
+RUN cd /go/pkg/mod/github.com/minio/mc@v0.0.0-20250416181326-b00526b153a3 && CGO_ENABLED=0 go build -trimpath -o /mc .
+FROM alpine:3.22 AS minio
+RUN apk add --no-cache ca-certificates
+COPY --from=minio-build /minio /usr/local/bin/minio
+ENTRYPOINT ["minio"]
+FROM alpine:3.22 AS mc
+RUN apk add --no-cache ca-certificates
+COPY --from=mc-build /mc /usr/local/bin/mc
+ENTRYPOINT ["mc"]

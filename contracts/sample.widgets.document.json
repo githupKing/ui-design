@@ -1,0 +1,868 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "page",
+      "name": "Controls",
+      "children": [
+        "frame_fb664960221546559f32c3a9b0f35c3b",
+        "frame_83b0dc3378be4233a1cc7f513764873a",
+        "frame_d4855f716678425ca6e2814305b41883",
+        "frame_56564b353bea46329d3da4ba9c86a453",
+        "frame_799f15bd0ef14d9289aae8ad7ca7e342",
+        "frame_809afcf7cbb3472ab120c1b25d8f570f",
+        "frame_269e1fa446654f51b78f1296f999bb1c",
+        "frame_4c5b79c216344220a2330a1828c8ac34",
+        "frame_466c292d1826437ca8ad5e69ef126ae0",
+        "frame_59ff807d67df4dc4ac3f27365e463cb1",
+        "frame_c8b19d851702442998b10ad942b1271f",
+        "frame_a2997162782b4f0e90cc2508dd56c53a",
+        "frame_2fc6fb046438423eb7aaa640bdc1dce8"
+      ]
+    }
+  ],
+  "nodes": {
+    "frame_fb664960221546559f32c3a9b0f35c3b": {
+      "id": "frame_fb664960221546559f32c3a9b0f35c3b",
+      "type": "frame",
+      "name": "input",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 240,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "input",
+        "label": "输入框",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "frame_83b0dc3378be4233a1cc7f513764873a": {
+      "id": "frame_83b0dc3378be4233a1cc7f513764873a",
+      "type": "frame",
+      "name": "textarea",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 240,
+      "height": 100,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "textarea",
+        "label": "多行输入",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "frame_d4855f716678425ca6e2814305b41883": {
+      "id": "frame_d4855f716678425ca6e2814305b41883",
+      "type": "frame",
+      "name": "checkbox",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 240,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 0,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "checkbox",
+        "label": "复选框",
+        "value": false,
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "frame_56564b353bea46329d3da4ba9c86a453": {
+      "id": "frame_56564b353bea46329d3da4ba9c86a453",
+      "type": "frame",
+      "name": "switch",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 240,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 0,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "switch",
+        "label": "开关",
+        "value": false,
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "frame_799f15bd0ef14d9289aae8ad7ca7e342": {
+      "id": "frame_799f15bd0ef14d9289aae8ad7ca7e342",
+      "type": "frame",
+      "name": "radio",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 240,
+      "height": 90,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 0,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "radio",
+        "label": "单选组",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "options": [
+          {
+            "value": "one",
+            "label": "选项一"
+          },
+          {
+            "value": "two",
+            "label": "选项二"
+          }
+        ]
+      }
+    },
+    "frame_809afcf7cbb3472ab120c1b25d8f570f": {
+      "id": "frame_809afcf7cbb3472ab120c1b25d8f570f",
+      "type": "frame",
+      "name": "select",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 240,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "select",
+        "label": "下拉选择",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "options": [
+          {
+            "value": "one",
+            "label": "选项一"
+          },
+          {
+            "value": "two",
+            "label": "选项二"
+          }
+        ]
+      }
+    },
+    "frame_269e1fa446654f51b78f1296f999bb1c": {
+      "id": "frame_269e1fa446654f51b78f1296f999bb1c",
+      "type": "frame",
+      "name": "slider",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 240,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 0,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "slider",
+        "label": "滑块",
+        "value": 0,
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    },
+    "frame_4c5b79c216344220a2330a1828c8ac34": {
+      "id": "frame_4c5b79c216344220a2330a1828c8ac34",
+      "type": "frame",
+      "name": "button",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 120,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#4263EBFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "button",
+        "label": "按钮",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "buttonAction": "none"
+      }
+    },
+    "frame_466c292d1826437ca8ad5e69ef126ae0": {
+      "id": "frame_466c292d1826437ca8ad5e69ef126ae0",
+      "type": "frame",
+      "name": "form",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 360,
+      "height": 240,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_194ecc7bef8f439c83a7c9090e9b9e61",
+        "frame_6b7af9c7a646493f8344d768b9284294",
+        "frame_f7ba1f50ae95469e98c13be2a65e9915"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "form",
+        "label": "表单",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "frame_194ecc7bef8f439c83a7c9090e9b9e61": {
+      "id": "frame_194ecc7bef8f439c83a7c9090e9b9e61",
+      "type": "frame",
+      "name": "邮箱",
+      "parentId": "frame_466c292d1826437ca8ad5e69ef126ae0",
+      "x": 16,
+      "y": 45,
+      "width": 328,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "input",
+        "label": "邮箱",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "inputType": "email",
+        "required": true
+      }
+    },
+    "frame_6b7af9c7a646493f8344d768b9284294": {
+      "id": "frame_6b7af9c7a646493f8344d768b9284294",
+      "type": "frame",
+      "name": "同意条款",
+      "parentId": "frame_466c292d1826437ca8ad5e69ef126ae0",
+      "x": 16,
+      "y": 105,
+      "width": 328,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 0,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "checkbox",
+        "label": "同意条款",
+        "value": false,
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "required": true
+      }
+    },
+    "frame_f7ba1f50ae95469e98c13be2a65e9915": {
+      "id": "frame_f7ba1f50ae95469e98c13be2a65e9915",
+      "type": "frame",
+      "name": "提交",
+      "parentId": "frame_466c292d1826437ca8ad5e69ef126ae0",
+      "x": 16,
+      "y": 165,
+      "width": 120,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#4263EBFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "button",
+        "label": "提交",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "buttonAction": "submit"
+      }
+    },
+    "frame_59ff807d67df4dc4ac3f27365e463cb1": {
+      "id": "frame_59ff807d67df4dc4ac3f27365e463cb1",
+      "type": "frame",
+      "name": "panel",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 360,
+      "height": 240,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "frame_ebd8a2d24044485fbf24c187d8d4c0c8",
+        "frame_1c6d0012ac774425a03b250fc63713fd"
+      ],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "panel",
+        "label": "动态面板",
+        "value": 0,
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF"
+      }
+    },
+    "frame_ebd8a2d24044485fbf24c187d8d4c0c8": {
+      "id": "frame_ebd8a2d24044485fbf24c187d8d4c0c8",
+      "type": "frame",
+      "name": "State 1",
+      "parentId": "frame_59ff807d67df4dc4ac3f27365e463cb1",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 240,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#EFF2FFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "frame_1c6d0012ac774425a03b250fc63713fd": {
+      "id": "frame_1c6d0012ac774425a03b250fc63713fd",
+      "type": "frame",
+      "name": "State 2",
+      "parentId": "frame_59ff807d67df4dc4ac3f27365e463cb1",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 240,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#EBF7F1FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "frame_c8b19d851702442998b10ad942b1271f": {
+      "id": "frame_c8b19d851702442998b10ad942b1271f",
+      "type": "frame",
+      "name": "table",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 360,
+      "height": 240,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "table",
+        "label": "表格",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "columns": [
+          "名称",
+          "状态",
+          "负责人"
+        ],
+        "rows": [
+          [
+            "首页设计",
+            "进行中",
+            "设计师"
+          ],
+          [
+            "产品详情",
+            "待验收",
+            "研发"
+          ]
+        ],
+        "pageSize": 10
+      }
+    },
+    "frame_a2997162782b4f0e90cc2508dd56c53a": {
+      "id": "frame_a2997162782b4f0e90cc2508dd56c53a",
+      "type": "frame",
+      "name": "chart",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 360,
+      "height": 240,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "chart",
+        "label": "图表",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "chart": "bar",
+        "options": [
+          {
+            "value": "one",
+            "label": "一月"
+          },
+          {
+            "value": "two",
+            "label": "二月"
+          },
+          {
+            "value": "three",
+            "label": "三月"
+          }
+        ],
+        "values": [
+          30,
+          60,
+          45
+        ]
+      }
+    },
+    "frame_2fc6fb046438423eb7aaa640bdc1dce8": {
+      "id": "frame_2fc6fb046438423eb7aaa640bdc1dce8",
+      "type": "frame",
+      "name": "tree",
+      "parentId": "page",
+      "x": 40,
+      "y": 40,
+      "width": 360,
+      "height": 240,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#CBD0DCFF",
+        "strokeWidth": 1,
+        "radius": 6
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "prototypeWidget": {
+        "kind": "tree",
+        "label": "树形列表",
+        "value": "",
+        "fontSize": 14,
+        "textColor": "#242733FF",
+        "accent": "#4263EBFF",
+        "options": [
+          {
+            "value": "one",
+            "label": "选项一"
+          },
+          {
+            "value": "two",
+            "label": "选项二"
+          }
+        ]
+      }
+    }
+  },
+  "styles": {}
+}

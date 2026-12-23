@@ -1,0 +1,6 @@
+/* Shared editor chrome typography. Canvas text keeps its document font settings. */
+@value toolFontSize: 12px;
+@value toolLineHeight: 20px;
+@value toolFontWeight: 400;
+@value toolHeadingWeight: 600;
+@value toolFontFamily: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;

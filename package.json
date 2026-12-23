@@ -1,0 +1,43 @@
+{
+  "name": "design-workbench",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "packageManager": "pnpm@8.6.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm typecheck && pnpm --filter './apps/*' -r build && node scripts/assemble.mjs && pnpm build:mcp",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test packages/*/test/*.test.ts",
+    "generate:api": "node scripts/generate-api.mjs",
+    "generate:server": "bash scripts/generate-server.sh",
+    "dev:server": "bash scripts/server.sh run",
+    "check:server": "bash scripts/server.sh check",
+    "infra:up": "docker compose --env-file .env -f deploy/compose.yaml up -d postgres minio minio-init",
+    "infra:down": "docker compose --env-file .env -f deploy/compose.yaml down",
+    "smoke:api": "node scripts/smoke-api.mjs",
+    "build:mcp": "webpack --config tools/design-mcp/webpack.config.cjs",
+    "check": "pnpm typecheck && pnpm test",
+    "bench:editor": "tsx scripts/benchmark-editor.ts",
+    "bench:editor:check": "tsx scripts/benchmark-editor.ts --check",
+    "d2c:smoke": "tsx scripts/d2c-smoke.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "css-loader": "7.1.2",
+    "fake-indexeddb": "6.2.8",
+    "html-webpack-plugin": "5.6.3",
+    "style-loader": "4.0.0",
+    "ts-loader": "9.5.2",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "webpack": "5.99.9",
+    "webpack-cli": "5.1.4",
+    "webpack-dev-server": "5.2.1"
+  }
+}

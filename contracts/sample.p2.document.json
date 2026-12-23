@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 3,
+  "pages": [
+    {
+      "id": "p2_page",
+      "name": "专业绘制验收",
+      "children": [
+        "p2_board"
+      ]
+    }
+  ],
+  "nodes": {
+    "p2_board": {
+      "id": "p2_board",
+      "type": "frame",
+      "name": "P2 专业绘制",
+      "parentId": "p2_page",
+      "x": 0,
+      "y": 0,
+      "width": 1000,
+      "height": 700,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "p2_heading",
+        "stripe_0",
+        "stripe_1",
+        "stripe_2",
+        "stripe_3",
+        "stripe_4",
+        "stripe_5",
+        "stripe_6",
+        "stripe_7",
+        "stripe_8",
+        "stripe_9",
+        "stripe_10",
+        "stripe_11",
+        "p2_glass",
+        "p2_border",
+        "p2_inner",
+        "p2_border_label",
+        "p2_network",
+        "p2_network_label",
+        "p2_rotated"
+      ],
+      "paint": {
+        "fill": "#F5F7FBFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "p2_heading": {
+      "id": "p2_heading",
+      "type": "text",
+      "name": "画布 · 外观 · 矢量网络",
+      "parentId": "p2_board",
+      "x": 40,
+      "y": 24,
+      "width": 800,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "画布 · 外观 · 矢量网络",
+        "fontFamily": "Arial",
+        "fontSize": 32,
+        "fontWeight": 400,
+        "lineHeight": 48,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#202637FF"
+      }
+    },
+    "stripe_0": {
+      "id": "stripe_0",
+      "type": "rect",
+      "name": "背景色带 0",
+      "parentId": "p2_board",
+      "x": 40,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#75BFEFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_1": {
+      "id": "stripe_1",
+      "type": "rect",
+      "name": "背景色带 1",
+      "parentId": "p2_board",
+      "x": 70,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#6F56E9FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_2": {
+      "id": "stripe_2",
+      "type": "rect",
+      "name": "背景色带 2",
+      "parentId": "p2_board",
+      "x": 100,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#75BFEFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_3": {
+      "id": "stripe_3",
+      "type": "rect",
+      "name": "背景色带 3",
+      "parentId": "p2_board",
+      "x": 130,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#6F56E9FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_4": {
+      "id": "stripe_4",
+      "type": "rect",
+      "name": "背景色带 4",
+      "parentId": "p2_board",
+      "x": 160,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#75BFEFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_5": {
+      "id": "stripe_5",
+      "type": "rect",
+      "name": "背景色带 5",
+      "parentId": "p2_board",
+      "x": 190,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#6F56E9FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_6": {
+      "id": "stripe_6",
+      "type": "rect",
+      "name": "背景色带 6",
+      "parentId": "p2_board",
+      "x": 220,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#75BFEFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_7": {
+      "id": "stripe_7",
+      "type": "rect",
+      "name": "背景色带 7",
+      "parentId": "p2_board",
+      "x": 250,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#6F56E9FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_8": {
+      "id": "stripe_8",
+      "type": "rect",
+      "name": "背景色带 8",
+      "parentId": "p2_board",
+      "x": 280,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#75BFEFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_9": {
+      "id": "stripe_9",
+      "type": "rect",
+      "name": "背景色带 9",
+      "parentId": "p2_board",
+      "x": 310,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#6F56E9FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_10": {
+      "id": "stripe_10",
+      "type": "rect",
+      "name": "背景色带 10",
+      "parentId": "p2_board",
+      "x": 340,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#75BFEFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "stripe_11": {
+      "id": "stripe_11",
+      "type": "rect",
+      "name": "背景色带 11",
+      "parentId": "p2_board",
+      "x": 370,
+      "y": 110,
+      "width": 30,
+      "height": 230,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#6F56E9FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    "p2_glass": {
+      "id": "p2_glass",
+      "type": "frame",
+      "name": "背景模糊卡片",
+      "parentId": "p2_board",
+      "x": 90,
+      "y": 140,
+      "width": 260,
+      "height": 170,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "p2_glass_text"
+      ],
+      "paint": {
+        "fill": "#FFFFFF55",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 16,
+        "effects": [
+          {
+            "type": "backgroundBlur",
+            "blur": 12,
+            "visible": true
+          }
+        ],
+        "strokes": [
+          {
+            "color": "#FFFFFFCC",
+            "width": 1,
+            "visible": true,
+            "align": "inside"
+          }
+        ]
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      }
+    },
+    "p2_glass_text": {
+      "id": "p2_glass_text",
+      "type": "text",
+      "name": "文字保持清晰",
+      "parentId": "p2_glass",
+      "x": 24,
+      "y": 45,
+      "width": 220,
+      "height": 65,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "文字保持清晰",
+        "fontFamily": "Arial",
+        "fontSize": 25,
+        "fontWeight": 400,
+        "lineHeight": 37.5,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#1E2440FF"
+      }
+    },
+    "p2_border": {
+      "id": "p2_border",
+      "type": "rect",
+      "name": "四边独立描边",
+      "parentId": "p2_board",
+      "x": 480,
+      "y": 120,
+      "width": 170,
+      "height": 170,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 20,
+        "strokes": [
+          {
+            "width": 0,
+            "sides": [
+              4,
+              12,
+              24,
+              8
+            ],
+            "align": "inside",
+            "color": "#4D68E6FF",
+            "visible": true
+          }
+        ]
+      }
+    },
+    "p2_inner": {
+      "id": "p2_inner",
+      "type": "rect",
+      "name": "内阴影",
+      "parentId": "p2_board",
+      "x": 710,
+      "y": 120,
+      "width": 220,
+      "height": 170,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#E5EAF4FF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 24,
+        "effects": [
+          {
+            "type": "innerShadow",
+            "x": 8,
+            "y": 12,
+            "blur": 10,
+            "color": "#20305D99",
+            "visible": true
+          }
+        ]
+      }
+    },
+    "p2_border_label": {
+      "id": "p2_border_label",
+      "type": "text",
+      "name": "独立描边 / 内阴影",
+      "parentId": "p2_board",
+      "x": 480,
+      "y": 310,
+      "width": 430,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "独立描边 / 内阴影",
+        "fontFamily": "Arial",
+        "fontSize": 20,
+        "fontWeight": 400,
+        "lineHeight": 30,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#202637FF"
+      }
+    },
+    "p2_network": {
+      "id": "p2_network",
+      "type": "path",
+      "name": "共享锚点分支",
+      "parentId": "p2_board",
+      "x": 90,
+      "y": 440,
+      "width": 300,
+      "height": 160,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#B9AEF555",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 2,
+        "radius": 0,
+        "strokes": [
+          {
+            "width": 3,
+            "color": "#6250DFFF",
+            "visible": true
+          }
+        ]
+      },
+      "path": {
+        "fillRule": "nonzero",
+        "contours": [
+          {
+            "closed": true,
+            "anchors": [
+              {
+                "x": 0,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v1"
+              },
+              {
+                "x": 150,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v2"
+              },
+              {
+                "x": 150,
+                "y": 150,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v3"
+              },
+              {
+                "x": 0,
+                "y": 150,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v4"
+              }
+            ]
+          },
+          {
+            "closed": false,
+            "anchors": [
+              {
+                "x": 150,
+                "y": 0,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v2"
+              },
+              {
+                "x": 280,
+                "y": 70,
+                "inX": 0,
+                "inY": 0,
+                "outX": 0,
+                "outY": 0,
+                "vertexId": "v5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "p2_network_label": {
+      "id": "p2_network_label",
+      "type": "text",
+      "name": "双击编辑 · P 绘制分支",
+      "parentId": "p2_board",
+      "x": 40,
+      "y": 380,
+      "width": 430,
+      "height": 40,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#FFFFFFFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "textAutoHeight": true,
+      "text": {
+        "content": "双击编辑 · P 绘制分支",
+        "fontFamily": "Arial",
+        "fontSize": 20,
+        "fontWeight": 400,
+        "lineHeight": 30,
+        "letterSpacing": 0,
+        "align": "left",
+        "color": "#202637FF"
+      }
+    },
+    "p2_rotated": {
+      "id": "p2_rotated",
+      "type": "frame",
+      "name": "旋转镜像容器",
+      "parentId": "p2_board",
+      "x": 650,
+      "y": 400,
+      "width": 240,
+      "height": 160,
+      "rotation": 25,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [
+        "p2_rotated_child"
+      ],
+      "paint": {
+        "fill": "#E1E7FAFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "clipContent": true,
+      "layout": {
+        "mode": "none",
+        "gap": 16,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "start",
+        "widthMode": "fixed",
+        "heightMode": "fixed"
+      },
+      "flipX": true,
+      "guides": [
+        {
+          "id": "guide_x",
+          "axis": "x",
+          "position": 60
+        },
+        {
+          "id": "guide_y",
+          "axis": "y",
+          "position": 40
+        }
+      ]
+    },
+    "p2_rotated_child": {
+      "id": "p2_rotated_child",
+      "type": "rect",
+      "name": "局部坐标对象",
+      "parentId": "p2_rotated",
+      "x": 25,
+      "y": 25,
+      "width": 90,
+      "height": 60,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "children": [],
+      "paint": {
+        "fill": "#4266DCFF",
+        "stroke": "#5144BFFF",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    }
+  },
+  "styles": {}
+}

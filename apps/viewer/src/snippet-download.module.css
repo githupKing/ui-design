@@ -1,0 +1,6 @@
+.box{display:grid;gap:7px;padding:10px 0;overflow-wrap:anywhere;font-size:12px}
+.box summary{font-weight:500;cursor:pointer}
+.box p{margin:0;color:#656b75;line-height:1.6}
+.files{max-height:145px;overflow:auto;margin-top:6px;color:#505767;font:11px/1.7 monospace}
+.box button.action{width:100%;min-height:30px;border:0;border-radius:5px;color:white;background:#13784d;font-size:12px;cursor:pointer}
+.box button.action:hover{background:#0f6741}

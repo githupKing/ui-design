@@ -1,0 +1,72 @@
+import {booleanPath} from '../src/boolean';
+import {booleanScene,hasBooleanArea} from '@design/document';
+import {packNativeFile,unpackNativeFile} from '../src/native-file';
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {pathEdges,networkVertices,vectorFaces,vectorNetworkIssues,vectorRegionIssues,containsVectorPoint,regionPath,moveNetworkVertex,assertDocument,type VectorPath,type Fill,type DesignDocument} from '@design/document';
+import {splitVectorIntersections,prepareVectorRegions,paintVectorRegion,trimVectorEdges,crossedVectorEdges,sweptVectorRegions,DocumentStore,DesignerCommands,makeNode} from '../src';
+const a=(x:number,y:number)=>({x,y,inX:0,inY:0,outX:0,outY:0});
+const line=(x:number,y:number,X:number,Y:number)=>({closed:false,anchors:[a(x,y),a(X,Y)]});
+const box=(x=0,y=0,size=100)=>({closed:true,anchors:[a(x,y),a(x+size,y),a(x+size,y+size),a(x,y+size)]});
+const grid=():VectorPath=>({fillRule:'nonzero',contours:[box(),line(50,-20,50,120),line(-20,50,120,50)]});
+const circle=(x:number)=>{const k=50*.5522847498307936;return {closed:true,anchors:[{...a(x,50),inY:k,outY:-k},{...a(x+50,0),inX:-k,outX:k},{...a(x+100,50),inY:-k,outY:k},{...a(x+50,100),inX:k,outX:-k}]};};
+const solid=(color:string):Fill[]=>[{type:'solid',visible:true,color}];
+const valid=(p:VectorPath)=>{assert.deepEqual(vectorNetworkIssues(p),[]);assert.deepEqual(vectorRegionIssues(p),[]);};
+test('sparse pointer moves fill intermediate faces without coloring gaps or holes',()=>{const p=prepareVectorRegions({fillRule:'nonzero',contours:[box(),line(30,-10,30,110),line(70,-10,70,110)]},solid('#112233FF'));assert.equal(sweptVectorRegions(p,vectorFaces(p),{x:-10,y:50},{x:110,y:50}).length,3);assert.equal(sweptVectorRegions(p,vectorFaces(p),{x:-10,y:-5},{x:110,y:-5}).length,0);});
+test('line crossings and T junctions share vertices, split exact curves and are idempotent',()=>{const {path,intersections}=splitVectorIntersections(grid());assert.equal(intersections,5);assert.equal(pathEdges(path).length,16);assert.equal(vectorFaces(path).length,4);assert.equal(networkVertices(path).size,13);valid(path);assert.deepEqual(splitVectorIntersections(path).path,path);const t=splitVectorIntersections({fillRule:'nonzero',contours:[line(0,0,100,0),line(50,0,50,50)]});assert.equal(pathEdges(t.path).length,3);assert.equal(networkVertices(t.path).size,4);});
+test('cubic self intersections and multiple intersections preserve cubic segments and bounded faces',()=>{const curve={closed:false,anchors:[{...a(0,0),outX:200,outY:200},{...a(100,0),inX:-200,inY:200}]};const input:VectorPath={fillRule:'nonzero',contours:[curve,line(-20,100,120,100)]};const {path}=splitVectorIntersections(input);valid(path);assert.ok(vectorFaces(path).length>=2);assert.equal(pathEdges(path).length,8);assert.ok(pathEdges(path).some(e=>Math.abs(e.from.outY)>1));assert.deepEqual(splitVectorIntersections(path).path,path);});
+test('overlapping and reverse duplicate line segments are split once; tangencies do not create sliver faces',()=>{const p=splitVectorIntersections({fillRule:'nonzero',contours:[line(0,0,100,0),line(150,0,50,0),line(100,0,0,0)]});valid(p.path);assert.equal(pathEdges(p.path).length,3);assert.equal(vectorFaces(p.path).length,0);assert.ok(p.duplicates>=2);assert.deepEqual(splitVectorIntersections(p.path).path,p.path);});
+test('cubic pairs resolve lenses, exact tangent contact and coincident curved boundaries',()=>{const lens=splitVectorIntersections({fillRule:'nonzero',contours:[circle(0),circle(50)]});valid(lens.path);assert.equal(vectorFaces(lens.path).length,3);const tangent=splitVectorIntersections({fillRule:'nonzero',contours:[circle(0),circle(100)]});valid(tangent.path);assert.equal(vectorFaces(tangent.path).length,2);const same=splitVectorIntersections({fillRule:'nonzero',contours:[circle(0),circle(0)]});valid(same.path);assert.equal(pathEdges(same.path).length,4);assert.equal(vectorFaces(same.path).length,1);const distant=splitVectorIntersections({fillRule:'nonzero',contours:[circle(0),circle(100.001)]});assert.equal(distant.intersections,0);assert.equal(networkVertices(distant.path).size,8);});
+test('four regions receive independent colors, clearing one is transparent, and nested holes remain separately fillable',()=>{let p=prepareVectorRegions(grid(),solid('#112233FF'));assert.equal(p.regions!.length,4);for(const [point,color] of [[{x:25,y:25},'#FF0000FF'],[{x:75,y:25},'#00FF00FF'],[{x:75,y:75},'#0000FFFF']] as const)p=paintVectorRegion(p,point,solid(color),[])!.path;p=paintVectorRegion(p,{x:25,y:75},[],[])!.path;const fills=p.regions!.map(r=>r.fills[0]?.type==='solid'?r.fills[0].color:'none');assert.deepEqual(new Set(fills),new Set(['#FF0000FF','#00FF00FF','#0000FFFF','none']));valid(p);const hole:VectorPath={fillRule:'evenodd',contours:[box(),box(25,25,50)]},q=prepareVectorRegions(hole,solid('#112233FF'));assert.equal(q.regions!.length,2);assert.equal(q.regions!.filter(r=>r.fills.length).length,1);assert.ok(q.regions!.some(r=>r.loops.length===2));const filled=paintVectorRegion(q,{x:50,y:50},solid('#FEDD00FF'),[])!.path;assert.equal(filled.regions!.filter(r=>r.fills.length).length,2);valid(filled);});
+test('colors follow boundaries during vertex movement, split regions inherit color, trimming removes only hit spans',()=>{const original=prepareVectorRegions({fillRule:'nonzero',contours:[box()]},solid('#FF0000FF'));const edited=structuredClone(original);moveNetworkVertex(edited,edited.contours[0].anchors[1].vertexId!,{x:120,y:0});const moved=prepareVectorRegions(edited,[],original);assert.equal(moved.regions![0].fills[0].type,'solid');assert.deepEqual(moved.regions![0].fills,solid('#FF0000FF'));const crossed=structuredClone(moved);crossed.contours.push(line(50,-10,50,110));const split=prepareVectorRegions(crossed,[],moved);assert.equal(split.regions!.length,2);assert.ok(split.regions!.every(r=>r.fills[0]?.type==='solid'&&r.fills[0].color==='#FF0000FF'));const vertical=pathEdges(split).find(e=>Math.abs(e.from.x-50)<1e-6&&Math.abs(e.to.x-50)<1e-6&&e.from.y<0)!;const trimmed=trimVectorEdges(split,[vertical.from.edgeId!],[])!;assert.equal(pathEdges(trimmed).length,pathEdges(split).length-1);assert.equal(trimmed.regions!.length,2);valid(trimmed);assert.equal(trimVectorEdges(trimmed,pathEdges(trimmed).map(e=>e.from.edgeId!)),undefined);});
+test('drag sweep catches every crossed span; topology change, serialization and undo are atomic',()=>{const path=prepareVectorRegions(grid(),solid('#AABBCCFF'));assert.equal(crossedVectorEdges(path,{x:10,y:-10},{x:80,y:110}).length,4);const n=makeNode('path','page');n.path=path;const doc:DesignDocument={schemaVersion:3,pages:[{id:'page',name:'page',children:[n.id]}],nodes:{[n.id]:n},styles:{}};assertDocument(doc);const store=new DocumentStore(doc),commands=new DesignerCommands(store),painted=paintVectorRegion(path,{x:20,y:20},solid('#FF0000FF'),[])!.path;commands.editPath(n.id,painted);assertDocument(JSON.parse(JSON.stringify(store.getSnapshot())));store.undo();assert.deepEqual(store.getSnapshot(),doc);store.redo();assertDocument(store.getSnapshot());const bad=structuredClone(path);bad.regions![0].loops[0][0].edgeId='missing';assert.ok(vectorRegionIssues(bad).length);assert.throws(()=>assertDocument({...doc,nodes:{[n.id]:{...n,path:bad}}}));});
+
+test('editing a cubic lens, painting and trimming leaves editable Boolean sources after undo and native reopen',async()=>{
+ const doc:DesignDocument={schemaVersion:3,pages:[{id:'page',name:'曲线',children:[]}],nodes:{},styles:{}};
+ const n=makeNode('path','page',{width:150,height:100});
+ n.path=prepareVectorRegions({fillRule:'nonzero',contours:[circle(0),circle(50)]},solid('#FFC700FF'));
+ const store=new DocumentStore(doc),cmd=new DesignerCommands(store);cmd.add(n);
+ const path=()=>store.getSnapshot().nodes[n.id].path!;
+ const edited=structuredClone(path()),vertex=edited.contours[0].anchors.find(v=>v.x===0)!;
+ moveNetworkVertex(edited,vertex.vertexId!,{x:0,y:47});cmd.editPath(n.id,edited);
+ assert.equal(path().regions!.length,3);
+ for(const [x,color] of [[25,'#008855FF'],[75,'#5533CCFF'],[125,'']] as const){
+   const painted=paintVectorRegion(path(),{x,y:50},color?solid(color):[],[])!;
+   cmd.editPath(n.id,painted.path);
+ }
+ const before=store.getSnapshot();
+ const edge=pathEdges(path()).find(e=>e.from.x>149||e.to.x>149)!;
+ const trimmed=trimVectorEdges(path(),[edge.from.edgeId!],[])!;
+ cmd.editPath(n.id,trimmed);
+ valid(path());assert.equal(path().regions!.length,2);
+ assert.ok(path().contours.some(c=>!c.closed));assert.ok(hasBooleanArea(path()));
+ assert.deepEqual(path().regions!.map(r=>(r.fills[0] as {color:string}).color).sort(),['#008855FF','#5533CCFF']);
+ const trimmedDoc=store.getSnapshot();store.undo();assert.deepEqual(store.getSnapshot(),before);
+ store.redo();assert.deepEqual(store.getSnapshot(),trimmedDoc);
+ const rect=makeNode('rect','page',{x:40,y:0,width:110,height:100});cmd.add(rect);
+ const ids=[n.id,rect.id],operation='intersect';
+ const result=booleanPath(store.getSnapshot(),ids,operation);
+ assert.ok(containsVectorPoint(result,{x:75,y:50}));assert.ok(!containsVectorPoint(result,{x:125,y:50}));
+ const id=cmd.replaceWithPath(ids,result,operation),saved=store.getSnapshot();
+ assert.ok(saved.nodes[id].paint.fills?.some(f=>f.visible));
+ const reopened=unpackNativeFile(new Uint8Array(await packNativeFile(saved,'曲线和区域',[]).arrayBuffer())).scene;
+ assert.deepEqual(reopened,saved);assertDocument(reopened);
+ const tree=reopened.nodes[id].boolean!,sub=booleanScene(tree);
+ assert.equal(sub.nodes[n.id].path?.regions?.length,2);
+ assert.ok(booleanPath(sub,ids,operation).contours.length>0);
+ const reopenedStore=new DocumentStore(reopened),c=new DesignerCommands(reopenedStore);
+ const [original]=c.releaseBoolean(id);
+ assert.deepEqual(reopenedStore.getSnapshot().nodes[original].path,trimmedDoc.nodes[n.id].path);
+ reopenedStore.undo();assert.deepEqual(reopenedStore.getSnapshot(),saved);
+});
+test('cleared network faces are holes in Boolean operations even for closed source contours',()=>{
+ const n=makeNode('path','page',{width:100,height:100}),rect=makeNode('rect','page',{width:100,height:100});
+ n.path=prepareVectorRegions({fillRule:'nonzero',contours:[box(),box(25,25,50)]},solid('#FF3399FF'));
+ n.path=paintVectorRegion(n.path,{x:50,y:50},[],[])!.path;
+ const ids=[n.id,rect.id],d:DesignDocument={schemaVersion:3,pages:[{id:'page',name:'区域',children:ids}],nodes:{[n.id]:n,[rect.id]:rect},styles:{}};
+ const result=booleanPath(d,ids,'intersect');
+ assert.ok(containsVectorPoint(result,{x:10,y:10}));assert.ok(!containsVectorPoint(result,{x:50,y:50}));
+ for(const r of n.path.regions!)r.fills=[];
+ assert.throws(()=>booleanPath(d,ids,'intersect'),/闭合区域/);
+});
