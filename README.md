@@ -1,15 +1,61 @@
-# 界舟设计 · Jiezhou Design
+<p align="center">
+  <img src="assets/brand/jiezhou/jiezhou-logo-256.png" width="64" height="64" alt="界舟设计">
+</p>
 
-把界面设计、多人协作和研发交付放进同一个浏览器工作区。你可以在自己的服务器上运行界舟，用可编辑的图层制作界面，给团队共享只读预览，或将设计保存为包含图片的 `.design` 文件。
+<h1 align="center">界舟设计 · Jiezhou Design</h1>
 
-[在本机运行](#在本机运行) · [开发与测试](#开发与测试) · [参与贡献](CONTRIBUTING.md) · [支持界舟](#支持界舟) · [AGPL-3.0-only](LICENSE)
+<p align="center">
+  <strong>开源在线 UI 设计工具，支持实时协作和私有化部署</strong><br>
+  An open-source, self-hosted Figma alternative for UI design, prototyping and developer handoff.
+</p>
 
-## 可以试什么
+<p align="center">
+  <a href="https://design.quwanya.cn/"><strong>在线体验</strong></a>　·　
+  <a href="#功能演示">功能演示</a>　·　
+  <a href="https://github.com/githupKing/ui-design/raw/refs/heads/main/examples/weekend-trails.design">下载示例设计稿</a>　·　
+  <a href="#在本机运行">本机部署</a>　·　
+  <a href="#支持界舟">支持界舟</a>
+</p>
 
-- 在画板里组合文本、图片和矢量，使用自动布局、约束、组件变体和实例覆盖。
-- 在团队里共享设计，跟踪评论和版本。通过只读链接查看标注、切图和代码片段。
-- 在「插件中心 → 安装本机插件」导入自己有权使用的 JS 或 ZIP。兼容部分 MasterGo、Figma 接口。界舟不打包第三方原版插件，也无需连接 MasterGo。
-- 想写第一个插件，可以打开[画板交付检查](examples/plugins/handoff-check/)，在编辑器「插件 → 已安装插件」中载入示例。内置工具可直接使用。
+![界舟设计编辑器中的山野漫游示例，左侧是图层树，画布上有三张手机界面，右侧是画板属性](assets/showcase/editor.png)
+
+在浏览器里画矢量图形，用自动布局和组件变体搭建界面，再把画板连成可以点击的原型。团队成员可以在同一份设计稿上评论、查看历史版本，或通过只读链接查看标注、切图和代码片段。
+
+## 功能演示
+
+**试试「山野漫游」**。上图中的三张画板共有 189 个可编辑图层。山峰、松树和海拔曲线都是矢量路径，你可以直接修改轮廓、颜色和文字。
+
+1. [下载 `weekend-trails.design`](https://github.com/githupKing/ui-design/raw/refs/heads/main/examples/weekend-trails.design)，登录[界舟工作台](https://design.quwanya.cn/files)，在主页点击「导入文件」。工作台会新建一份设计稿。
+2. 在画布上按 `Shift + 1` 查看全部画板。选中「01 探索」，点击右上角的「预览」。
+3. 依次点击「查看路线」→「加入行程」→「回到首页」。点击画板空白处可以查看交互热点。
+
+<p align="center">
+  <img src="assets/showcase/prototype.gif" width="500" alt="原型实录，从探索页进入青岚湖路线详情，打开徒步通行证，再回到探索页">
+</p>
+
+### 从设计稿查看 CSS
+
+在「02 路线详情」中选中「按钮 · 加入行程」，按 `Shift + D` 切到研发模式，再按 `Shift + 2` 放大选区。右侧可以复制 CSS。这个按钮宽 312 px、高 60 px，圆角为 30 px，距上方的海拔图 24 px。
+
+![研发模式中的按钮间距、尺寸和 CSS 代码](assets/showcase/handoff.png)
+
+### 运行一个插件
+
+[下载画板交付检查插件](https://github.com/githupKing/ui-design/raw/refs/heads/main/examples/plugins/handoff-check.zip)或[查看示例源码](examples/plugins/handoff-check/)。在「山野漫游」中取消选区，打开「插件 → 已安装插件」，选择 ZIP 文件。勾选「读取当前设计文档」并确认本次权限，点击「本地试运行」，就能检查三张画板的尺寸、文本层数量和导出设置。
+
+<details>
+<summary>查看插件运行截图</summary>
+
+![画板交付检查插件在界舟中列出三张画板和各自的文本层数量](assets/showcase/plugin.png)
+
+</details>
+
+界舟支持开发者上传自己的插件，也可以通过「插件中心 → 安装本机插件」导入有权使用的 JS 或 ZIP。界舟实现了部分 MasterGo 和 Figma 插件 API，运行上述示例无需连接 MasterGo。第三方插件的兼容性取决于所用接口和外部服务，仓库不附带第三方插件包。
+
+### 导入与导出
+
+- 在编辑器的「文件菜单 → 导入源文件」中打开 `.design`、Sketch、SVG 或 Figma REST API / 插件导出的 JSON。导入会替换当前画布，请先新建空白设计。暂不支持直接打开 `.fig` 或 `.mg`。
+- 使用「导出源文件」将图层和图片打包进 `.design`，方便备份、分享或迁移到自建站点。
 
 ## 在本机运行
 
@@ -31,6 +77,8 @@ pnpm dev:server
 - 结束本机服务后用 `pnpm infra:down` 停止依赖容器。请保留数据库卷和对象存储卷。
 
 ## 开发与测试
+
+前端使用 React、TypeScript 和 Konva，后端使用 Go、go-zero 和 PostgreSQL。欢迎[参与贡献](CONTRIBUTING.md)或[提交问题](https://github.com/githupKing/ui-design/issues)。
 
 ```sh
 pnpm test
